@@ -1,95 +1,114 @@
-import Header from '../components/Header'
-import Footer from '../components/Footer'
-import SEO from '../components/SEO'
-import ServiceCard from '../components/ServiceCard'
-import Testimonial from '../components/Testimonial'
-import LogoStrip from '../components/LogoStrip'
-import Link from 'next/link'
+import dynamic from 'next/dynamic'
+import SEO from '../components/seo/SEO'
+import Layout from '../components/layout/Layout'
+import Hero from '../components/hero/Hero'           // server-rendered hero
+import CTABanner from '../components/cta/CTABanner'
 
-export default function Home({ heroData, services }) {
+// server-rendered components (lightweight)
+import ServicesGrid from '../components/services/ServicesGrid'
+import WhyChooseUs from '../components/why/WhyChooseUs'
+
+// Client-only components (heavy/interactive)
+const TrustStrip = dynamic(() => import('../components/trust/TrustStrip'), {
+  ssr: false,
+  loading: () => <div className="py-6 text-center text-sm text-gray-500">Loading partners…</div>,
+})
+const CaseStudyCard = dynamic(() => import('../components/case/CaseStudyCard'), {
+  ssr: false,
+  loading: () => <div className="p-6 border rounded text-sm text-gray-500">Loading case study…</div>,
+})
+const Testimonials = dynamic(() => import('../components/testimonials/Testimonial'), {
+  ssr: false,
+  loading: () => <div className="py-6 text-center text-sm text-gray-500">Loading testimonials…</div>,
+})
+
+export default function Home({ services, caseStudies, hero }) {
   return (
-    <div className="min-h-screen flex flex-col">
-      <SEO title="SEO Agency for US & UK Brands" description="Rank higher, grow traffic, and get predictable revenue." />
-      <Header />
+    <Layout>
+      <SEO
+        title="SEO Agency for US & UK Brands"
+        description="Rank higher, grow traffic, and get predictable revenue. US & UK timezone support."
+      />
 
-      <main className="max-w-6xl mx-auto px-6 py-12">
-        {/* Hero */}
-        <section className="grid md:grid-cols-2 gap-10 items-center">
-          <div>
-            <h1 className="text-3xl md:text-4xl font-extrabold">SEO Agency for US &amp; UK Brands</h1>
-            <p className="mt-4 text-gray-700">Rank higher, grow traffic, and get predictable revenue. We specialize in Technical SEO, Content + AEO optimization, and ROI-first link building.</p>
+      {/* HERO — server-rendered, center container for content */}
+      <header className="bg-white">
+        <div className="max-w-6xl mx-auto px-4 py-12 sm:py-16">
+          <Hero data={hero} />
+        </div>
+      </header>
 
-            <div className="mt-6 flex gap-4">
-              <Link href="/contact" className="px-5 py-3 rounded-md bg-[var(--brand-red)] text-white">Book a Strategy Call</Link>
-              <Link href="#case-studies" className="px-5 py-3 rounded-md border">View Case Studies</Link>
-            </div>
+      {/* Trust strip — client-only carousel */}
+      <section className="bg-gray-50">
+        <div className="max-w-6xl mx-auto px-4 py-6">
+          <TrustStrip logos={['/images/logo1.png','/images/logo2.png','/images/logo3.png','/images/logo4.png']} />
+        </div>
+      </section>
 
-            <div className="mt-8">
-              <LogoStrip />
-            </div>
+      {/* Services: server-rendered grid for SEO */}
+      <section className="bg-white">
+        <div className="max-w-6xl mx-auto px-4 py-12">
+          <h2 className="text-3xl sm:text-4xl font-semibold text-center">Our SEO Services</h2>
+          <p className="mt-3 text-center text-gray-600 max-w-2xl mx-auto">
+            Technical, content & link-building that drives predictable traffic and revenue for US & UK brands.
+          </p>
 
+          <div className="mt-8">
+            <ServicesGrid services={services} />
           </div>
+        </div>
+      </section>
 
-          <div>
-            <div className="p-6 rounded-lg bg-slate-50 border">
-              <h4 className="font-semibold">Free Offer</h4>
-              <p className="text-sm text-gray-600 mt-2">Get a Free SEO Plan Within 48 Hours</p>
-              <div className="mt-4">
-                <Link href="/contact" className="inline-block px-4 py-2 rounded bg-white border">Get Free Plan</Link>
+      {/* Selected Results (case studies) */}
+      <section className="bg-white">
+        <div className="max-w-6xl mx-auto px-4 py-12">
+          <h2 className="text-2xl font-semibold text-center">Selected Results</h2>
+          <p className="mt-2 text-center text-sm text-gray-600">Real client outcomes, server-rendered for SEO.</p>
+
+          <div className="grid gap-6 mt-8 md:grid-cols-3">
+            {caseStudies.map((c) => (
+              <div key={c.slug} className="mx-auto w-full">
+                <CaseStudyCard data={c} />
               </div>
-            </div>
-
-            <div className="mt-6">
-              <Testimonial quote="Traffic doubled in 90 days and our revenue grew 30%." name="Alex" role="Head of Growth" company="RetailCo" />
-            </div>
-          </div>
-        </section>
-
-        {/* Services Snapshot */}
-        <section className="mt-12">
-          <h2 className="text-2xl font-semibold">Services Snapshot</h2>
-          <div className="grid md:grid-cols-3 gap-6 mt-6">
-            {services.map((s, i) => (
-              <ServiceCard key={i} title={s.title} desc={s.short} bullets={s.bullets} />
             ))}
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* Case Studies teaser */}
-        <section id="case-studies" className="mt-12">
-          <h2 className="text-2xl font-semibold">Case Studies / Results</h2>
-          <div className="grid md:grid-cols-3 gap-6 mt-6">
-            <div className="p-4 border rounded">Traffic growth screenshot placeholder</div>
-            <div className="p-4 border rounded">Conversion increases placeholder</div>
-            <div className="p-4 border rounded">Before/after placeholder</div>
-          </div>
-        </section>
+      {/* Why choose us */}
+      <section className="bg-[#F9E7B2]">
+        <div className="max-w-6xl mx-auto px-4 py-12">
+          <WhyChooseUs />
+        </div>
+      </section>
 
-        {/* Why choose us */}
-        <section className="mt-12 bg-white p-8 rounded shadow">
-          <h3 className="text-xl font-semibold">Why Choose Us</h3>
-          <ul className="mt-4 space-y-2">
-            <li>US/UK timezone support</li>
-            <li>Transparent reporting</li>
-            <li>Technical + content expertise</li>
-            <li>ROI-first execution</li>
-          </ul>
-        </section>
+      {/* CTA Banner (centered container inside the banner component if needed) */}
+      <section className="bg-white">
+        <div className="max-w-6xl mx-auto px-4 py-12">
+          <CTABanner />
+        </div>
+      </section>
 
-      </main>
-
-      <Footer />
-    </div>
+    </Layout>
   )
 }
 
-export async function getServerSideProps() {
-  const heroData = { headline: 'SEO Agency for US & UK Brands' }
+/** server-side fetching for SEO-critical content */
+export async function getServerSideProps(context) {
+  // fetch or construct critical content server-side (SEO)
   const services = [
-    { title: 'SEO', short: 'Full-funnel SEO strategy', bullets: ['Keyword research', 'Content strategy', 'On-page SEO'] },
-    { title: 'Technical SEO', short: 'Crawl, index & speed fixes', bullets: ['Site audits', 'Core Web Vitals', 'Redirects & sitemaps'] },
-    { title: 'Link Building', short: 'High-quality backlinks', bullets: ['Outreach', 'Content partnerships', 'DA-based goals'] },
+    { title: 'Technical SEO', slug: 'technical-seo', short: 'Crawl, index & speed fixes' },
+    { title: 'Link Building', slug: 'link-building', short: 'High-quality backlinks' },
+    { title: 'Content Optimization', slug: 'content-optimization', short: 'AEO & topical depth' },
+    { title: 'DAAS', slug: 'content-optimization', short: 'AEO & topical depth' },
+    { title: 'PSEO', slug: 'content-optimization', short: 'AEO & topical depth' }
   ]
 
-  return { props: { heroData, services } }
+  const caseStudies = [
+    { slug: 'retailco', title: 'RetailCo — Traffic +120%', metric: '+120%', excerpt: 'Organic traffic growth after 6 months' },
+    { slug: 'saasco', title: 'SaaSCo — MQLs +85%', metric: '+85%', excerpt: 'Lead volume & conversion lift' },
+  ]
+
+  const hero = { headline: 'SEO Agency for US & UK Brands', sub: 'Rank higher, grow traffic, and get predictable revenue.' }
+
+  return { props: { services, caseStudies, hero } }
 }
