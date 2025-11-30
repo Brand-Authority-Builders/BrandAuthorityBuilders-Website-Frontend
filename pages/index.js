@@ -40,7 +40,7 @@ export default function Home({ services, caseStudies, hero }) {
       {/* Trust strip — client-only carousel */}
       <section className="bg-gray-50">
         <div className="max-w-6xl mx-auto px-4 py-6">
-          <TrustStrip logos={['/images/logo1.png','/images/logo2.png','/images/logo3.png','/images/logo4.png']} />
+          <TrustStrip logos={['/images/neotires-logo.png','/images/delicerecipes.png','/images/logo3.png','/images/logo4.png']} />
         </div>
       </section>
 
@@ -75,7 +75,7 @@ export default function Home({ services, caseStudies, hero }) {
       </section>
 
       {/* Why choose us */}
-      <section className="bg-[#F9E7B2]">
+      <section className="bg-white">
         <div className="max-w-6xl mx-auto px-4 py-12">
           <WhyChooseUs />
         </div>

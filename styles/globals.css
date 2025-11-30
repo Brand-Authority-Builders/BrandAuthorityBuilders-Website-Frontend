@@ -1,10 +1,51 @@
 @import "tailwindcss";
-
-:root {
-  --brand-cream: #F9E7B2;
+:root{
+  /* Primary brand red family */
   --brand-red: #D34E4E;
+  --brand-red-dark: #B73636;
+  --brand-red-soft: #FBECEC;
+
+  /* Neutrals */
+  --charcoal: #1B1F23;
+  --slate: #4A4F57;
+  --mist: #F4F4F6;
+  --white: #FFFFFF;
+
+  /* Accents */
+  --accent-gold: #F2C14E;
+  --accent-blue: #4C77FF;
+
+  /* Gradients */
+  --grad-primary: linear-gradient(135deg, #D34E4E 0%, #F2C14E 45%, #4C77FF 100%);
 }
 
-body {
-  font-family: Inter, sans-serif;
+/* small helpers */
+.bg-brand { background-color: var(--brand-red); }
+.text-brand { color: var(--brand-red); }
+.border-brand { border-color: var(--brand-red); }
+
+.btn-brand{
+  background: var(--brand-red);
+  color: white;
+  padding: .6rem 1rem;
+  border-radius: .5rem;
+  font-weight: 600;
+  box-shadow: 0 6px 20px rgba(211,78,78,0.08);
+  transition: transform .18s ease, box-shadow .18s ease, opacity .12s;
 }
+.btn-brand:hover{ transform: translateY(-2px); box-shadow: 0 10px 30px rgba(211,78,78,0.12); opacity: .98; }
+.btn-ghost{ border: 1px solid rgba(27,31,35,.06); padding:.55rem .95rem; border-radius:.5rem; }
+
+/* subtle card accent */
+.card-accent { border-radius: 1rem; background: white; box-shadow: 0 8px 28px rgba(13,24,41,0.04); border: 1px solid rgba(27,31,35,0.04); }
+
+/* focus rings using brand */
+.focus-brand:focus{ outline: none; box-shadow: 0 0 0 4px rgba(211,78,78,0.12); border-color: var(--brand-red-dark); }
+
+/* gradient strip for hero/footers */
+.gradient-primary { background: var(--grad-primary); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce){
+  * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+} 

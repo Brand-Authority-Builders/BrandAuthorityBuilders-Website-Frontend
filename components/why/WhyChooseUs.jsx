@@ -1,4 +1,4 @@
-// components/why/WhyChooseUs.jsx
+import { CheckCircle } from "lucide-react"
 
 export default function WhyChooseUs() {
   const items = [
@@ -21,23 +21,67 @@ export default function WhyChooseUs() {
   ]
 
   return (
-    <section className="max-w-6xl mx-auto px-6 mt-20">
-      <h2 className="text-3xl font-bold text-center">Why Choose Us</h2>
-      <p className="text-gray-600 text-center max-w-xl mx-auto mt-3">
-        A performance-driven SEO team trusted by US & UK brands. Here’s why clients prefer us.
+    <section className="max-w-6xl mx-auto px-6 mt-16">
+      <h2 className="text-3xl sm:text-4xl font-bold text-center" style={{ color: "var(--charcoal)" }}>
+        Why Choose Us
+      </h2>
+
+      <p className="mt-4 text-center max-w-2xl mx-auto text-lg" style={{ color: "var(--slate)" }}>
+        A performance-driven SEO team trusted by US & UK brands.
       </p>
 
-      <div className="grid md:grid-cols-2 gap-8 mt-12">
-        {items.map((item, i) => (
-          <div
-            key={i}
-            className="p-6 bg-white rounded-xl shadow hover:shadow-lg transition"
-          >
-            <h3 className="text-xl font-semibold">{item.title}</h3>
-            <p className="text-gray-700 mt-2">{item.desc}</p>
-          </div>
-        ))}
+      {/* wrapper with subtle background */}
+      <div
+        className="mt-12 rounded-3xl p-6 sm:p-10"
+        style={{
+          background: "linear-gradient(180deg, rgba(247,248,250,1) 0%, rgba(255,255,255,1) 100%)",
+          border: "1px solid rgba(15,23,32,0.04)",
+        }}
+      >
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          {items.map((item, i) => (
+            <article
+              key={i}
+              className="card p-5 sm:p-6 transition-shadow hover:shadow-md flex flex-col sm:flex-row gap-4"
+              aria-labelledby={`why-${i}`}
+            >
+              {/* Icon: stacked on mobile, left-aligned on desktop */}
+              <div className="flex-shrink-0 flex items-start sm:items-center justify-center">
+                <CheckCircle
+                  className="text-[var(--brand-red)]"
+                  aria-hidden="true"
+                  // Tailwind-style sizing via className works with lucide-react
+                  // small on mobile, slightly larger on sm+
+                  size={24}
+                  strokeWidth={1.8}
+                />
+              </div>
+
+              <div>
+                <h3 id={`why-${i}`} className="text-lg sm:text-xl font-semibold" style={{ color: "var(--charcoal)" }}>
+                  {item.title}
+                </h3>
+
+                <p className="mt-2 text-sm leading-relaxed" style={{ color: "var(--slate)" }}>
+                  {item.desc}
+                </p>
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
+
+      <style jsx>{`
+        /* prefer reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+          .card { transition: none !important; }
+        }
+
+        /* slightly increase icon size on larger screens */
+        @media (min-width: 640px) {
+          svg[aria-hidden="true"] { width: 28px; height: 28px; }
+        }
+      `}</style>
     </section>
   )
 }
