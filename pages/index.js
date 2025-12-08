@@ -26,7 +26,7 @@ export default function Home({ services, caseStudies, hero }) {
   return (
     <Layout>
       <SEO
-        title="SEO Agency for US & UK Brands"
+        title="Top SEO Agency to work with for your brand"
         description="Rank higher, grow traffic, and get predictable revenue. US & UK timezone support."
       />
 
@@ -38,9 +38,10 @@ export default function Home({ services, caseStudies, hero }) {
       </header>
 
       {/* Trust strip — client-only carousel */}
-      <section className="bg-gray-50">
+      <section className="bg-white">
+        <div className='text-2xl sm:text-2xl font-semibold text-center bg-white py-10  text-[var(--brand-red)]'>Brands we have worked with</div>
         <div className="max-w-6xl mx-auto px-4 py-6">
-          <TrustStrip logos={['/images/neotires-logo.png','/images/delicerecipes.png','/images/logo3.png','/images/logo4.png']} />
+          <TrustStrip logos={['/images/neotires-logo.png','/images/delicerecipes.png']} />
         </div>
       </section>
 
@@ -49,7 +50,7 @@ export default function Home({ services, caseStudies, hero }) {
         <div className="max-w-6xl mx-auto px-4 py-12">
           <h2 className="text-3xl sm:text-4xl font-semibold text-center">Our SEO Services</h2>
           <p className="mt-3 text-center text-gray-600 max-w-2xl mx-auto">
-            Technical, content & link-building that drives predictable traffic and revenue for US & UK brands.
+            Technical, content & link-building that drives predictable traffic and revenue for global brands.
           </p>
 
           <div className="mt-8">
@@ -59,7 +60,7 @@ export default function Home({ services, caseStudies, hero }) {
       </section>
 
       {/* Selected Results (case studies) */}
-      <section className="bg-white">
+      {/* <section className="bg-white">
         <div className="max-w-6xl mx-auto px-4 py-12">
           <h2 className="text-2xl font-semibold text-center">Selected Results</h2>
           <p className="mt-2 text-center text-sm text-gray-600">Real client outcomes, server-rendered for SEO.</p>
@@ -72,7 +73,7 @@ export default function Home({ services, caseStudies, hero }) {
             ))}
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* Why choose us */}
       <section className="bg-white">
@@ -96,19 +97,21 @@ export default function Home({ services, caseStudies, hero }) {
 export async function getServerSideProps(context) {
   // fetch or construct critical content server-side (SEO)
   const services = [
-    { title: 'Technical SEO', slug: 'technical-seo', short: 'Crawl, index & speed fixes' },
-    { title: 'Link Building', slug: 'link-building', short: 'High-quality backlinks' },
-    { title: 'Content Optimization', slug: 'content-optimization', short: 'AEO & topical depth' },
-    { title: 'DAAS', slug: 'content-optimization', short: 'AEO & topical depth' },
-    { title: 'PSEO', slug: 'content-optimization', short: 'AEO & topical depth' }
+    { title: 'Local SEO', slug: 'local-seo', short: 'Dominate your local market' },
+    { title: 'E-Commerce SEO', slug: 'e-commerce-seo', short: 'Generate revenue with your E-Commerce business' },
+    { title: 'Technical SEO', slug: 'technical-seo', short: 'Fix each and every technical issue of your website' },
+    { title: 'On-Page SEO', slug: 'on-page-seo', short: 'Optimize every textual and visual aspect of your webpage' },
+    { title: 'SEO Content Marketing', slug: 'seo-content-marketing', short: 'Generate content that ranks by considering intent of the user' },
+    { title: 'Link Building', slug: 'link-building', short: 'Develop your brands authority with ethical practices' },
+    { title: 'Generative Search Engines SEO', slug: 'generative-search-engines-seo', short: 'Appear in every generative search engine' }
   ]
 
   const caseStudies = [
-    { slug: 'retailco', title: 'RetailCo — Traffic +120%', metric: '+120%', excerpt: 'Organic traffic growth after 6 months' },
+    { slug: '', title: 'RetailCo — Traffic +120%', metric: '+120%', excerpt: 'Organic traffic growth after 6 months' },
     { slug: 'saasco', title: 'SaaSCo — MQLs +85%', metric: '+85%', excerpt: 'Lead volume & conversion lift' },
   ]
 
-  const hero = { headline: 'SEO Agency for US & UK Brands', sub: 'Rank higher, grow traffic, and get predictable revenue.' }
+  const hero = { headline: 'Top SEO Agency to Work With for Your Brand', sub: 'Rank higher, grow traffic, and get predictable revenue.' }
 
   return { props: { services, caseStudies, hero } }
 }

@@ -3,8 +3,8 @@ import { CheckCircle } from "lucide-react"
 export default function WhyChooseUs() {
   const items = [
     {
-      title: "US/UK Timezone Support",
-      desc: "We operate in both US & UK hours, ensuring smooth communication and faster execution.",
+      title: "Global Timezone Support",
+      desc: "We have team globally, ensuring smooth communication and faster execution in every time zone.",
     },
     {
       title: "Transparent Reporting",
@@ -27,7 +27,7 @@ export default function WhyChooseUs() {
       </h2>
 
       <p className="mt-4 text-center max-w-2xl mx-auto text-lg" style={{ color: "var(--slate)" }}>
-        A performance-driven SEO team trusted by US & UK brands.
+        A performance-driven SEO agency trusted by brands globally.
       </p>
 
       {/* wrapper with subtle background */}

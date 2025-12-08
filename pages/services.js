@@ -20,7 +20,7 @@ export default function Services({ services }) {
               <p className="mt-2 text-sm">Benefits: {s.benefits}</p>
               <p className="mt-2 text-sm">Deliverables: {s.deliverables}</p>
               <p className="mt-2 text-sm">Timeline: {s.timeline}</p>
-              <div className="mt-4" href="/contact" className="inline-block px-4 py-2 rounded bg-[var(--brand-red)] text-white">Book a Call</div>
+              <div href="/contact" className="mt-4 inline-block px-4 py-2 rounded bg-[var(--brand-red)] text-white">Book a Call</div>
             </div>
           ))}
         </div>

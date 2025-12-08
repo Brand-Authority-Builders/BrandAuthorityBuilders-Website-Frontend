@@ -37,7 +37,7 @@ export default function Hero({ data }) {
           </div>
 
           <p className="mt-4 text-sm text-gray-500">
-            Free SEO plan within 48 hours — US & UK times available.
+            Get a Free SEO plan within 48 hours.
           </p>
         </div>
 

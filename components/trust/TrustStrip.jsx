@@ -16,11 +16,11 @@ export default function TrustStrip({ logos = [] }) {
     return () => clearInterval(id)
   }, [logos])
   return (
-    <div className="overflow-hidden">
-      <div ref={ref} className="flex gap-6 py-4 px-2">
+    <div >
+      <div ref={ref} className="flex items-center justify-center gap-6 py-4 px-2">
         {logos.map((l, i) => (
-          <div key={i} className="w-32 h-12 flex items-center justify-center bg-white rounded">
-            <img src={l} alt={`logo-${i}`} className="max-h-20 object-contain" />
+          <div key={i} className="h-20 flex items-center justify-center bg-white rounded">
+            <img src={l} alt={`logo-${i}`} className="max-h-50 object-cover" />
           </div>
         ))}
       </div>
