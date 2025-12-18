@@ -3,29 +3,20 @@ import Link from 'next/link'
 
 export default function CTABanner() {
   return (
-    <section className="py-12 mt-20">
-      <div className="max-w-6xl mx-auto px-6 text-center text-black">
-        <h2 className="text-3xl font-bold">Get a Free SEO Plan Within 48 Hours</h2>
-        <p className="mt-3 text-white/90 max-w-2xl mx-auto">
-          A personalized, ROI-first SEO strategy built specifically for your US/UK market.
-        </p>
+     <section className="py-12">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="rounded-2xl bg-gradient-to-r from-[#6366f1] to-[#ff7a7a] text-white p-8 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-6">
+            <div>
+              <h3 className="text-2xl font-extrabold">Ready to grow predictable organic revenue?</h3>
+              <p className="mt-2 text-white/90">Book a short audit call and we’ll show 3 quick wins you can implement in 30 days.</p>
+            </div>
 
-        <div className="mt-6 flex justify-center gap-4">
-          <Link
-            href="/contact"
-            className="px-6 py-3 rounded-md bg-white text-[var(--brand-red)] font-semibold shadow"
-          >
-            Request My SEO Plan
-          </Link>
-
-          <Link
-            href="/case-studies"
-            className="px-6 py-3 rounded-md border border-white font-semibold"
-          >
-            View Case Studies
-          </Link>
+            <div className="flex gap-3">
+              <a href="/contact" className="px-5 py-3 bg-white text-[#0b1220] rounded-full font-semibold shadow">Book audit</a>
+              <a href="/services" className="px-5 py-3 border border-white/40 rounded-full text-white">View services</a>
+            </div>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
   )
 }
