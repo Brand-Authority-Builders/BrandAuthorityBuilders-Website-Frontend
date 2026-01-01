@@ -251,7 +251,7 @@ export default function CaseStudies() {
               Want results like these?
             </h2>
             <p className="text-white/90 mb-6 max-w-2xl mx-auto">
-              Book a free consultation and we'll create a custom SEO strategy for your business.
+              Book a free consultation and we&apos;ll create a custom SEO strategy for your business.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <Button

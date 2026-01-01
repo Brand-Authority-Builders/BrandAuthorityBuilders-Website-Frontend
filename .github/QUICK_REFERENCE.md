@@ -9,8 +9,20 @@ npm run build         # Build the app
 npm audit             # Check for vulnerabilities
 npm ci                # Clean install (verifies package-lock.json)
 
+# Git hooks (Husky)
+npx lint-staged       # Test pre-commit hook
+npm run prepare       # Reinstall Husky hooks
+
 # Update CODEOWNERS file
 sed -i '' 's/@YOUR_GITHUB_USERNAME/@your-username/g' .github/CODEOWNERS
+
+# Commit with proper format (required by commit-msg hook)
+git commit -m "feat(scope): description"
+git commit -m "fix(api): resolve issue"
+
+# Skip hooks (use sparingly!)
+git commit --no-verify
+git push --no-verify
 
 # Commit and push workflows
 git add .github/

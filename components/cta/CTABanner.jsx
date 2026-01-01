@@ -24,7 +24,7 @@ export default function CTABanner() {
                 Ready to grow predictable organic revenue?
               </h3>
               <p className="mt-3 text-white/90 text-base md:text-lg max-w-2xl">
-                Book a short audit call and we'll show 3 quick wins you can implement in 30 days.
+                Book a short audit call and we&apos;ll show 3 quick wins you can implement in 30 days.
               </p>
             </div>
 

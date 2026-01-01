@@ -194,7 +194,7 @@ export default function About() {
               >
                 How We Work
               </Badge>
-              <h2 className="text-3xl font-bold mb-4">We don't believe in one-size-fits-all marketing.</h2>
+              <h2 className="text-3xl font-bold mb-4">We don&apos;t believe in one-size-fits-all marketing.</h2>
               <p className="text-gray-600 mt-3 max-w-2xl mx-auto text-lg">
                 Our approach is:
               </p>
@@ -231,7 +231,7 @@ export default function About() {
 
             <div className="text-center">
               <p className="text-lg text-gray-700 leading-relaxed max-w-3xl mx-auto">
-                Whether you're launching a new brand, scaling demand, or refining your digital presence, we tailor strategies to your goals and growth stage.
+                Whether you&apos;re launching a new brand, scaling demand, or refining your digital presence, we tailor strategies to your goals and growth stage.
               </p>
             </div>
           </div>
@@ -264,7 +264,7 @@ export default function About() {
                 </div>
                 <div className="mt-8 pt-8 border-t border-gray-200 text-center">
                   <p className="text-xl font-semibold text-gray-900">
-                    We don't just help you get seen — we help you get chosen.
+                    We don&apos;t just help you get seen — we help you get chosen.
                   </p>
                 </div>
               </CardContent>
@@ -343,10 +343,10 @@ export default function About() {
               
               <CardContent className="relative p-8 md:p-12 text-center">
                 <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">
-                  Let's Build Authority Together
+                  Let&apos;s Build Authority Together
                 </h2>
                 <p className="text-white/90 mb-6 max-w-2xl mx-auto">
-                  If you're ready to strengthen your digital presence, generate high-quality leads, and scale with confidence, Brand Authority Builders is your growth partner.
+                  If you&apos;re ready to strengthen your digital presence, generate high-quality leads, and scale with confidence, Brand Authority Builders is your growth partner.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-3 justify-center">
                   <Button

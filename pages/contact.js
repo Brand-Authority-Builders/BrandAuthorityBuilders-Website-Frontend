@@ -30,7 +30,7 @@ export default function Contact() {
               Contact / Book a Call
             </h1>
             <p className="text-gray-600 mt-4 text-lg max-w-2xl mx-auto">
-              Ready to grow your organic traffic? Book a strategy call and we'll show you 3 quick wins you can implement in 30 days.
+              Ready to grow your organic traffic? Book a strategy call and we&apos;ll show you 3 quick wins you can implement in 30 days.
             </p>
           </div>
 
@@ -42,7 +42,7 @@ export default function Contact() {
                 <CardHeader>
                   <CardTitle className="text-2xl">Send us a message</CardTitle>
                   <CardDescription>
-                    Fill out the form below and we'll get back to you within 24 hours.
+                    Fill out the form below and we&apos;ll get back to you within 24 hours.
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
@@ -115,7 +115,7 @@ export default function Contact() {
                     </div>
 
                     <p className="text-xs text-gray-500 text-center">
-                      By submitting this form, you agree to our privacy policy. We'll never share your information.
+                      By submitting this form, you agree to our privacy policy. We&apos;ll never share your information.
                     </p>
                   </form>
                 </CardContent>

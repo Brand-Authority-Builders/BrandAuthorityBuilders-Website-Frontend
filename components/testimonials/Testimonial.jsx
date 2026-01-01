@@ -16,7 +16,7 @@ export default function Testimonial({ quote, name, role, company }) {
       <CardContent className="p-6">
         <blockquote className="relative">
           <p className="text-gray-700 italic leading-relaxed mb-6">
-            "{quote}"
+            &ldquo;{quote}&rdquo;
           </p>
           
           <footer className="flex items-center gap-3 mt-4">

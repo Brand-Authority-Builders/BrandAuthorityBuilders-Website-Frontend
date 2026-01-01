@@ -2,7 +2,7 @@
 
 ## ✅ What Was Created
 
-I've set up a comprehensive GitHub Actions CI/CD pipeline for your repository. Here's everything that was added:
+I've set up a comprehensive GitHub Actions CI/CD pipeline with Git hooks for your repository. Here's everything that was added:
 
 ---
 
@@ -20,7 +20,14 @@ I've set up a comprehensive GitHub Actions CI/CD pipeline for your repository. H
 ├── PULL_REQUEST_TEMPLATE.md   # PR template
 ├── CODEOWNERS                 # Code ownership rules
 ├── dependabot.yml             # Automated dependency updates
-└── SETUP.md                   # Setup and configuration guide
+├── SETUP.md                   # Setup and configuration guide
+└── QUICK_REFERENCE.md         # Quick command reference
+
+.husky/
+├── pre-commit                 # Pre-commit hook (lint-staged)
+├── commit-msg                 # Commit message validation
+├── pre-push                   # Pre-push checks (lint + build)
+└── README.md                  # Husky documentation
 ```
 
 ---
@@ -77,6 +84,41 @@ I've set up a comprehensive GitHub Actions CI/CD pipeline for your repository. H
 - ⚡ Updates GitHub Actions automatically
 
 **Schedule:** Every Monday at 9:00 AM EST
+
+---
+
+## 🎣 Git Hooks (Husky)
+
+**What it does:**
+- 🔍 **Pre-Commit** - Runs lint-staged on changed files only
+- 📝 **Commit Message** - Validates conventional commit format
+- 🚀 **Pre-Push** - Runs full lint and build checks before push
+
+**Benefits:**
+- Catches errors before they reach the repository
+- Enforces code quality standards locally
+- Validates commit message format
+- Prevents broken code from being pushed
+
+**Hooks:**
+
+### Pre-Commit
+- Runs automatically before every commit
+- Only checks staged files (fast!)
+- Auto-fixes ESLint errors
+- Formats code automatically
+
+### Commit Message
+- Validates commit message format
+- Enforces conventional commits
+- Provides helpful error messages
+- Required format: `type(scope): description`
+
+### Pre-Push
+- Runs before pushing to remote
+- Full ESLint check on all files
+- Builds the entire application
+- Ensures no broken code is pushed
 
 ---
 

@@ -215,7 +215,7 @@ export default function Services({ services }) {
         <Card className="mt-16 border-[var(--brand-red)] bg-gradient-to-br from-white to-gray-50">
           <CardContent className="p-8 text-center">
             <h2 className="text-2xl font-bold mb-3">Not sure which service you need?</h2>
-            <p className="text-gray-600 mb-6">Book a free consultation and we'll create a custom SEO strategy for your business.</p>
+            <p className="text-gray-600 mb-6">Book a free consultation and we&apos;ll create a custom SEO strategy for your business.</p>
             <Button
               asChild
               size="lg"
