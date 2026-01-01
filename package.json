@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "prepare": "husky"
   },
   "dependencies": {
     "@radix-ui/react-accordion": "^1.2.12",
@@ -31,7 +32,18 @@
     "@tailwindcss/postcss": "^4.1.17",
     "eslint": "^9",
     "eslint-config-next": "16.0.5",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.2.7",
     "shadcn": "^3.6.2",
     "tailwindcss": "^4.1.17"
+  },
+  "lint-staged": {
+    "*.{js,jsx}": [
+      "eslint --fix",
+      "git add"
+    ],
+    "*.{json,md,css}": [
+      "git add"
+    ]
   }
 }

@@ -1,0 +1,35 @@
+# CODEOWNERS file
+# This file defines who is responsible for code in this repository
+# https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+# Default owners for everything in the repo
+# These owners will be requested for review when someone opens a pull request
+* @YOUR_GITHUB_USERNAME
+
+# Components
+/components/ @YOUR_GITHUB_USERNAME
+
+# Pages and routing
+/pages/ @YOUR_GITHUB_USERNAME
+
+# Styles
+/styles/ @YOUR_GITHUB_USERNAME
+
+# Configuration files
+*.json @YOUR_GITHUB_USERNAME
+*.config.* @YOUR_GITHUB_USERNAME
+
+# GitHub Actions workflows
+/.github/ @YOUR_GITHUB_USERNAME
+
+# Documentation
+*.md @YOUR_GITHUB_USERNAME
+/docs/ @YOUR_GITHUB_USERNAME
+
+# Public assets
+/public/ @YOUR_GITHUB_USERNAME
+
+# Dependencies
+package.json @YOUR_GITHUB_USERNAME
+package-lock.json @YOUR_GITHUB_USERNAME
+
