@@ -1,87 +1,103 @@
-import { CheckCircle } from "lucide-react"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Badge } from "@/components/ui/badge"
+import { Globe, BarChart3, Wrench, Target } from "lucide-react"
 
 export default function WhyChooseUs() {
   const items = [
     {
       title: "Global Timezone Support",
       desc: "We have team globally, ensuring smooth communication and faster execution in every time zone.",
+      icon: Globe,
+      badge: "24/7",
     },
     {
       title: "Transparent Reporting",
       desc: "Weekly updates, monthly strategy calls, dashboards, and clear KPI tracking.",
+      icon: BarChart3,
+      badge: "Weekly",
     },
     {
-      title: "Technical + Content Expertise",
-      desc: "We fix technical bottlenecks, build authority, and optimize content for AEO/GEO.",
+      title: "Expertise in every digital industry",
+      desc: "We have individual experts for each digital industry like SEO, B2B Lead Generation, Website Optimization. ",
+      icon: Wrench,
+      badge: "Expert",
     },
     {
       title: "ROI-First Execution",
       desc: "Everything is prioritized by impact—no fluff, no filler deliverables.",
+      icon: Target,
+      badge: "Results",
     },
   ]
 
   return (
     <section className="max-w-6xl mx-auto px-6 mt-16">
-      <h2 className="text-3xl sm:text-4xl font-bold text-center" style={{ color: "var(--charcoal)" }}>
-        Why Choose Us
-      </h2>
-
-      <p className="mt-4 text-center max-w-2xl mx-auto text-lg" style={{ color: "var(--slate)" }}>
-        A performance-driven SEO agency trusted by brands globally.
-      </p>
-
-      {/* wrapper with subtle background */}
-      <div
-        className="mt-12 rounded-3xl p-6 sm:p-10"
-        style={{
-          background: "linear-gradient(180deg, rgba(247,248,250,1) 0%, rgba(255,255,255,1) 100%)",
-          border: "1px solid rgba(15,23,32,0.04)",
-        }}
-      >
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-          {items.map((item, i) => (
-            <article
-              key={i}
-              className="card p-5 sm:p-6 transition-shadow hover:shadow-md flex flex-col sm:flex-row gap-4"
-              aria-labelledby={`why-${i}`}
-            >
-              {/* Icon: stacked on mobile, left-aligned on desktop */}
-              <div className="flex-shrink-0 flex items-start sm:items-center justify-center">
-                <CheckCircle
-                  className="text-[var(--brand-red)]"
-                  aria-hidden="true"
-                  // Tailwind-style sizing via className works with lucide-react
-                  // small on mobile, slightly larger on sm+
-                  size={24}
-                  strokeWidth={1.8}
-                />
-              </div>
-
-              <div>
-                <h3 id={`why-${i}`} className="text-lg sm:text-xl font-semibold" style={{ color: "var(--charcoal)" }}>
-                  {item.title}
-                </h3>
-
-                <p className="mt-2 text-sm leading-relaxed" style={{ color: "var(--slate)" }}>
-                  {item.desc}
-                </p>
-              </div>
-            </article>
-          ))}
-        </div>
+      <div className="text-center mb-12">
+        <Badge 
+          variant="secondary" 
+          className="mb-4 bg-[var(--brand-red-soft)] text-[var(--brand-red)]"
+        >
+          Why Choose Us
+        </Badge>
+        <h2 className="text-3xl sm:text-4xl font-bold" style={{ color: "var(--charcoal)" }}>
+          Why Choose Us
+        </h2>
+        <p className="mt-4 max-w-2xl mx-auto text-lg" style={{ color: "var(--slate)" }}>
+        A performance-driven digital marketing agency trusted by brands globally.
+        </p>
       </div>
 
-      <style jsx>{`
-        /* prefer reduced motion */
-        @media (prefers-reduced-motion: reduce) {
-          .card { transition: none !important; }
-        }
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        {items.map((item, i) => {
+          const Icon = item.icon
+          return (
+            <Card
+              key={i}
+              className="group relative overflow-hidden transition-all hover:shadow-lg hover:scale-[1.02] border-gray-200"
+              aria-labelledby={`why-${i}`}
+            >
+              <CardHeader>
+                <div className="flex items-start justify-between mb-2">
+                  <div
+                    className="w-12 h-12 rounded-xl flex items-center justify-center transition-all group-hover:scale-110"
+                    style={{
+                      background: "linear-gradient(135deg, var(--brand-red-soft) 0%, var(--mist) 100%)",
+                    }}
+                  >
+                    <Icon 
+                      className="w-6 h-6 text-[var(--brand-red)]" 
+                      strokeWidth={2}
+                    />
+                  </div>
+                  <Badge 
+                    variant="outline" 
+                    className="text-xs border-[var(--brand-red)] text-[var(--brand-red)]"
+                  >
+                    {item.badge}
+                  </Badge>
+                </div>
+                <CardTitle id={`why-${i}`} className="text-xl font-semibold">
+                  {item.title}
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm leading-relaxed text-gray-600">
+                  {item.desc}
+                </p>
+              </CardContent>
 
-        /* slightly increase icon size on larger screens */
-        @media (min-width: 640px) {
-          svg[aria-hidden="true"] { width: 28px; height: 28px; }
-        }
-      `}</style>
+              {/* Decorative gradient accent */}
+              <div
+                className="absolute left-0 right-0 bottom-0 h-1 opacity-0 group-hover:opacity-100 transition-opacity"
+                style={{
+                  background: "linear-gradient(90deg, var(--brand-red), var(--accent-gold))",
+                }}
+                aria-hidden
+              />
+            </Card>
+          )
+        })}
+      </div>
     </section>
   )
 }

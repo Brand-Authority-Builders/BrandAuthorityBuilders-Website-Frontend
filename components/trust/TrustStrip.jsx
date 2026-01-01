@@ -1,6 +1,7 @@
 // components/trust/TrustStrip.jsx
-'use client' // optional comment for clarity; pages router doesn't interpret this but library code will run on client.
+'use client'
 import { useEffect, useRef } from 'react'
+import { Card } from "@/components/ui/card"
 
 export default function TrustStrip({ logos = [] }) {
   const ref = useRef()
@@ -15,13 +16,25 @@ export default function TrustStrip({ logos = [] }) {
     }, 2500)
     return () => clearInterval(id)
   }, [logos])
+  
   return (
-    <div >
-      <div ref={ref} className="flex items-center justify-center gap-6 py-4 px-2">
+    <div className="overflow-hidden">
+      <div 
+        ref={ref} 
+        className="flex items-center justify-center gap-8 py-6 px-4 overflow-x-auto scrollbar-hide"
+        style={{ scrollBehavior: 'smooth' }}
+      >
         {logos.map((l, i) => (
-          <div key={i} className="h-20 flex items-center justify-center bg-white rounded">
-            <img src={l} alt={`logo-${i}`} className="max-h-50 object-cover" />
-          </div>
+          <Card 
+            key={i} 
+            className="flex-shrink-0 h-24 w-40 flex items-center justify-center bg-white border-gray-200 hover:shadow-lg transition-all p-4"
+          >
+            <img 
+              src={l} 
+              alt={`Partner logo ${i + 1}`} 
+              className="max-h-16 max-w-full object-contain grayscale hover:grayscale-0 transition-all" 
+            />
+          </Card>
         ))}
       </div>
     </div>
