@@ -354,9 +354,9 @@ export default function About() {
                     size="lg"
                     className="bg-white text-gray-900 hover:bg-gray-100 shadow-lg"
                   >
-                    <Link href="/contact">
+                    <a href="https://calendly.com/raghunathsingh-brandauthoritybuilders/30min" target="_blank" rel="noopener noreferrer">
                       Get Started
-                    </Link>
+                    </a>
                   </Button>
                   <Button
                     asChild

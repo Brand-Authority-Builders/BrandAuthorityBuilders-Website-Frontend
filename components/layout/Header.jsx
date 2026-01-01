@@ -68,7 +68,7 @@ export default function Header() {
               variant="outline"
               className="border-[var(--brand-red)] text-[var(--brand-red)] hover:bg-[var(--brand-red)] hover:text-white"
             >
-              <Link href="/contact">Book a Call</Link>
+              <a href="https://calendly.com/raghunathsingh-brandauthoritybuilders/30min" target="_blank" rel="noopener noreferrer">Book a Call</a>
             </Button>
           </nav>
 
@@ -79,7 +79,7 @@ export default function Header() {
               size="sm"
               className="bg-[var(--brand-red)] hover:bg-[var(--brand-red-dark)]"
             >
-              <Link href="/contact">Book</Link>
+              <a href="https://calendly.com/raghunathsingh-brandauthoritybuilders/30min" target="_blank" rel="noopener noreferrer">Book</a>
             </Button>
 
             <Sheet open={open} onOpenChange={setOpen}>
@@ -113,9 +113,9 @@ export default function Header() {
                     variant="outline"
                     className="mt-4 border-[var(--brand-red)] text-[var(--brand-red)]"
                   >
-                    <Link href="/contact" onClick={() => setOpen(false)}>
+                    <a href="https://calendly.com/raghunathsingh-brandauthoritybuilders/30min" target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>
                       Book a Call
-                    </Link>
+                    </a>
                   </Button>
                   <div className="pt-6 text-xs text-gray-500 border-t mt-4">
                     Contact:{" "}

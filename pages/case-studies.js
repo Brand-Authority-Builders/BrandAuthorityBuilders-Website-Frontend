@@ -54,10 +54,10 @@ export default function CaseStudies() {
                 size="lg"
                 className="bg-white text-gray-900 hover:bg-gray-100"
               >
-                <Link href="/contact">
+                <a href="https://calendly.com/raghunathsingh-brandauthoritybuilders/30min" target="_blank" rel="noopener noreferrer">
                   <Calendar className="mr-2 h-4 w-4" />
                   Book a Call
-                </Link>
+                </a>
               </Button>
               <Button
                 asChild
@@ -259,10 +259,10 @@ export default function CaseStudies() {
                 size="lg"
                 className="bg-white text-gray-900 hover:bg-gray-100 shadow-lg"
               >
-                <Link href="/contact">
+                <a href="https://calendly.com/raghunathsingh-brandauthoritybuilders/30min" target="_blank" rel="noopener noreferrer">
                   <Calendar className="mr-2 h-4 w-4" />
                   Book Free Consultation
-                </Link>
+                </a>
               </Button>
               <Button
                 asChild

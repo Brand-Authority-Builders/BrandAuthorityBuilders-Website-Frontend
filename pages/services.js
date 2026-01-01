@@ -125,9 +125,9 @@ export default function Services({ services }) {
           variant="outline"
           className="flex-1"
         >
-          <Link href="/contact">
+          <a href="https://calendly.com/raghunathsingh-brandauthoritybuilders/30min" target="_blank" rel="noopener noreferrer">
             Book a call
-          </Link>
+          </a>
         </Button>
       </CardFooter>
 
@@ -221,10 +221,10 @@ export default function Services({ services }) {
               size="lg"
               className="bg-[var(--brand-red)] hover:bg-[var(--brand-red-dark)]"
             >
-              <Link href="/contact">
+              <a href="https://calendly.com/raghunathsingh-brandauthoritybuilders/30min" target="_blank" rel="noopener noreferrer">
                 Book Free Consultation
                 <ArrowRight className="ml-2 h-4 w-4" />
-              </Link>
+              </a>
             </Button>
           </CardContent>
         </Card>

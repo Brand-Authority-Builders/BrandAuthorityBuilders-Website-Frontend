@@ -37,10 +37,10 @@ export default function Hero({ data }) {
               size="lg"
               className="bg-[var(--brand-red)] hover:bg-[var(--brand-red-dark)] shadow-lg shadow-red-200 hover:shadow-xl hover:shadow-red-300 transition-all"
             >
-              <Link href="/contact">
+              <a href="https://calendly.com/raghunathsingh-brandauthoritybuilders/30min" target="_blank" rel="noopener noreferrer">
                 Book a Strategy Call
                 <ArrowRight className="ml-2 h-4 w-4" />
-              </Link>
+              </a>
             </Button>
 
             <Button
