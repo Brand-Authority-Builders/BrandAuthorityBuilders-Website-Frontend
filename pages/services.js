@@ -163,7 +163,7 @@ export default function Services({ services }) {
             Our Services
           </Badge>
           <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight text-gray-900">
-            Our SEO Services
+            Our Services
           </h1>
           <p className="mt-4 text-lg text-gray-600 max-w-2xl mx-auto">
             Each service is structured as: Problem → What we do → Benefits → Deliverables → Timeline.

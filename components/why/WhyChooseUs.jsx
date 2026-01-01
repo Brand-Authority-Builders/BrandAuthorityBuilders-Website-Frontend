@@ -17,8 +17,8 @@ export default function WhyChooseUs() {
       badge: "Weekly",
     },
     {
-      title: "Technical + Content Expertise",
-      desc: "We fix technical bottlenecks, build authority, and optimize content for AEO/GEO.",
+      title: "Expertise in every digital industry",
+      desc: "We have individual experts for each digital industry like SEO, B2B Lead Generation, Website Optimization. ",
       icon: Wrench,
       badge: "Expert",
     },
@@ -43,7 +43,7 @@ export default function WhyChooseUs() {
           Why Choose Us
         </h2>
         <p className="mt-4 max-w-2xl mx-auto text-lg" style={{ color: "var(--slate)" }}>
-          A performance-driven SEO agency trusted by brands globally.
+        A performance-driven digital marketing agency trusted by brands globally.
         </p>
       </div>
 
