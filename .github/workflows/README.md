@@ -70,7 +70,7 @@ More comprehensive CI pipeline that runs on both pushes and pull requests.
 
 #### Build
 - Builds the application with cached dependencies
-- Uploads build artifacts for analysis
+- Verifies successful compilation
 - **Status:** Required
 
 #### Test
@@ -80,6 +80,7 @@ More comprehensive CI pipeline that runs on both pushes and pull requests.
 
 #### Analyze
 - Analyzes bundle size (PR only)
+- Rebuilds the app to analyze bundle sizes
 - Reports on JavaScript bundle sizes
 - Helps identify bundle bloat
 - **Status:** Informational
