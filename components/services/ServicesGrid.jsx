@@ -195,12 +195,20 @@ export default function ServicesGrid() {
                   )}
                 </DialogDescription>
               </DialogHeader>
-              <div className="flex justify-end mt-6">
+              <div className="flex justify-end gap-3 mt-6">
                 <Button
                   variant="outline"
                   onClick={() => setOpenDialog(null)}
                 >
                   Close
+                </Button>
+                <Button
+                  asChild
+                  className="bg-[var(--brand-red)] hover:bg-[var(--brand-red-dark)]"
+                >
+                  <a href="https://calendly.com/raghunathsingh-brandauthoritybuilders/30min" target="_blank" rel="noopener noreferrer">
+                    Book a Call
+                  </a>
                 </Button>
               </div>
             </DialogContent>

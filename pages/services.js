@@ -1,6 +1,5 @@
 // pages/services.jsx
 import Head from 'next/head'
-import Link from 'next/link'
 import Header from '../components/layout/Header'
 import Footer from '../components/layout/Footer'
 import SEO from '../components/seo/SEO'
@@ -14,10 +13,10 @@ export default function Services({ services }) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Service",
-    "name": "Brand Authority Builders — SEO Services",
+    "name": "Brand Authority Builders — Digital Marketing Services",
     "url": "https://yourdomain.com/services",
     "description":
-      "SEO services (Local, E-Commerce, Technical, On-Page, Content Marketing, Link Building, Generative Search Engines SEO) that increase organic traffic and revenue.",
+      "Comprehensive digital marketing services including SEO, B2B Lead Generation, Website Optimization, and Social Media solutions that drive growth and build brand authority.",
     "serviceType": services.map((s) => s.title),
     "provider": {
       "@type": "Organization",
@@ -27,14 +26,11 @@ export default function Services({ services }) {
   }
 
   // Categorize services
-  const technicalServices = services.filter(s => 
-    ['technical-seo', 'on-page-seo'].includes(s.slug)
+  const digitalServices = services.filter(s => 
+    ['seo-service', 'website-optimization'].includes(s.slug)
   )
-  const strategicServices = services.filter(s => 
-    ['local-seo', 'e-commerce-seo', 'seo-content-marketing', 'generative-search-engines-seo'].includes(s.slug)
-  )
-  const authorityServices = services.filter(s => 
-    ['link-building'].includes(s.slug)
+  const growthServices = services.filter(s => 
+    ['b2b-lead-generation', 'social-media'].includes(s.slug)
   )
 
   const ServiceCard = ({ s }) => (
@@ -110,20 +106,10 @@ export default function Services({ services }) {
         </div>
       </CardContent>
 
-      <CardFooter className="flex gap-3 pt-4 border-t">
+      <CardFooter className="pt-4 border-t">
         <Button
           asChild
-          className="flex-1 bg-[var(--brand-red)] hover:bg-[var(--brand-red-dark)]"
-        >
-          <Link href={`/services/${s.slug}`}>
-            Learn more
-          </Link>
-        </Button>
-
-        <Button
-          asChild
-          variant="outline"
-          className="flex-1"
+          className="w-full bg-[var(--brand-red)] hover:bg-[var(--brand-red-dark)]"
         >
           <a href="https://calendly.com/raghunathsingh-brandauthoritybuilders/30min" target="_blank" rel="noopener noreferrer">
             Book a call
@@ -151,7 +137,7 @@ export default function Services({ services }) {
         />
       </Head>
 
-      <SEO title="SEO Services — Brand Authority Builders" />
+      <SEO title="Services — Brand Authority Builders" />
       <Header />
 
       <main className="max-w-6xl mx-auto px-6 py-12 flex-1">
@@ -166,45 +152,36 @@ export default function Services({ services }) {
             Our Services
           </h1>
           <p className="mt-4 text-lg text-gray-600 max-w-2xl mx-auto">
-            Each service is structured as: Problem → What we do → Benefits → Deliverables → Timeline.
+            Comprehensive solutions to build your brand authority, drive growth, and achieve lasting digital success.
           </p>
         </header>
 
         <Tabs defaultValue="all" className="w-full">
-          <TabsList className="grid w-full max-w-2xl mx-auto grid-cols-4 mb-8">
+          <TabsList className="grid w-full max-w-2xl mx-auto grid-cols-3 mb-8">
             <TabsTrigger value="all">All Services</TabsTrigger>
-            <TabsTrigger value="technical">Technical</TabsTrigger>
-            <TabsTrigger value="strategic">Strategic</TabsTrigger>
-            <TabsTrigger value="authority">Authority</TabsTrigger>
+            <TabsTrigger value="digital">Digital Presence</TabsTrigger>
+            <TabsTrigger value="growth">Growth & Engagement</TabsTrigger>
           </TabsList>
 
           <TabsContent value="all" className="space-y-6">
-            <div className="grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-6 grid-cols-1 md:grid-cols-2">
               {services.map((s) => (
                 <ServiceCard key={s.slug} s={s} />
               ))}
             </div>
           </TabsContent>
 
-          <TabsContent value="technical" className="space-y-6">
+          <TabsContent value="digital" className="space-y-6">
             <div className="grid gap-6 grid-cols-1 md:grid-cols-2">
-              {technicalServices.map((s) => (
+              {digitalServices.map((s) => (
                 <ServiceCard key={s.slug} s={s} />
               ))}
             </div>
           </TabsContent>
 
-          <TabsContent value="strategic" className="space-y-6">
+          <TabsContent value="growth" className="space-y-6">
             <div className="grid gap-6 grid-cols-1 md:grid-cols-2">
-              {strategicServices.map((s) => (
-                <ServiceCard key={s.slug} s={s} />
-              ))}
-            </div>
-          </TabsContent>
-
-          <TabsContent value="authority" className="space-y-6">
-            <div className="grid gap-6 grid-cols-1 md:grid-cols-2">
-              {authorityServices.map((s) => (
+              {growthServices.map((s) => (
                 <ServiceCard key={s.slug} s={s} />
               ))}
             </div>
@@ -215,7 +192,7 @@ export default function Services({ services }) {
         <Card className="mt-16 border-[var(--brand-red)] bg-gradient-to-br from-white to-gray-50">
           <CardContent className="p-8 text-center">
             <h2 className="text-2xl font-bold mb-3">Not sure which service you need?</h2>
-            <p className="text-gray-600 mb-6">Book a free consultation and we&apos;ll create a custom SEO strategy for your business.</p>
+            <p className="text-gray-600 mb-6">Book a free consultation and we&apos;ll create a custom strategy tailored to your business goals.</p>
             <Button
               asChild
               size="lg"
@@ -239,113 +216,64 @@ export default function Services({ services }) {
 export async function getStaticProps() {
   const services = [
     {
-      title: 'Local SEO',
-      slug: 'local-seo',
-      short: 'Dominate your local market',
+      title: 'SEO Service',
+      slug: 'seo-service',
+      short: 'Advanced SEO solutions for lasting digital authority',
       content:
-        'Local SEO focuses on making your business the obvious choice for customers near you - maps, local packs, and on-site signals that convert searchers into visitors.',
-      problem: 'Poor local visibility and low inbound footfall or calls despite having a physical location.',
+        'Brand Authority Builders delivers advanced SEO solutions that help brands improve rankings, grow digital authority, and maintain consistent visibility. Our strategies are designed to strengthen your presence across both traditional search engines and AI-powered discovery platforms.',
+      problem: 'Brands struggle with inconsistent visibility, declining rankings, and adapting to evolving search algorithms and AI-driven discovery.',
       what:
-        'We optimize Google Business Profile, implement local schema, build high-quality citations, and produce location-specific content and review strategies.',
+        'We prioritize long-term authority over quick fixes. By combining strategic insight with technical precision, we help brands stay visible and competitive as search algorithms and user behavior continue to evolve. Our expertise covers Local SEO, E-commerce SEO, SaaS SEO, Technical SEO, and On-Page Optimization. We also focus on Content-Led SEO and high-quality Link Acquisition to build relevance, trust, and sustained search performance.',
       benefits:
-        'Higher visibility in local packs, more store visits and calls, and better conversion rates from nearby customers.',
+        'Improved rankings, stronger digital authority, consistent visibility across search platforms, and preparation for AI-driven results and conversational search.',
       deliverables:
-        'GMB setup and optimisation, citation audit plus fixes, local keyword map, local landing pages, review acquisition playbook.',
-      timeline: '4-12 weeks',
-    },
-    {
-      title: 'E-Commerce SEO',
-      slug: 'e-commerce-seo',
-      short: 'Generate revenue with your E-Commerce business',
-      content:
-        'E-commerce SEO improves product discoverability, indexation, and conversion - from category pages down to product schema and structured data.',
-      problem: 'Product pages not indexed or converting; organic shopping traffic is weak or irrelevant.',
-      what:
-        'We audit crawlability, fix product/category structure, implement product schema, optimize faceted navigation, and push conversion-led content changes.',
-      benefits:
-        'Greater organic transactions, improved AOV, better product visibility in search and shopping surfaces.',
-      deliverables:
-        'Site architecture plan, product and breadcrumb schema, canonical/facet strategy, product content briefs, tracking setup.',
+        'Comprehensive SEO strategy, technical audits, on-page optimization, content strategy, link acquisition plan, Generative Search Optimization, and performance tracking aligned with business objectives.',
       timeline: '3-6 months',
     },
     {
-      title: 'Technical SEO',
-      slug: 'technical-seo',
-      short: 'Fix each and every technical issue of your website',
+      title: 'B2B Lead Generation',
+      slug: 'b2b-lead-generation',
+      short: 'Data-driven solutions to scale your pipeline',
       content:
-        'Technical SEO is the foundation - faster pages, proper indexability, correct canonicalization and a healthy crawl budget.',
-      problem:
-        'Crawl issues, slow pages, poor indexability, JavaScript rendering problems or incorrect canonical signals.',
+        'Brand Authority Builders provides data-driven B2B lead generation solutions designed to scale pipeline and accelerate customer acquisition. Our approach focuses on connecting revenue teams with the right decision-makers at the right time.',
+      problem: 'Revenue teams struggle to identify high-intent prospects, resulting in inefficient outreach, low conversion rates, and slow pipeline growth.',
       what:
-        'We run a full technical crawl and log analysis, prioritize fixes, implement performance improvements, and advise on server/CDN and deployment best-practices.',
+        'We leverage high-quality data and advanced targeting to identify high-intent audiences that are most likely to convert. This ensures outreach efforts are efficient, relevant, and aligned with real buying signals. Our capabilities include Data as a Service and go-to-market strategy support that helps teams move faster with confidence. From market entry to expansion, we align data, messaging, and execution to drive measurable growth.',
       benefits:
-        'Improved crawl coverage, faster load times, and a stable technical foundation for content and link work to succeed.',
+        'Scaled pipeline, accelerated customer acquisition, efficient and relevant outreach, and improved deal velocity with actionable insights.',
       deliverables:
-        'Technical audit, prioritized fixes list, Core Web Vitals action plan, Lighthouse/CrUX evidence, deployment checklist.',
-      timeline: '4-12 weeks',
+        'High-quality prospect data, advanced targeting strategy, go-to-market support, proprietary LinkedIn contact-intelligence Chrome extension (free to start), and performance tracking.',
+      timeline: '4-8 weeks',
     },
     {
-      title: 'On-Page SEO',
-      slug: 'on-page-seo',
-      short: 'Optimize every textual and visual aspect of your webpage',
+      title: 'Website Optimization',
+      slug: 'website-optimization',
+      short: 'User-focused design that drives conversions',
       content:
-        'On-page SEO ensures each page matches user intent and search signals - metadata, headings, images, schema and internal linking.',
-      problem:
-        'Pages lack ranking signals, poor content hierarchy, thin content or inconsistent internal linking.',
+        'Brand Authority Builders provides advanced website optimization rooted in deep user research and modern web technologies. We focus on creating digital experiences that align with how real users think, navigate, and make decisions online.',
+      problem: 'Websites fail to convert visitors due to poor usability, slow performance, unclear navigation, and experiences that don\'t align with user behavior.',
       what:
-        'We create intent-driven content edits, title/meta rewrites, heading structure improvements, image optimization and internal linking maps.',
+        'Our approach transforms user behavior data into intuitive UI/UX design that improves clarity, usability, and conversion paths. Every design decision is intentional, ensuring visitors can easily find value and take action. We enhance both new and existing websites by optimizing structure, performance, and responsiveness across devices. This ensures faster load times, smoother interactions, and a consistent experience that supports business goals.',
       benefits:
-        'Higher relevance for target keywords, better dwell time, and improved organic conversion metrics.',
+        'Higher engagement, stronger retention, improved lead generation and conversion, faster load times, and seamless cross-device experiences.',
       deliverables:
-        'Page-by-page content briefs, updated meta and heading tags, optimized images, internal linking plan and A/B suggestions.',
-      timeline: '2-8 weeks',
+        'User research insights, UI/UX design improvements, performance optimization, responsive design implementation, and conversion path analysis.',
+      timeline: '6-12 weeks',
     },
     {
-      title: 'SEO Content Marketing',
-      slug: 'seo-content-marketing',
-      short: 'Generate content that ranks by considering intent of the user',
+      title: 'Social Media',
+      slug: 'social-media',
+      short: 'End-to-end solutions for brand growth',
       content:
-        'Content marketing aligned to SEO builds authority and funnels users through the buying journey - from awareness to conversion.',
-      problem:
-        'Content that does not match user intent, fails to rank, or does not convert visitors into leads/customers.',
+        'Brand Authority Builders provides end-to-end social media solutions designed to strengthen brand positioning and accelerate audience growth. We help brands build a consistent, credible presence across social platforms that aligns with their broader marketing objectives.',
+      problem: 'Brands struggle with inconsistent messaging, low engagement, and social media efforts that don\'t contribute to business growth or revenue.',
       what:
-        'We map keyword intent, build editorial calendars, produce conversion-focused long-form content and distribute it using organic PR and outreach.',
+        'Our strategies blend creative execution with data-driven planning to ensure content resonates with the right audiences. By leveraging analytics and behavioral insights, we optimize messaging, timing, and formats to maximize engagement and relevance. We manage the full social media lifecycle, from content strategy and production to publishing and performance tracking. This ensures every post contributes to brand trust, visibility, and long-term community growth.',
       benefits:
-        'Sustained organic growth, stronger topical authority, and content that brings qualified leads.',
+        'Strengthened brand positioning, accelerated audience growth, maximized engagement and relevance, and social media that supports demand generation, loyalty, and revenue growth.',
       deliverables:
-        'Keyword intent map, editorial calendar, content briefs, published assets, and performance reports.',
-      timeline: 'Ongoing (first wins in 8-12 weeks)',
-    },
-    {
-      title: 'Link Building',
-      slug: 'link-building',
-      short: 'Develop your brand\'s authority with ethical practices',
-      content:
-        'Quality backlinks remain a major ranking signal. We focus on high-signal placements and digital PR that drives measurable authority gains.',
-      problem: 'Low domain authority and weak referral signals for competitive keywords.',
-      what:
-        'We execute outreach campaigns, create linkable assets, secure editorial placements and partnerships through white-hat tactics.',
-      benefits:
-        'Stronger domain authority, improved rankings for competitive terms, and referral traffic from relevant sources.',
-      deliverables:
-        'Backlink acquisition strategy, outreach assets, monthly placements report, link quality and anchor analysis.',
-      timeline: 'Ongoing (monthly retainers recommended)',
-    },
-    {
-      title: 'Generative Search Engines SEO',
-      slug: 'generative-search-engines-seo',
-      short: 'Appear in every generative search engine',
-      content:
-        'Generative/AI-powered surfaces require concise, authoritative answers, strong citations and structured content to be surfaced as responses.',
-      problem:
-        'Missing presence in LLM-driven and AI-generated search results (snippets, answers), losing share of voice.',
-      what:
-        'We optimize content for direct answers, build citation-ready pages, include structured Q&A/HowTo schema and design summary blocks for AI consumption.',
-      benefits:
-        'Higher visibility in AI-powered answer surfaces, more branded impressions and referral traffic back to your site.',
-      deliverables:
-        'Answer-focused content, JSON-LD Q&A/HowTo schema, summary blocks, testing reports across generative engines.',
-      timeline: '4-16 weeks',
+        'Content strategy and calendar, creative production, publishing and scheduling, performance tracking and analytics, and ongoing optimization based on audience behavior.',
+      timeline: 'Ongoing',
     },
   ]
 

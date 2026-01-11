@@ -36,7 +36,7 @@ export default function Home({ services, caseStudies, hero }) {
     <Layout>
       <SEO
         title="Helping brands grow digitally at a global level"
-        description="Rank higher, grow traffic, and get predictable revenue. US & UK timezone support."
+        description="Rank higher, grow traffic, and get predictable revenue."
       />
 
 

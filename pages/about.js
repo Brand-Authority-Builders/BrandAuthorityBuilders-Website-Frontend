@@ -74,7 +74,6 @@ export default function About() {
   ]
 
   const stats = [
-    { number: "50+", label: "Brands Served" },
     { number: "120%", label: "Avg Traffic Increase" },
     { number: "3.2x", label: "Average ROI" },
     { number: "5+", label: "Years Experience" }
@@ -305,7 +304,7 @@ export default function About() {
                 </div>
                 <CardTitle className="text-2xl">Timezone & Support</CardTitle>
                 <CardDescription className="text-base mt-3">
-                  We provide US and UK timezone friendly calls and reporting. Our global team ensures 
+                  We provide timezone friendly calls and reporting. Our global team ensures 
                   you get timely responses and support when you need it most.
                 </CardDescription>
               </CardHeader>

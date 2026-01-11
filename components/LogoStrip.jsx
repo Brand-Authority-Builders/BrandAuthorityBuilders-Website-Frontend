@@ -5,11 +5,6 @@ export default function LogoStrip({ logos = [] }) {
     <section className="py-12 bg-white relative">
       <div className="max-w-6xl mx-auto px-6">
 
-        {/* Title (optional) */}
-        {/* <h3 className="text-center text-sm font-medium tracking-wide mb-8" style={{ color: "var(--slate)" }}>
-          Trusted by growing US & UK brands
-        </h3> */}
-
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-8 justify-items-center">
 
           {logos.length === 0

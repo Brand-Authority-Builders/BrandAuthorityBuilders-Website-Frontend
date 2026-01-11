@@ -8,7 +8,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Separator } from "@/components/ui/separator"
-import { Download, Calendar, TrendingUp, FileText } from "lucide-react"
+import { Calendar, TrendingUp, FileText } from "lucide-react"
 
 export default function CaseStudies() {
   const jsonLd = {
@@ -18,8 +18,8 @@ export default function CaseStudies() {
     "description": "Case studies: Delice Recipes and NeoTires — problems, actions, and results."
   }
 
-  const deliceImg = '/images/case-delice-gsc.png'
-  const neotiresImg = '/images/case-neotires-gsc.png'
+  const deliceImg = '/images/delice-recipes.png'
+  const neotiresImg = '/images/neotires.png'
 
   return (
     <div className="min-h-screen flex flex-col bg-gray-50">
@@ -48,7 +48,7 @@ export default function CaseStudies() {
               Problems → What we did → Results. Below are Delice Recipes & NeoTires.
             </p>
 
-            <div className="mt-6 flex justify-center gap-3">
+            <div className="mt-6 flex justify-center">
               <Button
                 asChild
                 size="lg"
@@ -57,17 +57,6 @@ export default function CaseStudies() {
                 <a href="https://calendly.com/raghunathsingh-brandauthoritybuilders/30min" target="_blank" rel="noopener noreferrer">
                   <Calendar className="mr-2 h-4 w-4" />
                   Book a Call
-                </a>
-              </Button>
-              <Button
-                asChild
-                variant="outline"
-                size="lg"
-                className="border-white/20 text-white hover:bg-white/10 hover:text-white"
-              >
-                <a href="/assets/Delice_Recipes_and_NeoTires.pdf">
-                  <Download className="mr-2 h-4 w-4" />
-                  Download PDF
                 </a>
               </Button>
             </div>
@@ -163,9 +152,9 @@ export default function CaseStudies() {
                   </Card>
                 </div>
 
-                <p className="mt-3 text-sm text-gray-600">
-                  Full annotated GSC charts available in PDF.
-                </p>
+              <p className="mt-3 text-sm text-gray-600">
+                Detailed performance metrics tracked over 6+ months.
+              </p>
               </div>
             </div>
           </div>
@@ -232,7 +221,7 @@ export default function CaseStudies() {
               <Separator className="my-4" />
 
               <p className="text-sm text-gray-600">
-                Full annotated GSC charts available in PDF.
+                Comprehensive traffic analysis and performance tracking.
               </p>
             </div>
           </div>
@@ -268,7 +257,7 @@ export default function CaseStudies() {
                 asChild
                 variant="outline"
                 size="lg"
-                className="border-white/40 text-white hover:bg-white/10 hover:text-white"
+                className="bg-transparent border-white/40 text-white hover:bg-white/10 hover:text-white"
               >
                 <Link href="/services">
                   View Services
