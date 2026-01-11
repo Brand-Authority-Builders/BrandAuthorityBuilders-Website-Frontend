@@ -18,8 +18,8 @@ export default function CaseStudies() {
     "description": "Case studies: Delice Recipes and NeoTires — problems, actions, and results."
   }
 
-  const deliceImg = '/images/case-delice-gsc.png'
-  const neotiresImg = '/images/case-neotires-gsc.png'
+  const deliceImg = '/images/delice-recipes.png'
+  const neotiresImg = '/images/neotires.png'
 
   return (
     <div className="min-h-screen flex flex-col bg-gray-50">
