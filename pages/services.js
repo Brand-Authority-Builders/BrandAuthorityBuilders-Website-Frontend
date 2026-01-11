@@ -1,6 +1,5 @@
 // pages/services.jsx
 import Head from 'next/head'
-import Link from 'next/link'
 import Header from '../components/layout/Header'
 import Footer from '../components/layout/Footer'
 import SEO from '../components/seo/SEO'
@@ -107,20 +106,10 @@ export default function Services({ services }) {
         </div>
       </CardContent>
 
-      <CardFooter className="flex gap-3 pt-4 border-t">
+      <CardFooter className="pt-4 border-t">
         <Button
           asChild
-          className="flex-1 bg-[var(--brand-red)] hover:bg-[var(--brand-red-dark)]"
-        >
-          <Link href={`/services/${s.slug}`}>
-            Learn more
-          </Link>
-        </Button>
-
-        <Button
-          asChild
-          variant="outline"
-          className="flex-1"
+          className="w-full bg-[var(--brand-red)] hover:bg-[var(--brand-red-dark)]"
         >
           <a href="https://calendly.com/raghunathsingh-brandauthoritybuilders/30min" target="_blank" rel="noopener noreferrer">
             Book a call

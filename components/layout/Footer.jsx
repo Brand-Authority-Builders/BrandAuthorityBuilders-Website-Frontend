@@ -92,13 +92,12 @@ export default function Footer() {
           </div>
 
           {/* Sitemap columns */}
-          <div className="md:col-span-2 grid grid-cols-2 sm:grid-cols-4 gap-6">
+          <div className="md:col-span-2 grid grid-cols-2 sm:grid-cols-3 gap-6">
             <div>
               <h4 className="text-sm font-semibold mb-3">Services</h4>
               <ul className="space-y-2 text-sm text-gray-600">
-                <li><Link href="/services/seo-audit" className="hover:underline hover:text-gray-900 transition">SEO Audit</Link></li>
-                <li><Link href="/services/technical-seo" className="hover:underline hover:text-gray-900 transition">Technical SEO</Link></li>
-                <li><Link href="/services/content" className="hover:underline hover:text-gray-900 transition">Content & Authority</Link></li>
+                <li><Link href="/services" className="hover:underline hover:text-gray-900 transition">All Services</Link></li>
+                <li><Link href="/contact" className="hover:underline hover:text-gray-900 transition">Get a Quote</Link></li>
               </ul>
             </div>
 
@@ -107,25 +106,33 @@ export default function Footer() {
               <ul className="space-y-2 text-sm text-gray-600">
                 <li><Link href="/about" className="hover:underline hover:text-gray-900 transition">About</Link></li>
                 <li><Link href="/case-studies" className="hover:underline hover:text-gray-900 transition">Case Studies</Link></li>
-                <li><Link href="/careers" className="hover:underline hover:text-gray-900 transition">Careers</Link></li>
+                <li><Link href="/contact" className="hover:underline hover:text-gray-900 transition">Contact</Link></li>
               </ul>
             </div>
 
             <div>
-              <h4 className="text-sm font-semibold mb-3">Resources</h4>
+              <h4 className="text-sm font-semibold mb-3">Connect</h4>
               <ul className="space-y-2 text-sm text-gray-600">
-                <li><Link href="/blog" className="hover:underline hover:text-gray-900 transition">Blog</Link></li>
-                <li><Link href="/guides" className="hover:underline hover:text-gray-900 transition">Guides</Link></li>
-                <li><Link href="/pricing" className="hover:underline hover:text-gray-900 transition">Pricing</Link></li>
-              </ul>
-            </div>
-
-            <div>
-              <h4 className="text-sm font-semibold mb-3">Legal</h4>
-              <ul className="space-y-2 text-sm text-gray-600">
-                <li><Link href="/privacy" className="hover:underline hover:text-gray-900 transition">Privacy</Link></li>
-                <li><Link href="/terms" className="hover:underline hover:text-gray-900 transition">Terms</Link></li>
-                <li><Link href="/security" className="hover:underline hover:text-gray-900 transition">Security</Link></li>
+                <li>
+                  <a 
+                    href="https://calendly.com/raghunathsingh-brandauthoritybuilders/30min" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="hover:underline hover:text-gray-900 transition"
+                  >
+                    Book a Call
+                  </a>
+                </li>
+                <li>
+                  <a 
+                    href="https://www.linkedin.com" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="hover:underline hover:text-gray-900 transition"
+                  >
+                    LinkedIn
+                  </a>
+                </li>
               </ul>
             </div>
           </div>
@@ -156,7 +163,7 @@ export default function Footer() {
             </form>
 
             <p className="mt-3 text-xs text-gray-500 max-w-xs">
-              By subscribing you agree to our <Link href="/privacy" className="underline hover:text-gray-700">privacy policy</Link>.
+              Weekly SEO and growth insights delivered to your inbox.
             </p>
           </div>
         </div>
@@ -171,7 +178,6 @@ export default function Footer() {
 
           <div className="flex items-center gap-4">
             <Link href="/contact" className="text-sm text-gray-600 hover:underline hover:text-gray-900 transition">Contact</Link>
-            <Link href="/sitemap.xml" className="text-sm text-gray-600 hover:underline hover:text-gray-900 transition">Sitemap</Link>
             <div className="hidden sm:flex items-center gap-3 text-xs text-gray-500">
               <span>Made with</span>
               <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden>
