@@ -170,9 +170,6 @@ export default function Contact() {
                     </div>
                     <div>
                       <div className="font-semibold text-sm">Location</div>
-                      <p className="text-sm text-gray-600">
-                        US & UK Timezones
-                      </p>
                     </div>
                   </div>
                 </CardContent>

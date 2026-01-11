@@ -28,7 +28,7 @@ export default function Footer() {
             </Link>
 
             <p className="text-sm text-gray-600 max-w-xs">
-              ROI-first SEO for US & UK brands — clear reporting, timezone aligned teams, and measurable growth.
+              ROI-first SEO for brands — clear reporting, timezone aligned teams, and measurable growth.
             </p>
 
             <div className="flex items-center gap-3 mt-3">
@@ -177,7 +177,7 @@ export default function Footer() {
               <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden>
                 <path d="M12 21s-8-6.7-8-11a5 5 0 0 1 10 0 5 5 0 0 1 10 0c0 4.3-8 11-8 11z" fill="currentColor" className="text-red-400"/>
               </svg>
-              <span>in UK & US timezones</span>
+              <span>by BrandAuthorityBuilders</span>
             </div>
           </div>
         </div>

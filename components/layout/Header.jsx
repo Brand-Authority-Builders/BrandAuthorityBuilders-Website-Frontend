@@ -39,9 +39,6 @@ export default function Header() {
               <span className="text-sm" style={{ color: "var(--charcoal)" }}>
                 Brand Authority Builders
               </span>
-              <span className="text-xs" style={{ color: "var(--slate)" }}>
-                SEO for US &amp; UK brand
-              </span>
             </div>
           </Link>
 
