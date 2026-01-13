@@ -157,10 +157,19 @@ export default function Services({ services }) {
         </header>
 
         <Tabs defaultValue="all" className="w-full">
-          <TabsList className="grid w-full max-w-2xl mx-auto grid-cols-3 mb-8">
-            <TabsTrigger value="all">All Services</TabsTrigger>
-            <TabsTrigger value="digital">Digital Presence</TabsTrigger>
-            <TabsTrigger value="growth">Growth & Engagement</TabsTrigger>
+          <TabsList className="grid w-full max-w-2xl mx-auto grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-0 h-auto sm:h-9 mb-8">
+            <TabsTrigger value="all" className="text-xs sm:text-sm">
+              <span className="hidden sm:inline">All Services</span>
+              <span className="sm:hidden">All</span>
+            </TabsTrigger>
+            <TabsTrigger value="digital" className="text-xs sm:text-sm">
+              <span className="hidden sm:inline">Digital Presence</span>
+              <span className="sm:hidden">Digital</span>
+            </TabsTrigger>
+            <TabsTrigger value="growth" className="text-xs sm:text-sm">
+              <span className="hidden sm:inline">Growth & Engagement</span>
+              <span className="sm:hidden">Growth</span>
+            </TabsTrigger>
           </TabsList>
 
           <TabsContent value="all" className="space-y-6">
