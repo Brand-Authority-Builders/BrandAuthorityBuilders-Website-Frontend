@@ -15,6 +15,12 @@ export default function Hero({ data }) {
 
         {/* LEFT TEXT SIDE */}
         <div className="animate-[fadeUp_0.8s_ease_0.1s_backwards]">
+          <Badge 
+            variant="secondary" 
+            className="mb-4 bg-[var(--brand-red-soft)] text-[var(--brand-red)] px-4 py-1.5"
+          >
+            Trusted by 50+ clients
+          </Badge>
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight">
             {data.headline}
           </h1>

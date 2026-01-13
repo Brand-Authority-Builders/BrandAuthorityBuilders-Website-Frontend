@@ -129,25 +129,25 @@ export default function CaseStudies() {
               {/* Results */}
               <div>
                 <h4 className="font-semibold text-gray-800 mb-3">Results</h4>
-                <div className="grid grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <Card className="text-center border-green-200 bg-green-50/50">
-                    <CardContent className="p-3">
-                      <div className="text-lg font-bold text-green-600">Recovery</div>
-                      <div className="text-xs text-gray-600 mt-1">After topical map</div>
+                    <CardContent className="p-4">
+                      <div className="text-xl font-bold text-green-600">Recovery</div>
+                      <div className="text-sm text-gray-600 mt-2">After topical map</div>
                     </CardContent>
                   </Card>
 
                   <Card className="text-center border-yellow-200 bg-yellow-50/50">
-                    <CardContent className="p-3">
-                      <div className="text-lg font-bold text-yellow-600">Dip</div>
-                      <div className="text-xs text-gray-600 mt-1">Due to editorial drift</div>
+                    <CardContent className="p-4">
+                      <div className="text-xl font-bold text-yellow-600">Dip</div>
+                      <div className="text-sm text-gray-600 mt-2">Due to editorial drift</div>
                     </CardContent>
                   </Card>
 
                   <Card className="text-center border-blue-200 bg-blue-50/50">
-                    <CardContent className="p-3">
-                      <div className="text-lg font-bold text-blue-600">Rebound</div>
-                      <div className="text-xs text-gray-600 mt-1">After trending-focus</div>
+                    <CardContent className="p-4">
+                      <div className="text-xl font-bold text-blue-600">Rebound</div>
+                      <div className="text-sm text-gray-600 mt-2">After trending-focus</div>
                     </CardContent>
                   </Card>
                 </div>

@@ -8,8 +8,8 @@ import Link from 'next/link'
 const SITE = {
   name: 'Brand Authority Builders',
   description: 'SEO Agency for brands — Rank higher, grow traffic, and get predictable revenue.',
-  url: 'https://your-domain.com', // <-- change this to your production domain
-  logo: 'https://your-domain.com/logo.png', // <-- change
+  url: 'http://brandauthoritybuilders.com',
+  logo: 'http://brandauthoritybuilders.com/logo.png',
   contactEmail: 'email@example.com', // <-- change
 }
 

@@ -7,7 +7,7 @@ import { Textarea } from "@/components/ui/textarea"
 import { Label } from "@/components/ui/label"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
-import { Mail, Phone, MapPin, Calendar, Send } from "lucide-react"
+import { Mail, Phone, MapPin, Calendar } from "lucide-react"
 
 export default function Contact() {
   return (
@@ -94,25 +94,14 @@ export default function Contact() {
                       />
                     </div>
 
-                    <div className="flex flex-col sm:flex-row gap-3">
-                      <Button 
-                        type="submit" 
-                        size="lg"
-                        className="flex-1 bg-[var(--brand-red)] hover:bg-[var(--brand-red-dark)]"
-                      >
-                        <Calendar className="mr-2 h-4 w-4" />
-                        Book a Strategy Call
-                      </Button>
-                      <Button 
-                        type="button" 
-                        variant="outline"
-                        size="lg"
-                        className="flex-1"
-                      >
-                        <Send className="mr-2 h-4 w-4" />
-                        Get Free SEO Plan
-                      </Button>
-                    </div>
+                    <Button 
+                      type="submit" 
+                      size="lg"
+                      className="w-full bg-[var(--brand-red)] hover:bg-[var(--brand-red-dark)]"
+                    >
+                      <Calendar className="mr-2 h-4 w-4" />
+                      Book a Strategy Call
+                    </Button>
 
                     <p className="text-xs text-gray-500 text-center">
                       By submitting this form, you agree to our privacy policy. We&apos;ll never share your information.
@@ -159,7 +148,6 @@ export default function Contact() {
                         href="tel:+1234567890" 
                         className="text-sm text-gray-600 hover:text-[var(--brand-red)] transition"
                       >
-                        +1 (234) 567-890
                       </a>
                     </div>
                   </div>
@@ -172,39 +160,6 @@ export default function Contact() {
                       <div className="font-semibold text-sm">Location</div>
                     </div>
                   </div>
-                </CardContent>
-              </Card>
-
-              {/* Quick Info Card */}
-              <Card className="shadow-lg border-[var(--brand-red)] bg-gradient-to-br from-white to-gray-50">
-                <CardContent className="p-6">
-                  <h3 className="font-bold text-lg mb-3">What to expect</h3>
-                  <ul className="space-y-2 text-sm text-gray-600">
-                    <li className="flex items-start gap-2">
-                      <svg className="w-5 h-5 text-green-500 shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
-                        <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                      </svg>
-                      <span>Response within 24 hours</span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <svg className="w-5 h-5 text-green-500 shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
-                        <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                      </svg>
-                      <span>Free SEO audit included</span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <svg className="w-5 h-5 text-green-500 shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
-                        <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                      </svg>
-                      <span>No commitment required</span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <svg className="w-5 h-5 text-green-500 shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
-                        <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                      </svg>
-                      <span>Custom strategy roadmap</span>
-                    </li>
-                  </ul>
                 </CardContent>
               </Card>
 
