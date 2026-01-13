@@ -353,7 +353,7 @@ export default function About() {
                     size="lg"
                     className="bg-white text-gray-900 hover:bg-gray-100 shadow-lg"
                   >
-                    <a href="https://calendly.com/raghunathsingh-brandauthoritybuilders/30min" target="_blank" rel="noopener noreferrer">
+                    <a href="https://calendly.com/arnav-brandauthoritybuilders/new-meeting" target="_blank" rel="noopener noreferrer">
                       Get Started
                     </a>
                   </Button>

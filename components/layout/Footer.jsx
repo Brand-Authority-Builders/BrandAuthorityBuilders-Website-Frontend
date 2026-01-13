@@ -115,7 +115,7 @@ export default function Footer() {
               <ul className="space-y-2 text-sm text-gray-600">
                 <li>
                   <a 
-                    href="https://calendly.com/raghunathsingh-brandauthoritybuilders/30min" 
+                    href="https://calendly.com/arnav-brandauthoritybuilders/new-meeting" 
                     target="_blank" 
                     rel="noopener noreferrer"
                     className="hover:underline hover:text-gray-900 transition"

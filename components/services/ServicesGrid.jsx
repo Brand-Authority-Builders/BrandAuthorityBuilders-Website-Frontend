@@ -206,7 +206,7 @@ export default function ServicesGrid() {
                   asChild
                   className="bg-[var(--brand-red)] hover:bg-[var(--brand-red-dark)]"
                 >
-                  <a href="https://calendly.com/raghunathsingh-brandauthoritybuilders/30min" target="_blank" rel="noopener noreferrer">
+                  <a href="https://calendly.com/arnav-brandauthoritybuilders/new-meeting" target="_blank" rel="noopener noreferrer">
                     Book a Call
                   </a>
                 </Button>

@@ -34,7 +34,7 @@ export default function CTABanner() {
                 size="lg"
                 className="bg-white text-gray-900 hover:bg-gray-100 shadow-lg font-semibold"
               >
-                <a href="https://calendly.com/raghunathsingh-brandauthoritybuilders/30min" target="_blank" rel="noopener noreferrer">
+                <a href="https://calendly.com/arnav-brandauthoritybuilders/new-meeting" target="_blank" rel="noopener noreferrer">
                   <Calendar className="mr-2 h-4 w-4" />
                   Book audit
                 </a>

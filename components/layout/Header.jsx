@@ -65,7 +65,7 @@ export default function Header() {
               variant="outline"
               className="border-[var(--brand-red)] text-[var(--brand-red)] hover:bg-[var(--brand-red)] hover:text-white"
             >
-              <a href="https://calendly.com/raghunathsingh-brandauthoritybuilders/30min" target="_blank" rel="noopener noreferrer">Book a Call</a>
+              <a href="https://calendly.com/arnav-brandauthoritybuilders/new-meeting" target="_blank" rel="noopener noreferrer">Book a Call</a>
             </Button>
           </nav>
 
@@ -76,7 +76,7 @@ export default function Header() {
               size="sm"
               className="bg-[var(--brand-red)] hover:bg-[var(--brand-red-dark)]"
             >
-              <a href="https://calendly.com/raghunathsingh-brandauthoritybuilders/30min" target="_blank" rel="noopener noreferrer">Book</a>
+              <a href="https://calendly.com/arnav-brandauthoritybuilders/new-meeting" target="_blank" rel="noopener noreferrer">Book</a>
             </Button>
 
             <Sheet open={open} onOpenChange={setOpen}>
@@ -110,7 +110,7 @@ export default function Header() {
                     variant="outline"
                     className="mt-4 border-[var(--brand-red)] text-[var(--brand-red)]"
                   >
-                    <a href="https://calendly.com/raghunathsingh-brandauthoritybuilders/30min" target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>
+                    <a href="https://calendly.com/arnav-brandauthoritybuilders/new-meeting" target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>
                       Book a Call
                     </a>
                   </Button>
