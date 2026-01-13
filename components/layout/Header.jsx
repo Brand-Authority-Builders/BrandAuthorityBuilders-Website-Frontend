@@ -23,7 +23,7 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50 backdrop-blur bg-white/85 border-b border-gray-200/60 shadow-sm">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
+        <div className="flex items-center justify-between h-20 sm:h-24">
           {/* Brand */}
           <Link
             href="/"
@@ -33,7 +33,7 @@ export default function Header() {
             <img
               src="/images/brandAuthority.png"
               alt="Brand Authority Builders Logo"
-              className="h-10 w-auto object-contain"
+              className="h-16 sm:h-20 w-auto object-contain"
             />
             <div className="hidden sm:flex flex-col leading-tight">
               <span className="text-sm" style={{ color: "var(--charcoal)" }}>
