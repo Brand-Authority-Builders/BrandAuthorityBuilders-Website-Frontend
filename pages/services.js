@@ -7,7 +7,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { Clock, ArrowRight } from "lucide-react"
+import { ArrowRight } from "lucide-react"
 
 export default function Services({ services }) {
   const jsonLd = {
@@ -62,13 +62,6 @@ export default function Services({ services }) {
               />
             </svg>
           </div>
-          <Badge 
-            variant="outline" 
-            className="text-xs border-[var(--brand-red)] text-[var(--brand-red)]"
-          >
-            <Clock className="w-3 h-3 mr-1" />
-            {s.timeline}
-          </Badge>
         </div>
         <CardTitle className="text-xl font-semibold">
           {s.title}

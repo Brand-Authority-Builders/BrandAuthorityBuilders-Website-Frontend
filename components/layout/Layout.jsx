@@ -58,7 +58,6 @@ export default function Layout({ children, meta = {} }) {
         <meta property="og:description" content={description} />
         <meta property="og:url" content={url} />
         <meta property="og:image" content={image} />
-        <meta name="twitter:card" content="summary_large_image" />
         <link rel="canonical" href={url} />
 
         {/* Prefetch common third-party endpoints (optional) */}

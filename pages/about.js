@@ -109,9 +109,9 @@ export default function About() {
         {/* Stats Section */}
         <section className="py-12 bg-white">
           <div className="max-w-6xl mx-auto px-6">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+            <div className="flex flex-wrap justify-center gap-6">
               {stats.map((stat, i) => (
-                <Card key={i} className="text-center border-gray-200 shadow-md">
+                <Card key={i} className="text-center border-gray-200 shadow-md w-full sm:w-[calc(50%-0.75rem)] md:w-[calc(25%-1.125rem)]">
                   <CardContent className="p-6">
                     <div className="text-3xl md:text-4xl font-bold text-[var(--brand-red)] mb-2">
                       {stat.number}

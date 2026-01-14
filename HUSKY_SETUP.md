@@ -193,7 +193,7 @@ git push
 ## 📊 Benefits
 
 ### For You
-✅ Catch errors before they reach GitHub  
+✅ Catch errors before committing  
 ✅ Consistent code quality  
 ✅ Clean git history  
 ✅ Faster code reviews  
@@ -241,7 +241,6 @@ git commit -m "feat(auth): add password reset functionality"
 ## 📚 Additional Resources
 
 - **Husky Docs:** [typicode.github.io/husky](https://typicode.github.io/husky/)
-- **Lint-Staged:** [github.com/okonet/lint-staged](https://github.com/okonet/lint-staged)
 - **Conventional Commits:** [conventionalcommits.org](https://www.conventionalcommits.org/)
 - **Hook Documentation:** `.husky/README.md`
 

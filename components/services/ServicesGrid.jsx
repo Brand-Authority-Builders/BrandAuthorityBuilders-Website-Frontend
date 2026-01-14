@@ -39,7 +39,10 @@ const services = [
     icon: Monitor,
     dialogContent: {
       title: 'Website Optimization',
-      description: 'Brand Authority Builders provides advanced website optimization grounded in user research and modern web technologies. We enhance both new and existing websites by translating user behavior into intuitive UI/UX that drives engagement, performance, and results.',
+      description: [
+        'Brand Authority Builders provides advanced website optimization grounded in user research and modern web technologies.',
+        'We enhance both new and existing websites by translating user behavior into intuitive UI/UX that drives engagement, performance, and results.'
+      ],
       capabilities: '',
       cta: ''
     }
@@ -51,7 +54,7 @@ const services = [
     icon: Share2,
     dialogContent: {
       title: 'Social Media',
-      description: 'Brand Authority Builders provides end-to-end social media solutions that strengthen brand positioning and accelerate audience growth. By combining creative execution with analytics and behavioral insights, we ensure your social channels drive engagement, trust, and business impact.',
+      description: ['Brand Authority Builders provides end-to-end social media solutions that strengthen brand positioning and accelerate audience growth.', 'By combining creative execution with analytics and behavioral insights, we ensure your social channels drive engagement, trust, and business impact.'],
       capabilities: '',
       cta: ''
     }
@@ -180,9 +183,17 @@ export default function ServicesGrid() {
                   {service.dialogContent.title}
                 </DialogTitle>
                 <DialogDescription className="text-base pt-4 space-y-4">
-                  <p className="text-gray-700 leading-relaxed">
-                    {service.dialogContent.description}
-                  </p>
+                  {Array.isArray(service.dialogContent.description) ? (
+                    service.dialogContent.description.map((paragraph, idx) => (
+                      <p key={idx} className="text-gray-700 leading-relaxed">
+                        {paragraph}
+                      </p>
+                    ))
+                  ) : (
+                    <p className="text-gray-700 leading-relaxed">
+                      {service.dialogContent.description}
+                    </p>
+                  )}
                   {service.dialogContent.capabilities && (
                     <p className="text-gray-700 leading-relaxed">
                       {service.dialogContent.capabilities}

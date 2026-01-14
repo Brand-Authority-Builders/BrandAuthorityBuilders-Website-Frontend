@@ -31,15 +31,10 @@ export default function Header() {
             aria-label="Brand Authority Builders home"
           >
             <img
-              src="/images/brandAuthority.png"
+              src="/images/brand-logo.png"
               alt="Brand Authority Builders Logo"
               className="h-16 sm:h-20 w-auto object-contain"
             />
-            <div className="hidden sm:flex flex-col leading-tight">
-              <span className="text-sm" style={{ color: "var(--charcoal)" }}>
-                Brand Authority Builders
-              </span>
-            </div>
           </Link>
 
           {/* Desktop nav */}
