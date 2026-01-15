@@ -112,10 +112,10 @@ export default function Header() {
                   <div className="pt-6 text-xs text-gray-500 border-t mt-4">
                     Contact:{" "}
                     <a
-                      href="mailto:hello@example.com"
+                      href="mailto:contact@brandauthoritybuilders.com"
                       className="underline text-gray-700"
                     >
-                      hello@example.com
+                      contact@brandauthoritybuilders.com
                     </a>
                   </div>
                 </nav>
