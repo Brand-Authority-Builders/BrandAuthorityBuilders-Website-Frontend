@@ -18,6 +18,7 @@ export default function Header() {
     { label: "Services", href: "/services" },
     { label: "Case Studies", href: "/case-studies" },
     { label: "About", href: "/about" },
+    { label: "Chrome Extension", href: "/linkedin-extension" },
   ]
 
   return (
