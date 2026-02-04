@@ -16,7 +16,7 @@ export default function Services({ services }) {
     "name": "Brand Authority Builders — Digital Marketing Services",
     "url": "https://yourdomain.com/services",
     "description":
-      "Comprehensive digital marketing services including SEO, B2B Lead Generation, Website Optimization, and Social Media solutions that drive growth and build brand authority.",
+      "Comprehensive digital marketing services including SEO, B2B Lead Generation, Website Optimization, Data as a Service, and LinkedIn Contact-Intelligence solutions that drive growth and build brand authority.",
     "serviceType": services.map((s) => s.title),
     "provider": {
       "@type": "Organization",
@@ -30,7 +30,7 @@ export default function Services({ services }) {
     ['seo-service', 'website-optimization'].includes(s.slug)
   )
   const growthServices = services.filter(s => 
-    ['b2b-lead-generation', 'social-media'].includes(s.slug)
+    ['b2b-lead-generation', 'daas', 'linkedin-extension'].includes(s.slug)
   )
 
   const ServiceCard = ({ s }) => (
@@ -233,18 +233,18 @@ export async function getStaticProps() {
       timeline: '3-6 months',
     },
     {
-      title: 'B2B Lead Generation',
+      title: 'B2B Lead Generation & GTM Enablement',
       slug: 'b2b-lead-generation',
       short: 'Data-driven solutions to scale your pipeline',
       content:
         'Brand Authority Builders provides data-driven B2B lead generation solutions designed to scale pipeline and accelerate customer acquisition. Our approach focuses on connecting revenue teams with the right decision-makers at the right time.',
-      problem: 'Revenue teams struggle to identify high-intent prospects, resulting in inefficient outreach, low conversion rates, and slow pipeline growth.',
+      problem: 'Revenue teams struggle to convert data into meetings and revenue due to poor targeting, weak messaging, and fragmented go-to-market execution. This results in inefficient outreach, low conversion rates, and slow pipeline growth.',
       what:
-        'We leverage high-quality data and advanced targeting to identify high-intent audiences that are most likely to convert. This ensures outreach efforts are efficient, relevant, and aligned with real buying signals. Our capabilities include Data as a Service and go-to-market strategy support that helps teams move faster with confidence. From market entry to expansion, we align data, messaging, and execution to drive measurable growth.',
+        'We combine high-intent data with go-to-market strategy and execution to help teams reach buyers at the moment intent is highest. This is not just lead generation—it\'s pipeline engineering. From market entry to expansion, we align data, messaging, and execution to drive measurable growth.',
       benefits:
-        'Scaled pipeline, accelerated customer acquisition, efficient and relevant outreach, and improved deal velocity with actionable insights.',
+        'A scaled and predictable pipeline, higher conversion rates, faster deal velocity, and stronger alignment between sales and marketing teams.',
       deliverables:
-        'High-quality prospect data, advanced targeting strategy, go-to-market support, proprietary LinkedIn contact-intelligence Chrome extension (free to start), and performance tracking.',
+        'Qualified B2B leads, high-intent targeting strategy, GTM strategy and playbooks, multichannel campaign execution, performance tracking, and ongoing optimization.',
       timeline: '4-8 weeks',
     },
     {
@@ -263,19 +263,34 @@ export async function getStaticProps() {
       timeline: '6-12 weeks',
     },
     {
-      title: 'Social Media',
-      slug: 'social-media',
-      short: 'End-to-end solutions for brand growth',
+      title: 'Data as a Service (High-Intent Data)',
+      slug: 'daas',
+      short: 'Accurate, real-time data to power revenue teams',
       content:
-        'Brand Authority Builders provides end-to-end social media solutions designed to strengthen brand positioning and accelerate audience growth. We help brands build a consistent, credible presence across social platforms that aligns with their broader marketing objectives.',
-      problem: 'Brands struggle with inconsistent messaging, low engagement, and social media efforts that don\'t contribute to business growth or revenue.',
+        'Brand Authority Builders provides high-intent Data as a Service designed to help revenue teams identify and prioritize buyers who are actively in-market. Our data solutions enable smarter targeting, better personalization, and faster pipeline movement across outbound, inbound, and ABM motions.',
+      problem: 'Most revenue teams rely on static, outdated, or low-signal datasets that fail to reflect real buying intent. This leads to wasted outreach, low engagement, and missed revenue opportunities.',
       what:
-        'Our strategies blend creative execution with data-driven planning to ensure content resonates with the right audiences. By leveraging analytics and behavioral insights, we optimize messaging, timing, and formats to maximize engagement and relevance. We manage the full social media lifecycle, from content strategy and production to publishing and performance tracking. This ensures every post contributes to brand trust, visibility, and long-term community growth.',
+        'We deliver continuously refreshed, high-quality B2B data enriched with firmographic, technographic, and behavioral intent signals. By identifying who is ready to buy and why, we help teams focus their efforts on the accounts and contacts most likely to convert.',
       benefits:
-        'Strengthened brand positioning, accelerated audience growth, maximized engagement and relevance, and social media that supports demand generation, loyalty, and revenue growth.',
+        'Improved connect and reply rates, reduced data decay, faster prospect qualification, and better prioritization of sales efforts with actionable intent insights.',
       deliverables:
-        'Content strategy and calendar, creative production, publishing and scheduling, performance tracking and analytics, and ongoing optimization based on audience behavior.',
+        'High-intent prospect and account datasets, enriched contact intelligence, ICP-aligned segmentation, custom scoring models, and ongoing data refresh and quality monitoring.',
       timeline: 'Ongoing',
+    },
+    {
+      title: 'LinkedIn Contact-Intelligence Chrome Extension',
+      slug: 'linkedin-extension',
+      short: 'Smarter prospecting inside LinkedIn',
+      content:
+        'Brand Authority Builders offers a proprietary LinkedIn contact-intelligence Chrome extension that helps sales and growth teams prospect more efficiently without leaving their workflow. The extension is designed to surface critical data exactly where prospecting happens.',
+      problem: 'Sales teams waste valuable time manually researching profiles, guessing buyer intent, and switching between multiple tools. This slows down outreach and limits personalization.',
+      what:
+        'We built a Chrome extension that delivers verified contact data, buying signals, and account insights in real time directly inside LinkedIn. This allows teams to identify decision-makers, enrich profiles instantly, and act on intent without friction.',
+      benefits:
+        'Faster prospecting, improved personalization, higher response rates, and zero disruption to existing workflows.',
+      deliverables:
+        'A free-to-start Chrome extension, verified contact and account intelligence, real-time data overlays, CRM export functionality, and optional upgrades to high-intent datasets.',
+      timeline: 'Immediate',
     },
   ]
 

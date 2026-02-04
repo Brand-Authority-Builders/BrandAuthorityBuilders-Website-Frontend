@@ -5,13 +5,13 @@ import Link from "next/link"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
-import { ArrowRight, Search, TrendingUp, Monitor, Share2, Mail } from "lucide-react"
+import { ArrowRight, Search, TrendingUp, Monitor, Database, Chrome, Mail } from "lucide-react"
 
 const services = [
   {
     id: 'seo',
     title: 'SEO',
-    description: "Rank #1 on search engines and get cited by LLM's",
+    description: "Rank #1 on search engines and get cited by LLM's to drive sustainable organic growth.",
     icon: Search,
     dialogContent: {
       title: 'SEO',
@@ -23,19 +23,22 @@ const services = [
   {
     id: 'b2b-lead-generation',
     title: 'B2B Lead Generation',
-    description: 'Get more leads with DaaS, High intent DaaS, and Go-To-Market (GTM) strategy',
+    description: 'Generate high-quality B2B leads by combining high-intent data, advanced targeting, and GTM strategy.',
     icon: TrendingUp,
     dialogContent: {
       title: 'B2B Lead Generation',
-      description: 'Brand Authority Builders provides data-driven B2B lead generation designed to scale pipeline and accelerate customer acquisition.',
-      capabilities: 'Our capabilities include Data as a Service, high-intent audience data, go-to-market strategy, and a proprietary LinkedIn contact-intelligence Chrome extension available free to get started.',
+      description: [
+        'We deliver data-driven B2B lead generation designed to scale pipeline and accelerate customer acquisition. Our approach focuses on identifying high-intent decision-makers and engaging them at the right moment with relevant, targeted outreach.',
+        'By combining high-intent data with go-to-market strategy and execution, we help revenue teams generate predictable, high-quality leads. This ensures outreach is efficient, conversion rates improve, and sales teams spend time on opportunities that matter.'
+      ],
+      capabilities: '',
       cta: ''
     }
   },
   {
     id: 'website-optimization',
     title: 'Website Optimization',
-    description: 'Get your brand website optimized by considering user behaviours',
+    description: 'Get your brand website optimized by considering user behaviours and conversion paths.',
     icon: Monitor,
     dialogContent: {
       title: 'Website Optimization',
@@ -48,13 +51,31 @@ const services = [
     }
   },
   {
-    id: 'social-media',
-    title: 'Social Media',
-    description: 'Get more traction from your social media',
-    icon: Share2,
+    id: 'daas',
+    title: 'Data as a Service (DaaS)',
+    description: 'Get continuously refreshed B2B data enriched with intent signals, firmographics, and behavioral insights.',
+    icon: Database,
     dialogContent: {
-      title: 'Social Media',
-      description: ['Brand Authority Builders provides end-to-end social media solutions that strengthen brand positioning and accelerate audience growth.', 'By combining creative execution with analytics and behavioral insights, we ensure your social channels drive engagement, trust, and business impact.'],
+      title: 'Data as a Service (DaaS)',
+      description: [
+        'Our Data as a Service provides high-quality, continuously refreshed B2B data enriched with real buying signals. We help revenue teams move beyond static lists by identifying accounts and contacts that show genuine intent to purchase.',
+        'With firmographic, technographic, and behavioral insights, our data enables smarter targeting, prioritization, and personalization. This allows teams to reduce wasted outreach, shorten sales cycles, and engage prospects with confidence.'
+      ],
+      capabilities: '',
+      cta: ''
+    }
+  },
+  {
+    id: 'linkedin-extension',
+    title: 'LinkedIn Chrome Extension',
+    description: 'Our LinkedIn Chrome extension delivers real-time contact intelligence and intent signals directly inside LinkedIn.',
+    icon: Chrome,
+    dialogContent: {
+      title: 'LinkedIn Chrome Extension',
+      description: [
+        'Our proprietary LinkedIn Chrome extension gives sales and growth teams instant access to verified contact data and intent insights directly within LinkedIn. It removes manual research and tool switching from the prospecting process.',
+        'Designed to be fast, simple, and free to start, the extension helps teams identify decision-makers, enrich profiles in real time, and export data seamlessly. This makes everyday prospecting more efficient and significantly improves response rates.'
+      ],
       capabilities: '',
       cta: ''
     }
@@ -62,7 +83,7 @@ const services = [
   {
     id: 'contact',
     title: "Didn't find the service you were looking for?",
-    description: "Contact us and we'll help you",
+    description: "Contact us and we'll help you design a custom solution tailored to your specific business needs.",
     icon: Mail,
     link: '/contact',
     isContact: true
