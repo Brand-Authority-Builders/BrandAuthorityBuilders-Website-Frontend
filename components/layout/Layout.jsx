@@ -7,9 +7,9 @@ import Link from 'next/link'
 
 const SITE = {
   name: 'Brand Authority Builders',
-  description: 'SEO Agency for brands — Rank higher, grow traffic, and get predictable revenue.',
-  url: 'http://brandauthoritybuilders.com',
-  logo: 'http://brandauthoritybuilders.com/logo.png',
+  description: 'Helping brands grow digitally at a global level.',
+  url: 'https://brandauthoritybuilders.com',
+  logo: 'https://brandauthoritybuilders.com/logo.png',
   contactEmail: 'email@example.com', // <-- change
 }
 

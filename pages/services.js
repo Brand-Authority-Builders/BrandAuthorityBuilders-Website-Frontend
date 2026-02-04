@@ -14,14 +14,14 @@ export default function Services({ services }) {
     "@context": "https://schema.org",
     "@type": "Service",
     "name": "Brand Authority Builders — Digital Marketing Services",
-    "url": "https://yourdomain.com/services",
+    "url": "https://brandauthoritybuilders.com/services",
     "description":
       "Comprehensive digital marketing services including SEO, B2B Lead Generation, Website Optimization, Data as a Service, and LinkedIn Contact-Intelligence solutions that drive growth and build brand authority.",
     "serviceType": services.map((s) => s.title),
     "provider": {
       "@type": "Organization",
       "name": "Brand Authority Builders",
-      "url": "https://yourdomain.com",
+      "url": "https://brandauthoritybuilders.com",
     },
   }
 

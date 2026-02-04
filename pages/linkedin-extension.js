@@ -165,7 +165,7 @@ export default function LinkedInExtension() {
 
               {/* Response Rate Badge */}
               <div className="absolute -top-4 -right-4 bg-gray-900 text-white px-4 py-2 rounded-lg shadow-lg rotate-3 z-20">
-                <span className="font-bold text-sm">+32% Response Rate</span>
+                <span className="font-bold text-sm">High Accuracy &gt; 85% </span>
               </div>
             </div>
           </div>

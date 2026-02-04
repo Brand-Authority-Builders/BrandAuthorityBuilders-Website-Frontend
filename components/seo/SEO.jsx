@@ -2,8 +2,8 @@ import Head from 'next/head'
 
 export default function SEO({ title, description, url, image, children }) {
   const siteTitle = title ? `${title} — Brand Authority Builders` : 'Brand Authority Builders'
-  const metaDesc = description || 'Top SEO Agency to Work With for Your Brand, grow traffic, and get predictable revenue.'
-  const metaUrl = url || 'https://your-domain.com'
+  const metaDesc = description || 'Helping brands grow digitally at a global level.'
+  const metaUrl = url || 'https://brandauthoritybuilders.com'
   const logo = image || `${metaUrl}/logo.png`
 
   const jsonLd = {
