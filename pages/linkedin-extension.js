@@ -64,7 +64,7 @@ export default function LinkedInExtension() {
 
               <div className="flex flex-col sm:flex-row gap-4 mb-8">
                 <a
-                  href="https://calendly.com/arnav-brandauthoritybuilders/new-meeting"
+                  href="https://chromewebstore.google.com/detail/brand-authority-builders/doocgmhlgnbohigglccfoopdmggdlfig?pli=1"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center justify-center text-center gap-2 bg-red-500 hover:bg-red-600 text-white px-8 py-4 rounded-xl font-bold text-lg shadow-lg hover:shadow-xl transition transform hover:-translate-y-0.5"
