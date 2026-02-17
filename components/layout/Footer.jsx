@@ -2,6 +2,7 @@ import Link from "next/link"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
+import { MapPin } from "lucide-react"
 
 export default function Footer() {
   const year = new Date().getFullYear()
@@ -32,7 +33,14 @@ export default function Footer() {
               ROI-first growth for brands — clear reporting, timezone aligned teams, and measurable growth.
             </p>
 
-            <div className="flex items-center gap-3 mt-3">
+            <div className="flex items-start gap-2 mt-4 text-xs text-gray-600">
+              <MapPin className="w-4 h-4 shrink-0 mt-0.5 text-gray-500" />
+              <p className="max-w-xs">
+                Building Q2, Aurum Q Parc, Thane - Belapur Rd, Reliance Corporate Park, MIDC Industrial Area, Ghansoli, Navi Mumbai, Maharashtra 400710
+              </p>
+            </div>
+
+            <div className="flex items-center gap-3 mt-4">
               <Button
                 variant="ghost"
                 size="icon"

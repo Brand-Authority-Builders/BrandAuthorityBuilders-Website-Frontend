@@ -8,7 +8,7 @@ import { Textarea } from "@/components/ui/textarea"
 import { Label } from "@/components/ui/label"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
-import { Mail, Phone, Calendar, CheckCircle2, AlertCircle } from "lucide-react"
+import { Mail, Phone, Calendar, CheckCircle2, AlertCircle, MapPin } from "lucide-react"
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -254,6 +254,18 @@ export default function Contact() {
                       >
                         +91 7006615176
                       </a>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3">
+                    <div className="w-10 h-10 rounded-lg bg-[var(--brand-red-soft)] flex items-center justify-center shrink-0">
+                      <MapPin className="w-5 h-5 text-[var(--brand-red)]" />
+                    </div>
+                    <div>
+                      <div className="font-semibold text-sm">Address</div>
+                      <p className="text-sm text-gray-600">
+                        Building Q2, Aurum Q Parc, Thane - Belapur Rd, Reliance Corporate Park, MIDC Industrial Area, Ghansoli, Navi Mumbai, Maharashtra 400710
+                      </p>
                     </div>
                   </div>
                 </CardContent>
