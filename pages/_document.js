@@ -14,6 +14,29 @@ class MyDocument extends Document {
         <body>
           <Main />
           <NextScript />
+          
+          <script
+            type="text/javascript"
+            id="zsiqchat"
+            dangerouslySetInnerHTML={{
+              __html: `
+                var $zoho = $zoho || {};
+                $zoho.salesiq = $zoho.salesiq || {
+                  widgetcode: "siq1cef2cdbd363b746a31681ade439216c6caf427d8a25f2fb4fde37a4a67d14d0768dd17a1c08435d38c106d740f0bd08",
+                  values: {},
+                  ready: function(){}
+                };
+                var d = document;
+                s = d.createElement("script");
+                s.type = "text/javascript";
+                s.id = "zsiqscript";
+                s.defer = true;
+                s.src = "https://salesiq.zoho.in/widget";
+                t = d.getElementsByTagName("script")[0];
+                t.parentNode.insertBefore(s, t);
+              `
+            }}
+          />
         </body>
       </Html>
     )
