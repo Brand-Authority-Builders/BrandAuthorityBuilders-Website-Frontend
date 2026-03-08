@@ -1,90 +1,110 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/pages/api-reference/create-next-app).
+# Brand Authority Builders — Frontend
 
-## Getting Started
+Next.js frontend for the Brand Authority Builders platform. Handles authentication, the marketing site, and the user dashboard (enrichment history, profiles, and bulk run tracking).
 
-### 1. Install Dependencies
+## Tech Stack
+
+| Layer | Technology |
+|-------|-----------|
+| Framework | Next.js (Pages Router) |
+| Styling | Tailwind CSS + shadcn/ui |
+| Auth | JWT via `lib/auth.js` (localStorage) |
+| API Client | `lib/api.js` — calls `bab-extension-backend` |
+
+## Quick Start
+
+### 1. Install dependencies
 
 ```bash
 npm install
 ```
 
-### 2. Set Up Environment Variables
+### 2. Configure environment
 
-The contact form requires Supabase to store submissions. Follow these steps:
+Create a `.env.local` file:
 
-1. Create a `.env.local` file in the root directory
-2. Add your Supabase credentials (see `ENV_SETUP.md` for details)
-3. Follow the complete setup guide in `SUPABASE_SETUP.md`
+```env
+# Required for the contact form (Supabase)
+NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+```
 
-### 3. Run the Development Server
+### 3. Run the dev server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `pages/index.js`. The page auto-updates as you edit the file.
-
-[API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.js`.
-
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) instead of React pages.
-
-This project uses [`next/font`](https://nextjs.org/docs/pages/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Features
-
-- 🎨 Modern, responsive design with Tailwind CSS
-- 📝 Contact form with Supabase database integration
-- 🔒 Server-side validation and error handling
-- 📱 Mobile-friendly interface
-- 🎯 SEO optimized pages
+Open [http://localhost:3000](http://localhost:3000).
 
 ## Project Structure
 
 ```
-├── components/          # React components
-│   ├── layout/         # Header, Footer, Layout
-│   ├── ui/             # shadcn/ui components
-│   ├── hero/           # Hero sections
+├── components/
+│   ├── dashboard/
+│   │   ├── BulkRunsSection.jsx   # Bulk runs list + detail views
+│   │   ├── OverviewSection.jsx
+│   │   ├── ProfilesSection.jsx
+│   │   ├── Sidebar.jsx
+│   │   ├── Charts.jsx
+│   │   ├── StatusBadge.jsx
+│   │   └── utils.js
+│   ├── layout/                   # Header, Footer, Layout
+│   └── ui/                       # shadcn/ui components
+├── pages/
+│   ├── dashboard/
+│   │   └── [[...slug]].js        # Dashboard catch-all route (see routing below)
+│   ├── login.js
+│   ├── signup.js
+│   ├── index.js
 │   └── ...
-├── pages/              # Next.js pages
-│   ├── api/            # API routes (contact form endpoint)
-│   ├── index.js        # Homepage
-│   ├── about.js        # About page
-│   ├── services.js     # Services page
-│   ├── contact.js      # Contact page
-│   └── ...
-├── lib/                # Utility functions
-│   └── supabase.js     # Supabase client
-├── styles/             # Global styles
-└── public/             # Static assets
+├── lib/
+│   ├── api.js                    # API client (calls bab-extension-backend)
+│   └── auth.js                   # Token/user helpers (localStorage)
+└── public/
 ```
 
-## Contact Form Setup
+## Dashboard Routing
 
-The contact form (`/contact`) uses Supabase to store submissions. To set it up:
+The dashboard uses a Next.js optional catch-all route (`pages/dashboard/[[...slug]].js`) to provide clean URL-based navigation:
 
-1. **Read the setup guide**: `SUPABASE_SETUP.md` (complete step-by-step instructions)
-2. **Configure environment**: `ENV_SETUP.md` (environment variables)
-3. **Test locally**: Submit a test form after setup
-4. **Deploy to production**: Add environment variables to your hosting platform
+| URL | View |
+|-----|------|
+| `/dashboard` | Overview |
+| `/dashboard/profiles` | Profiles (enrichment history) |
+| `/dashboard/bulk-runs` | Bulk Runs list |
+| `/dashboard/bulk-runs/:run_id` | Specific bulk run detail |
 
-## Learn More
+### Extension → Dashboard handoff
 
-To learn more about Next.js, take a look at the following resources:
+When the Chrome extension triggers a bulk export, it:
+1. Fires `POST /api/bulk/scrape-profiles` in the background (no await)
+2. Opens `/dashboard/bulk-runs?token=<jwt>` in a new tab
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn-pages-router) - an interactive Next.js tutorial.
+The dashboard reads the `?token=` param on load, stores it in localStorage, strips it from the URL, and navigates directly to the Bulk Runs section.
 
-## Deploy on Vercel
+## API Client
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+`lib/api.js` connects to `https://prod.backend.brandauthoritybuilders.com`:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/pages/building-your-application/deploying) for more details.
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| `POST` | `/api/auth/login` | Login |
+| `POST` | `/api/auth/signup` | Sign up |
+| `GET` | `/api/auth/verify` | Verify token |
+| `POST` | `/api/auth/logout` | Logout |
+| `GET` | `/api/enrichment/credits` | Fetch credit balance |
+| `GET` | `/api/enrichment/history` | Enrichment history |
+| `GET` | `/api/bulk/runs` | List bulk runs for current user |
+| `GET` | `/api/bulk/runs/:run_id` | Profiles in a specific bulk run |
+
+## Deployment
+
+Deploy to Vercel (recommended) or any Node.js host:
+
+```bash
+npm run build
+npm start
+```
+
+Add environment variables to your hosting platform for production.

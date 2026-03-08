@@ -38,101 +38,12 @@ function RunStatusBadge({ status }) {
   )
 }
 
-// ─── Dummy data ───────────────────────────────────────────────────────────────
-
-const DUMMY_BULK_RUNS = [
-  {
-    id: 'run_a1b2c3d4e5f6',
-    name: 'Q1 Sales Outreach',
-    status: 'COMPLETED',
-    type: 'email',
-    total_profiles: 150,
-    completed_profiles: 147,
-    failed_profiles: 3,
-    created_at: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(),
-    completed_at: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000 + 28 * 60 * 1000).toISOString(),
-  },
-  {
-    id: 'run_b2c3d4e5f6a1',
-    name: 'Enterprise Prospects',
-    status: 'IN_PROGRESS',
-    type: 'both',
-    total_profiles: 200,
-    completed_profiles: 88,
-    failed_profiles: 4,
-    created_at: new Date(Date.now() - 25 * 60 * 1000).toISOString(),
-  },
-  {
-    id: 'run_c3d4e5f6a1b2',
-    name: 'Marketing Team List',
-    status: 'COMPLETED',
-    type: 'both',
-    total_profiles: 50,
-    completed_profiles: 50,
-    failed_profiles: 0,
-    created_at: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString(),
-    completed_at: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000 + 12 * 60 * 1000).toISOString(),
-  },
-  {
-    id: 'run_d4e5f6a1b2c3',
-    name: 'Tech Founders SaaS',
-    status: 'FAILED',
-    type: 'phone',
-    total_profiles: 75,
-    completed_profiles: 11,
-    failed_profiles: 64,
-    created_at: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString(),
-  },
-  {
-    id: 'run_e5f6a1b2c3d4',
-    name: 'Series A Founders',
-    status: 'CREATED',
-    type: 'email',
-    total_profiles: 100,
-    completed_profiles: 0,
-    failed_profiles: 0,
-    created_at: new Date(Date.now() - 3 * 60 * 1000).toISOString(),
-  },
-  {
-    id: 'run_f6a1b2c3d4e5',
-    name: 'EMEA SDR Campaign',
-    status: 'COMPLETED',
-    type: 'phone',
-    total_profiles: 30,
-    completed_profiles: 28,
-    failed_profiles: 2,
-    created_at: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000).toISOString(),
-    completed_at: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000 + 8 * 60 * 1000).toISOString(),
-  },
-]
-
-const DUMMY_RUN_PROFILES = [
-  { id: 'p01', status: 'FINISHED', type: 'email', result: { fullName: 'Sarah Johnson', email: 'sarah.johnson@techcorp.com' }, profile: { name: 'Sarah Johnson', url: 'https://linkedin.com/in/sarah-johnson' }, created_at: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString() },
-  { id: 'p02', status: 'FINISHED', type: 'email', result: { fullName: 'Marcus Chen', email: 'm.chen@innovate.io' }, profile: { name: 'Marcus Chen', url: 'https://linkedin.com/in/marcus-chen' }, created_at: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString() },
-  { id: 'p03', status: 'FINISHED', type: 'phone', result: { fullName: 'Priya Sharma', phone: '+1 415 555 0192' }, profile: { name: 'Priya Sharma', url: 'https://linkedin.com/in/priya-sharma' }, created_at: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString() },
-  { id: 'p04', status: 'FINISHED', type: 'both', result: { fullName: 'James O\'Brien', email: 'james@obrien.co', phone: '+44 7700 900123' }, profile: { name: "James O'Brien", url: 'https://linkedin.com/in/james-obrien' }, created_at: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString() },
-  { id: 'p05', status: 'FINISHED', type: 'email', result: { fullName: 'Elena Vasquez', email: 'elena.v@scale.ai' }, profile: { name: 'Elena Vasquez', url: 'https://linkedin.com/in/elena-vasquez' }, created_at: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString() },
-  { id: 'p06', status: 'FAILED', type: 'email', result: {}, profile: { name: 'David Kim', url: 'https://linkedin.com/in/david-kim' }, created_at: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString() },
-  { id: 'p07', status: 'FINISHED', type: 'both', result: { fullName: 'Amara Obi', email: 'amara@ventures.ng', phone: '+234 801 234 5678' }, profile: { name: 'Amara Obi', url: 'https://linkedin.com/in/amara-obi' }, created_at: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString() },
-  { id: 'p08', status: 'FINISHED', type: 'email', result: { fullName: 'Tom Andreessen', email: 'tom@a16z.com' }, profile: { name: 'Tom Andreessen', url: 'https://linkedin.com/in/tom-andreessen' }, created_at: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString() },
-  { id: 'p09', status: 'FINISHED', type: 'phone', result: { fullName: 'Nina Patel', phone: '+1 650 555 0187' }, profile: { name: 'Nina Patel', url: 'https://linkedin.com/in/nina-patel' }, created_at: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString() },
-  { id: 'p10', status: 'FINISHED', type: 'email', result: { fullName: 'Lucas Weber', email: 'lucas.weber@stripe.com' }, profile: { name: 'Lucas Weber', url: 'https://linkedin.com/in/lucas-weber' }, created_at: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString() },
-  { id: 'p11', status: 'FINISHED', type: 'both', result: { fullName: 'Sophie Müller', email: 's.muller@fintech.de', phone: '+49 30 12345678' }, profile: { name: 'Sophie Müller', url: 'https://linkedin.com/in/sophie-muller' }, created_at: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString() },
-  { id: 'p12', status: 'FAILED', type: 'phone', result: {}, profile: { name: 'Ryan Nakamura', url: 'https://linkedin.com/in/ryan-nakamura' }, created_at: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString() },
-  { id: 'p13', status: 'FINISHED', type: 'email', result: { fullName: 'Fatima Al-Rashid', email: 'fatima@arabventures.ae' }, profile: { name: 'Fatima Al-Rashid', url: 'https://linkedin.com/in/fatima-alrashid' }, created_at: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString() },
-  { id: 'p14', status: 'FINISHED', type: 'email', result: { fullName: 'Carlos Mendoza', email: 'c.mendoza@latam.vc' }, profile: { name: 'Carlos Mendoza', url: 'https://linkedin.com/in/carlos-mendoza' }, created_at: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString() },
-  { id: 'p15', status: 'IN_PROGRESS', type: 'both', result: {}, profile: { name: 'Alex Thompson', url: 'https://linkedin.com/in/alex-thompson' }, created_at: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString() },
-]
-
 // ─── BulkRunCard ─────────────────────────────────────────────────────────────
 
 function BulkRunCard({ run, onClick }) {
-  const total = run.total_profiles ?? run.totalProfiles ?? 0
-  const completed = run.completed_profiles ?? run.completedProfiles ?? 0
-  const failed = run.failed_profiles ?? run.failedProfiles ?? 0
-  const pct = total > 0 ? Math.round((completed / total) * 100) : 0
+  const total = run.profile_count ?? 0
   const isActive = run.status === 'IN_PROGRESS' || run.status === 'CREATED'
-  const shortId = String(run.id || '').slice(-8).toUpperCase() || '—'
+  const shortId = String(run.run_id || '').slice(-8).toUpperCase() || '—'
 
   return (
     <div
@@ -141,30 +52,26 @@ function BulkRunCard({ run, onClick }) {
     >
       <div className="flex items-start justify-between mb-2">
         <div className="min-w-0 flex-1 mr-2">
-          <p className="text-sm font-bold text-gray-900 truncate">{run.name || `Run #${shortId}`}</p>
-          <p className="text-[10px] text-gray-400 mt-0.5 font-mono">{shortId} · {formatDate(run.created_at || run.createdAt)}</p>
+          <p className="text-sm font-bold text-gray-900 truncate">Run #{shortId}</p>
+          <p className="text-[10px] text-gray-400 mt-0.5 font-mono">{shortId} · {formatDate(run.created_at)}</p>
         </div>
         <RunStatusBadge status={run.status} />
       </div>
 
       <div className="flex items-center gap-2 mb-4">
-        <RunTypeBadge type={run.type} />
+        <RunTypeBadge type={run.enrich_type} />
       </div>
 
       <div className="space-y-1.5 mb-4">
         <div className="flex justify-between text-xs text-gray-500">
-          <span>{completed} completed</span>
-          <span>{total} total</span>
+          <span>{total} profile{total !== 1 ? 's' : ''}</span>
+          <span className={isActive ? 'text-blue-500 font-medium' : ''}>{run.status?.replace(/_/g, ' ')}</span>
         </div>
         <div className="h-1.5 bg-gray-100 rounded-full overflow-hidden">
           <div
-            className={`h-full rounded-full transition-all duration-700 ${isActive ? 'animate-pulse' : ''}`}
-            style={{ width: `${pct}%`, backgroundColor: run.status === 'FAILED' ? '#ef4444' : '#D34E4E' }}
+            className={`h-full rounded-full transition-all duration-700 ${isActive ? 'w-1/3 animate-pulse' : run.status === 'COMPLETED' ? 'w-full' : 'w-0'}`}
+            style={{ backgroundColor: run.status === 'FAILED' ? '#ef4444' : '#D34E4E' }}
           />
-        </div>
-        <div className="flex justify-between text-[10px] text-gray-400">
-          <span>{pct}%</span>
-          {failed > 0 && <span className="text-red-500">{failed} failed</span>}
         </div>
       </div>
 
@@ -176,28 +83,54 @@ function BulkRunCard({ run, onClick }) {
 }
 
 // ─── BulkRunDetail ────────────────────────────────────────────────────────────
+// Self-contained: fetches its own run metadata and profiles.
 
-function BulkRunDetail({ run, details, loading, lastRefresh, onBack, onRefresh }) {
+export function BulkRunDetail({ token, runId, onBack }) {
+  const [run, setRun] = useState(null)
+  const [details, setDetails] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [lastRefresh, setLastRefresh] = useState(null)
   const [selectedKeys, setSelectedKeys] = useState(new Set())
   const [page, setPage] = useState(1)
   const [pageSize, setPageSize] = useState(10)
   const [nameFilter, setNameFilter] = useState('')
 
-  const total = run.total_profiles ?? run.totalProfiles ?? details.length
-  const completed = run.completed_profiles ?? run.completedProfiles ?? details.filter((e) => e.status === 'FINISHED').length
-  const failed = run.failed_profiles ?? run.failedProfiles ?? details.filter((e) => e.status === 'FAILED').length
-  const inProgress = total - completed - failed
-  const pct = total > 0 ? Math.round((completed / total) * 100) : 0
-  const isActive = run.status === 'IN_PROGRESS' || run.status === 'CREATED'
+  const fetchAll = useCallback(async () => {
+    try {
+      const [runsRes, detailRes] = await Promise.all([
+        apiClient.getBulkRuns(token),
+        apiClient.getBulkRunDetails(token, runId),
+      ])
+      if (runsRes.success) {
+        const found = (runsRes.data || []).find((r) => r.run_id === runId)
+        if (found) setRun(found)
+      }
+      if (detailRes.success) setDetails(detailRes.data || [])
+      setLastRefresh(new Date())
+    } catch {
+      // keep existing state on error
+    } finally {
+      setLoading(false)
+    }
+  }, [token, runId])
+
+  useEffect(() => { fetchAll() }, [fetchAll])
+
+  // Auto-refresh while the run is active
+  useEffect(() => {
+    if (!run || (run.status !== 'IN_PROGRESS' && run.status !== 'CREATED')) return
+    const id = setInterval(fetchAll, 10000)
+    return () => clearInterval(id)
+  }, [run, fetchAll])
+
+  // Reset page when filter changes
+  useEffect(() => { setPage(1) }, [nameFilter])
 
   const filteredDetails = useMemo(() => {
     if (!nameFilter.trim()) return details
     const q = nameFilter.toLowerCase()
     return details.filter((e) => getProfileName(e).toLowerCase().includes(q))
   }, [details, nameFilter])
-
-  // eslint-disable-next-line react-hooks/set-state-in-effect
-  useEffect(() => { setPage(1) }, [nameFilter])
 
   const rowKey = (e, i) => e.id != null ? String(e.id) : `run-idx-${i}`
   const totalPages = Math.max(1, Math.ceil(filteredDetails.length / pageSize))
@@ -227,63 +160,57 @@ function BulkRunDetail({ run, details, loading, lastRefresh, onBack, onRefresh }
     ? filteredDetails.filter((e, i) => selectedKeys.has(rowKey(e, i)))
     : filteredDetails
 
+  const isActive = run?.status === 'IN_PROGRESS' || run?.status === 'CREATED'
+  const shortId = String(runId || '').slice(-8).toUpperCase()
+
+  if (loading && !run) {
+    return (
+      <div className="flex items-center justify-center py-20">
+        <div className="w-6 h-6 border-2 border-[#D34E4E] border-t-transparent rounded-full animate-spin" />
+      </div>
+    )
+  }
+
   return (
     <div className="space-y-5">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <button
-            onClick={onBack}
-            className="flex items-center gap-1.5 text-sm text-gray-500 hover:text-gray-900 transition-colors"
-          >
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-            </svg>
-            Bulk Runs
-          </button>
-          <span className="text-gray-300">/</span>
-          <span className="text-sm font-semibold text-gray-900">
-            Run #{String(run.id || '').slice(-8).toUpperCase()}
-          </span>
-          <RunStatusBadge status={run.status} />
-          <RunTypeBadge type={run.type} />
+          <div className="mb-6">
+            <h1 className="text-xl font-bold text-gray-900">Run #{shortId}</h1>
+            <p className="text-sm text-gray-500 mt-0.5">
+              {run ? formatDate(run.created_at) : ''}
+              {run?.enrich_type && <span className="ml-2 capitalize">· {run.enrich_type} enrichment</span>}
+            </p>
+          </div>
         </div>
-        <button
-          onClick={onRefresh}
-          disabled={loading}
-          className="flex items-center gap-1.5 text-xs text-gray-500 hover:text-[#D34E4E] transition-colors disabled:opacity-40"
-        >
-          <svg className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-          </svg>
-          {lastRefresh ? `Updated ${lastRefresh.toLocaleTimeString()}` : 'Refresh'}
-        </button>
+        <div className="flex items-center gap-3">
+          {run && <RunStatusBadge status={run.status} />}
+          {run && <RunTypeBadge type={run.enrich_type} />}
+          <button
+            onClick={fetchAll}
+            disabled={loading}
+            className="flex items-center gap-1.5 text-xs text-gray-500 hover:text-[#D34E4E] transition-colors disabled:opacity-40"
+          >
+            <svg className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            {lastRefresh ? `Updated ${lastRefresh.toLocaleTimeString()}` : 'Refresh'}
+          </button>
+        </div>
       </div>
 
-      {/* Progress card */}
+      {/* Stats card */}
       <div className="bg-white rounded-xl border border-gray-200 p-5 shadow-sm">
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-5">
-          <StatCard label="Total" value={total} sub="profiles" />
-          <StatCard label="Completed" value={completed} sub="enriched" accent />
-          <StatCard label="Failed" value={failed} sub="errors" />
-          <StatCard label="Pending" value={Math.max(0, inProgress)} sub="remaining" />
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 mb-5">
+          <StatCard label="Total" value={run?.profile_count ?? details.length} sub="profiles" />
+          <StatCard label="Scraped" value={details.length} sub="profiles found" accent />
+          <StatCard label="Status" value={run?.status?.replace(/_/g, ' ') ?? '—'} sub="" />
         </div>
 
-        <div className="space-y-1.5">
-          <div className="flex justify-between text-xs text-gray-500">
-            <span className="font-medium">{isActive ? 'In progress…' : 'Progress'}</span>
-            <span className="font-semibold text-gray-900">{pct}%</span>
-          </div>
-          <div className="h-2.5 bg-gray-100 rounded-full overflow-hidden">
-            <div
-              className={`h-full rounded-full transition-all duration-700 ${isActive ? 'animate-pulse' : ''}`}
-              style={{ width: `${pct}%`, backgroundColor: '#D34E4E' }}
-            />
-          </div>
-          {isActive && (
-            <p className="text-[10px] text-gray-400">Auto-refreshing every 10 seconds</p>
-          )}
-        </div>
+        {isActive && (
+          <p className="text-[10px] text-gray-400 mt-2">Auto-refreshing every 10 seconds</p>
+        )}
       </div>
 
       {/* Table */}
@@ -353,9 +280,8 @@ function BulkRunDetail({ run, details, loading, lastRefresh, onBack, onRefresh }
                   <th className="text-left px-3 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">#</th>
                   <th className="text-left px-3 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">Name</th>
                   <th className="text-left px-3 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">LinkedIn</th>
-                  <th className="text-left px-3 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">Status</th>
-                  <th className="text-left px-3 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">Email(s)</th>
-                  <th className="text-left px-3 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">Phone(s)</th>
+                  <th className="text-left px-3 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">Company</th>
+                  <th className="text-left px-3 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">Location</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-50">
@@ -363,7 +289,7 @@ function BulkRunDetail({ run, details, loading, lastRefresh, onBack, onRefresh }
                   const absIdx = (page - 1) * pageSize + i
                   const key = rowKey(e, absIdx)
                   const selected = selectedKeys.has(key)
-                  const linkedInUrl = getLinkedInUrl(e)
+                  const linkedInUrl = getLinkedInUrl(e) || e.profile_url
                   return (
                     <tr
                       key={key}
@@ -380,7 +306,7 @@ function BulkRunDetail({ run, details, loading, lastRefresh, onBack, onRefresh }
                       </td>
                       <td className="px-3 py-3 text-xs text-gray-400">{absIdx + 1}</td>
                       <td className="px-3 py-3 font-medium text-gray-900 whitespace-nowrap max-w-[160px] truncate">
-                        {getProfileName(e)}
+                        {e.full_name || [e.first_name, e.last_name].filter(Boolean).join(' ') || '—'}
                       </td>
                       <td className="px-3 py-3" onClick={(ev) => ev.stopPropagation()}>
                         {linkedInUrl ? (
@@ -389,12 +315,11 @@ function BulkRunDetail({ run, details, loading, lastRefresh, onBack, onRefresh }
                           <span className="text-gray-300">—</span>
                         )}
                       </td>
-                      <td className="px-3 py-3"><StatusBadge status={e.status} /></td>
-                      <td className="px-3 py-3 text-gray-700 max-w-[200px] truncate" title={getEmails(e)}>
-                        {getEmails(e)}
+                      <td className="px-3 py-3 text-gray-600 text-xs max-w-[160px] truncate">
+                        {e.current_company || '—'}
                       </td>
-                      <td className="px-3 py-3 text-gray-700 max-w-[150px] truncate" title={getPhones(e)}>
-                        {getPhones(e)}
+                      <td className="px-3 py-3 text-gray-600 text-xs max-w-[140px] truncate">
+                        {e.location || '—'}
                       </td>
                     </tr>
                   )
@@ -460,25 +385,22 @@ function BulkRunDetail({ run, details, loading, lastRefresh, onBack, onRefresh }
   )
 }
 
-// ─── BulkRunsSection ──────────────────────────────────────────────────────────
+// ─── BulkRunsSection (list view) ──────────────────────────────────────────────
 
-export function BulkRunsSection({ token }) {
+export function BulkRunsSection({ token, onRunClick }) {
   const [runs, setRuns] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [search, setSearch] = useState('')
-  const [selectedRun, setSelectedRun] = useState(null)
-  const [runDetails, setRunDetails] = useState([])
-  const [detailLoading, setDetailLoading] = useState(false)
-  const [lastRefresh, setLastRefresh] = useState(null)
 
   const loadRuns = useCallback(async () => {
     try {
       const res = await apiClient.getBulkRuns(token)
-      const data = res.success ? (res.data || []) : []
-      setRuns(data.length > 0 ? data : DUMMY_BULK_RUNS)
+      setRuns(res.success ? (res.data || []) : [])
+      if (!res.success) setError('Failed to load bulk runs.')
     } catch {
-      setRuns(DUMMY_BULK_RUNS)
+      setError('Failed to load bulk runs.')
+      setRuns([])
     } finally {
       setLoading(false)
     }
@@ -486,6 +408,7 @@ export function BulkRunsSection({ token }) {
 
   useEffect(() => { loadRuns() }, [loadRuns])
 
+  // Auto-refresh while any run is active
   useEffect(() => {
     const hasActive = runs.some((r) => r.status === 'IN_PROGRESS' || r.status === 'CREATED')
     if (!hasActive) return
@@ -493,57 +416,13 @@ export function BulkRunsSection({ token }) {
     return () => clearInterval(id)
   }, [runs, loadRuns])
 
-  const refreshDetail = useCallback(async () => {
-    if (!selectedRun) return
-    setDetailLoading(true)
-    try {
-      const [runsRes, detailRes] = await Promise.all([
-        apiClient.getBulkRuns(token),
-        apiClient.getBulkRunDetails(token, selectedRun.id),
-      ])
-      if (runsRes.success) {
-        setRuns(runsRes.data || [])
-        const updated = (runsRes.data || []).find((r) => r.id === selectedRun.id)
-        if (updated) setSelectedRun(updated)
-      }
-      if (detailRes.success) setRunDetails(detailRes.data || [])
-      setLastRefresh(new Date())
-    } catch {} finally {
-      setDetailLoading(false)
-    }
-  }, [token, selectedRun])
-
-  useEffect(() => {
-    if (!selectedRun || (selectedRun.status !== 'IN_PROGRESS' && selectedRun.status !== 'CREATED')) return
-    const id = setInterval(refreshDetail, 10000)
-    return () => clearInterval(id)
-  }, [selectedRun, refreshDetail])
-
-  async function openRun(run) {
-    setSelectedRun(run)
-    setRunDetails([])
-    setDetailLoading(true)
-    try {
-      const res = await apiClient.getBulkRunDetails(token, run.id)
-      const data = res.success ? (res.data || []) : []
-      setRunDetails(data.length > 0 ? data : DUMMY_RUN_PROFILES)
-      setLastRefresh(new Date())
-    } catch {
-      setRunDetails(DUMMY_RUN_PROFILES)
-      setLastRefresh(new Date())
-    } finally {
-      setDetailLoading(false)
-    }
-  }
-
   const filteredRuns = useMemo(() => {
     if (!search.trim()) return runs
     const q = search.toLowerCase()
     return runs.filter(
       (r) =>
-        (r.name || '').toLowerCase().includes(q) ||
-        String(r.id || '').toLowerCase().includes(q) ||
-        (r.type || '').toLowerCase().includes(q) ||
+        String(r.run_id || '').toLowerCase().includes(q) ||
+        (r.enrich_type || '').toLowerCase().includes(q) ||
         (r.status || '').toLowerCase().includes(q)
     )
   }, [runs, search])
@@ -553,19 +432,6 @@ export function BulkRunsSection({ token }) {
       <div className="w-6 h-6 border-2 border-[#D34E4E] border-t-transparent rounded-full animate-spin" />
     </div>
   )
-
-  if (selectedRun) {
-    return (
-      <BulkRunDetail
-        run={selectedRun}
-        details={runDetails}
-        loading={detailLoading}
-        lastRefresh={lastRefresh}
-        onBack={() => { setSelectedRun(null); setRunDetails([]) }}
-        onRefresh={refreshDetail}
-      />
-    )
-  }
 
   return (
     <div className="space-y-4">
@@ -579,7 +445,7 @@ export function BulkRunsSection({ token }) {
         </svg>
         <input
           type="text"
-          placeholder="Search by name, type or status…"
+          placeholder="Search by type or status…"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           className="w-full pl-9 pr-4 py-2 text-sm bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#D34E4E] focus:border-transparent shadow-sm"
@@ -595,13 +461,13 @@ export function BulkRunsSection({ token }) {
           <p className="text-xs mt-1">
             {runs.length === 0
               ? 'Trigger a bulk export from the Chrome extension to see runs here.'
-              : 'Try a different name or status'}
+              : 'Try a different type or status'}
           </p>
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {filteredRuns.map((run) => (
-            <BulkRunCard key={run.id} run={run} onClick={() => openRun(run)} />
+            <BulkRunCard key={run.run_id} run={run} onClick={() => onRunClick(run)} />
           ))}
         </div>
       )}

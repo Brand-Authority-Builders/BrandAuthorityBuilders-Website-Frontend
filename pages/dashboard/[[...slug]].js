@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button'
 import { Sidebar } from '@/components/dashboard/Sidebar'
 import { OverviewSection } from '@/components/dashboard/OverviewSection'
 import { ProfilesSection } from '@/components/dashboard/ProfilesSection'
-import { BulkRunsSection } from '@/components/dashboard/BulkRunsSection'
+import { BulkRunsSection, BulkRunDetail } from '@/components/dashboard/BulkRunsSection'
 import { exportToCSV } from '@/components/dashboard/utils'
 
 const FETCH_SIZE = 500
@@ -42,12 +42,21 @@ const SECTION_SUBTITLES = {
 
 export default function DashboardPage() {
   const router = useRouter()
+
+  // Derive section and runId from the catch-all slug
+  // /dashboard           → section = 'overview'
+  // /dashboard/profiles  → section = 'profiles'
+  // /dashboard/bulk-runs → section = 'bulk-runs'
+  // /dashboard/bulk-runs/:run_id → section = 'bulk-runs', runId = ':run_id'
+  const slug = router.query.slug || []
+  const section = slug[0] || 'overview'
+  const runId = slug[1] || null
+
   const [user, setUser] = useState(() => getUser())
   const [credits, setCredits] = useState(null)
   const [enrichments, setEnrichments] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
-  const [activeSection, setActiveSection] = useState('overview')
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
 
@@ -67,6 +76,7 @@ export default function DashboardPage() {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
     const urlToken = params.get('token')
+
     if (urlToken) {
       authUtils.setAccessToken(urlToken)
       window.history.replaceState({}, '', window.location.pathname)
@@ -88,6 +98,15 @@ export default function DashboardPage() {
       .finally(() => setLoading(false))
   }, [router, loadData])
 
+  function navigate(sectionId) {
+    setSidebarOpen(false)
+    if (sectionId === 'overview') {
+      router.push('/dashboard')
+    } else {
+      router.push(`/dashboard/${sectionId}`)
+    }
+  }
+
   async function handleLogout() {
     const token = getToken()
     if (token) await apiClient.logout(token).catch(() => {})
@@ -106,9 +125,13 @@ export default function DashboardPage() {
     )
   }
 
-  const sectionTitle = activeSection === 'bulk-runs'
-    ? 'Bulk Runs'
-    : activeSection.charAt(0).toUpperCase() + activeSection.slice(1)
+  const sectionLabel = NAV.find((n) => n.id === section)?.label
+    || section.charAt(0).toUpperCase() + section.slice(1)
+
+  // Breadcrumb segments
+  const breadcrumb = []
+  if (section !== 'overview') breadcrumb.push({ label: sectionLabel, href: `/dashboard/${section}` })
+  if (runId) breadcrumb.push({ label: `Run #${runId.slice(-8).toUpperCase()}`, href: null })
 
   return (
     <>
@@ -119,8 +142,8 @@ export default function DashboardPage() {
       <div className="h-screen bg-gray-50 flex overflow-hidden">
         <Sidebar
           nav={NAV}
-          activeSection={activeSection}
-          onNavClick={(id) => { setActiveSection(id); setSidebarOpen(false) }}
+          activeSection={section}
+          onNavClick={navigate}
           collapsed={sidebarCollapsed}
           onCollapse={() => setSidebarCollapsed((c) => !c)}
           open={sidebarOpen}
@@ -150,8 +173,27 @@ export default function DashboardPage() {
 
             <div className="flex items-center gap-2 text-sm">
               <span className="text-gray-400">Dashboard</span>
-              <span className="text-gray-300">/</span>
-              <span className="font-semibold text-gray-800">{sectionTitle}</span>
+              {breadcrumb.map((crumb, i) => (
+                <span key={i} className="flex items-center gap-2">
+                  <span className="text-gray-300">/</span>
+                  {crumb.href && i < breadcrumb.length - 1 ? (
+                    <button
+                      onClick={() => router.push(crumb.href)}
+                      className="text-gray-500 hover:text-gray-900 transition-colors"
+                    >
+                      {crumb.label}
+                    </button>
+                  ) : (
+                    <span className="font-semibold text-gray-800">{crumb.label}</span>
+                  )}
+                </span>
+              ))}
+              {breadcrumb.length === 0 && (
+                <>
+                  <span className="text-gray-300">/</span>
+                  <span className="font-semibold text-gray-800">{sectionLabel}</span>
+                </>
+              )}
             </div>
 
             <div className="ml-auto flex items-center gap-3">
@@ -168,10 +210,12 @@ export default function DashboardPage() {
           </header>
 
           <main className="flex-1 p-4 sm:p-6 overflow-auto">
-            <div className="mb-6">
-              <h1 className="text-xl font-bold text-gray-900">{sectionTitle}</h1>
-              <p className="text-sm text-gray-500 mt-0.5">{SECTION_SUBTITLES[activeSection]}</p>
-            </div>
+            {!runId && (
+              <div className="mb-6">
+                <h1 className="text-xl font-bold text-gray-900">{sectionLabel}</h1>
+                <p className="text-sm text-gray-500 mt-0.5">{SECTION_SUBTITLES[section] || ''}</p>
+              </div>
+            )}
 
             {error && (
               <div className="mb-6 text-sm text-red-600 bg-red-50 border border-red-100 rounded-lg px-4 py-3">
@@ -179,14 +223,24 @@ export default function DashboardPage() {
               </div>
             )}
 
-            {activeSection === 'overview' && (
+            {section === 'overview' && (
               <OverviewSection enrichments={enrichments} credits={credits} />
             )}
-            {activeSection === 'profiles' && (
+            {section === 'profiles' && (
               <ProfilesSection enrichments={enrichments} onExportCSV={exportToCSV} />
             )}
-            {activeSection === 'bulk-runs' && (
-              <BulkRunsSection token={getToken()} />
+            {section === 'bulk-runs' && !runId && (
+              <BulkRunsSection
+                token={getToken()}
+                onRunClick={(run) => router.push(`/dashboard/bulk-runs/${run.run_id}`)}
+              />
+            )}
+            {section === 'bulk-runs' && runId && (
+              <BulkRunDetail
+                token={getToken()}
+                runId={runId}
+                onBack={() => router.push('/dashboard/bulk-runs')}
+              />
             )}
           </main>
         </div>
