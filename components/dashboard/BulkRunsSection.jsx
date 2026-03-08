@@ -40,7 +40,45 @@ function RunStatusBadge({ status }) {
 
 // ─── BulkRunCard ─────────────────────────────────────────────────────────────
 
-function BulkRunCard({ run, onClick }) {
+function TrashIcon() {
+  return (
+    <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+    </svg>
+  )
+}
+
+function DeleteConfirmModal({ runId, onConfirm, onCancel, loading }) {
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
+      <div className="bg-white rounded-2xl shadow-xl max-w-sm w-full p-6">
+        <h3 className="text-base font-bold text-gray-900 mb-2">Delete this run?</h3>
+        <p className="text-sm text-gray-500 mb-6">
+          This will permanently delete the bulk run and all profiles that were exclusively scraped in it. This cannot be undone.
+        </p>
+        <div className="flex gap-3 justify-end">
+          <button
+            onClick={onCancel}
+            disabled={loading}
+            className="px-4 py-2 text-sm font-medium text-gray-600 bg-gray-100 hover:bg-gray-200 rounded-lg transition-colors disabled:opacity-40"
+          >
+            Cancel
+          </button>
+          <button
+            onClick={onConfirm}
+            disabled={loading}
+            className="px-4 py-2 text-sm font-medium text-white bg-red-500 hover:bg-red-600 rounded-lg transition-colors disabled:opacity-40 flex items-center gap-2"
+          >
+            {loading && <span className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin" />}
+            Delete
+          </button>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function BulkRunCard({ run, onClick, onDelete }) {
   const total = run.profile_count ?? 0
   const isActive = run.status === 'IN_PROGRESS' || run.status === 'CREATED'
   const shortId = String(run.run_id || '').slice(-8).toUpperCase() || '—'
@@ -48,14 +86,23 @@ function BulkRunCard({ run, onClick }) {
   return (
     <div
       onClick={onClick}
-      className="bg-white border border-gray-200 rounded-xl p-5 shadow-sm cursor-pointer hover:border-[#D34E4E] hover:shadow-md transition-all group"
+      className="bg-white border border-gray-200 rounded-xl p-5 shadow-sm cursor-pointer hover:border-[#D34E4E] hover:shadow-md transition-all group relative"
     >
       <div className="flex items-start justify-between mb-2">
         <div className="min-w-0 flex-1 mr-2">
           <p className="text-sm font-bold text-gray-900 truncate">Run #{shortId}</p>
           <p className="text-[10px] text-gray-400 mt-0.5 font-mono">{shortId} · {formatDate(run.created_at)}</p>
         </div>
-        <RunStatusBadge status={run.status} />
+        <div className="flex items-center gap-2">
+          <RunStatusBadge status={run.status} />
+          <button
+            onClick={(e) => { e.stopPropagation(); onDelete() }}
+            className="text-gray-300 hover:text-red-500 transition-colors p-1 rounded"
+            title="Delete run"
+          >
+            <TrashIcon />
+          </button>
+        </div>
       </div>
 
       <div className="flex items-center gap-2 mb-4">
@@ -90,6 +137,8 @@ export function BulkRunDetail({ token, runId, onBack }) {
   const [details, setDetails] = useState([])
   const [loading, setLoading] = useState(true)
   const [lastRefresh, setLastRefresh] = useState(null)
+  const [showDeleteModal, setShowDeleteModal] = useState(false)
+  const [deleting, setDeleting] = useState(false)
   const [selectedKeys, setSelectedKeys] = useState(new Set())
   const [page, setPage] = useState(1)
   const [pageSize, setPageSize] = useState(10)
@@ -160,6 +209,17 @@ export function BulkRunDetail({ token, runId, onBack }) {
     ? filteredDetails.filter((e, i) => selectedKeys.has(rowKey(e, i)))
     : filteredDetails
 
+  async function handleDelete() {
+    setDeleting(true)
+    try {
+      await apiClient.deleteBulkRun(token, runId)
+      onBack()
+    } catch {
+      setDeleting(false)
+      setShowDeleteModal(false)
+    }
+  }
+
   const isActive = run?.status === 'IN_PROGRESS' || run?.status === 'CREATED'
   const shortId = String(runId || '').slice(-8).toUpperCase()
 
@@ -172,6 +232,15 @@ export function BulkRunDetail({ token, runId, onBack }) {
   }
 
   return (
+    <>
+    {showDeleteModal && (
+      <DeleteConfirmModal
+        runId={runId}
+        onConfirm={handleDelete}
+        onCancel={() => setShowDeleteModal(false)}
+        loading={deleting}
+      />
+    )}
     <div className="space-y-5">
       {/* Header */}
       <div className="flex items-center justify-between">
@@ -187,6 +256,14 @@ export function BulkRunDetail({ token, runId, onBack }) {
         <div className="flex items-center gap-3">
           {run && <RunStatusBadge status={run.status} />}
           {run && <RunTypeBadge type={run.enrich_type} />}
+          <button
+            onClick={() => setShowDeleteModal(true)}
+            className="flex items-center gap-1.5 text-xs text-red-400 hover:text-red-600 transition-colors border border-red-200 hover:border-red-400 px-2.5 py-1.5 rounded-lg"
+            title="Delete this run"
+          >
+            <TrashIcon />
+            Delete run
+          </button>
           <button
             onClick={fetchAll}
             disabled={loading}
@@ -382,6 +459,7 @@ export function BulkRunDetail({ token, runId, onBack }) {
         </div>
       </div>
     </div>
+    </>
   )
 }
 
@@ -392,6 +470,8 @@ export function BulkRunsSection({ token, onRunClick }) {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [search, setSearch] = useState('')
+  const [pendingDelete, setPendingDelete] = useState(null) // run_id awaiting confirmation
+  const [deleting, setDeleting] = useState(false)
 
   const loadRuns = useCallback(async () => {
     try {
@@ -427,6 +507,20 @@ export function BulkRunsSection({ token, onRunClick }) {
     )
   }, [runs, search])
 
+  async function handleDelete() {
+    if (!pendingDelete) return
+    setDeleting(true)
+    try {
+      await apiClient.deleteBulkRun(token, pendingDelete)
+      setRuns((prev) => prev.filter((r) => r.run_id !== pendingDelete))
+      setPendingDelete(null)
+    } catch {
+      // keep modal open so user can retry
+    } finally {
+      setDeleting(false)
+    }
+  }
+
   if (loading) return (
     <div className="flex items-center justify-center py-20">
       <div className="w-6 h-6 border-2 border-[#D34E4E] border-t-transparent rounded-full animate-spin" />
@@ -434,6 +528,15 @@ export function BulkRunsSection({ token, onRunClick }) {
   )
 
   return (
+    <>
+    {pendingDelete && (
+      <DeleteConfirmModal
+        runId={pendingDelete}
+        onConfirm={handleDelete}
+        onCancel={() => setPendingDelete(null)}
+        loading={deleting}
+      />
+    )}
     <div className="space-y-4">
       {error && (
         <div className="text-sm text-red-600 bg-red-50 border border-red-100 rounded-lg px-4 py-3">{error}</div>
@@ -467,10 +570,16 @@ export function BulkRunsSection({ token, onRunClick }) {
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {filteredRuns.map((run) => (
-            <BulkRunCard key={run.run_id} run={run} onClick={() => onRunClick(run)} />
+            <BulkRunCard
+              key={run.run_id}
+              run={run}
+              onClick={() => onRunClick(run)}
+              onDelete={() => setPendingDelete(run.run_id)}
+            />
           ))}
         </div>
       )}
     </div>
+    </>
   )
 }
