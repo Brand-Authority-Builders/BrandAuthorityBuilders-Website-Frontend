@@ -54,7 +54,7 @@ function DeleteConfirmModal({ runId, onConfirm, onCancel, loading }) {
       <div className="bg-white rounded-2xl shadow-xl max-w-sm w-full p-6">
         <h3 className="text-base font-bold text-gray-900 mb-2">Delete this run?</h3>
         <p className="text-sm text-gray-500 mb-6">
-          This will permanently delete the bulk run and all profiles that were exclusively scraped in it. This cannot be undone.
+          This will permanently delete the bulk run and its profile associations. The scraped profiles are kept in the system for reuse. This cannot be undone.
         </p>
         <div className="flex gap-3 justify-end">
           <button
