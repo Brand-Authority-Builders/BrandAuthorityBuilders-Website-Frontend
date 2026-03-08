@@ -29,6 +29,39 @@ export function getLinkedInUrl(e) {
   return e.profile?.url || e.profile?.profileUrl || null
 }
 
+export function exportBulkRunToCSV(profiles, enrichType) {
+  const showEmail = enrichType === 'email' || enrichType === 'both'
+  const showPhone = enrichType === 'phone' || enrichType === 'both'
+  const headers = [
+    'Name', 'LinkedIn URL', 'Company', 'Location',
+    ...(showEmail ? ['Email(s)'] : []),
+    ...(showPhone ? ['Phone(s)'] : []),
+  ]
+  const rows = profiles.map((p) => {
+    const name = p.full_name || [p.first_name, p.last_name].filter(Boolean).join(' ') || '—'
+    const emails = p.emails?.length > 0 ? p.emails.map((x) => x.email || x).join(', ') : '—'
+    const phones = p.phones?.length > 0 ? p.phones.map((x) => x.number || x).join(', ') : '—'
+    return [
+      name,
+      p.profile_url || '—',
+      p.current_company || '—',
+      p.location || '—',
+      ...(showEmail ? [emails] : []),
+      ...(showPhone ? [phones] : []),
+    ]
+  })
+  const csv = [headers, ...rows]
+    .map((row) => row.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(','))
+    .join('\n')
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' })
+  const url = URL.createObjectURL(blob)
+  const a = document.createElement('a')
+  a.href = url
+  a.download = `bab-bulk-run-${new Date().toISOString().split('T')[0]}.csv`
+  a.click()
+  URL.revokeObjectURL(url)
+}
+
 export function exportToCSV(enrichments) {
   const headers = ['Name', 'LinkedIn URL', 'Type', 'Status', 'Email(s)', 'Phone(s)', 'Date']
   const rows = enrichments.map((e) => [

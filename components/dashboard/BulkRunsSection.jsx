@@ -3,7 +3,7 @@ import { Button } from '@/components/ui/button'
 import { apiClient } from '@/lib/api'
 import { StatCard } from './Charts'
 import { StatusBadge } from './StatusBadge'
-import { getEmails, getPhones, getProfileName, getLinkedInUrl, formatDate, exportToCSV } from './utils'
+import { formatDate, exportBulkRunToCSV } from './utils'
 
 // ─── Badges ──────────────────────────────────────────────────────────────────
 
@@ -209,6 +209,9 @@ export function BulkRunDetail({ token, runId, onBack }) {
     ? filteredDetails.filter((e, i) => selectedKeys.has(rowKey(e, i)))
     : filteredDetails
 
+  const showEmail = run?.enrich_type === 'email' || run?.enrich_type === 'both'
+  const showPhone = run?.enrich_type === 'phone' || run?.enrich_type === 'both'
+
   async function handleDelete() {
     setDeleting(true)
     try {
@@ -313,7 +316,7 @@ export function BulkRunDetail({ token, runId, onBack }) {
           </div>
           <Button
             size="sm"
-            onClick={() => exportToCSV(exportTarget)}
+            onClick={() => exportBulkRunToCSV(exportTarget, run?.enrich_type)}
             disabled={exportTarget.length === 0}
             className="bg-[#D34E4E] hover:bg-[#b83e3e] text-white disabled:opacity-40"
           >
@@ -355,10 +358,12 @@ export function BulkRunDetail({ token, runId, onBack }) {
                     />
                   </th>
                   <th className="text-left px-3 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">#</th>
-                  <th className="text-left px-3 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">Name</th>
-                  <th className="text-left px-3 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">LinkedIn</th>
+                  <th className="text-left px-3 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">Profile</th>
                   <th className="text-left px-3 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">Company</th>
                   <th className="text-left px-3 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">Location</th>
+                  {showEmail && <th className="text-left px-3 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">Email</th>}
+                  {showPhone && <th className="text-left px-3 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">Phone</th>}
+                  <th className="text-left px-3 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">LinkedIn</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-50">
@@ -366,7 +371,7 @@ export function BulkRunDetail({ token, runId, onBack }) {
                   const absIdx = (page - 1) * pageSize + i
                   const key = rowKey(e, absIdx)
                   const selected = selectedKeys.has(key)
-                  const linkedInUrl = getLinkedInUrl(e) || e.profile_url
+                  const linkedInUrl = e.profile_url
                   return (
                     <tr
                       key={key}
@@ -382,21 +387,78 @@ export function BulkRunDetail({ token, runId, onBack }) {
                         />
                       </td>
                       <td className="px-3 py-3 text-xs text-gray-400">{absIdx + 1}</td>
-                      <td className="px-3 py-3 font-medium text-gray-900 whitespace-nowrap max-w-[160px] truncate">
-                        {e.full_name || [e.first_name, e.last_name].filter(Boolean).join(' ') || '—'}
+                      <td className="px-3 py-3">
+                        <div className="flex items-center gap-2.5 min-w-0">
+                          {e.profile_picture_url ? (
+                            <img
+                              src={e.profile_picture_url}
+                              alt={e.full_name || ''}
+                              className="w-8 h-8 rounded-full object-cover shrink-0 border border-gray-200"
+                              onError={(ev) => { ev.currentTarget.style.display = 'none'; ev.currentTarget.nextSibling.style.display = 'flex' }}
+                            />
+                          ) : null}
+                          <div
+                            className="w-8 h-8 rounded-full bg-[#F5E0E0] shrink-0 items-center justify-center text-[#D34E4E] text-xs font-bold"
+                            style={{ display: e.profile_picture_url ? 'none' : 'flex' }}
+                          >
+                            {(e.first_name?.[0] || e.full_name?.[0] || '?').toUpperCase()}
+                          </div>
+                          <div className="min-w-0">
+                            <p className="text-sm font-medium text-gray-900 truncate max-w-[140px]">
+                              {e.full_name || [e.first_name, e.last_name].filter(Boolean).join(' ') || '—'}
+                            </p>
+                            {(e.first_name || e.last_name) && e.full_name && (
+                              <p className="text-[10px] text-gray-400 truncate max-w-[140px]">
+                                {e.first_name} {e.last_name}
+                              </p>
+                            )}
+                          </div>
+                        </div>
                       </td>
+                      <td className="px-3 py-3 text-xs max-w-[160px] truncate" onClick={(ev) => ev.stopPropagation()}>
+                        {e.current_company_url ? (
+                          <a href={e.current_company_url} target="_blank" rel="noopener noreferrer" className="text-gray-700 hover:text-[#D34E4E] hover:underline">
+                            {e.current_company || '—'}
+                          </a>
+                        ) : (
+                          <span className="text-gray-600">{e.current_company || '—'}</span>
+                        )}
+                      </td>
+                      <td className="px-3 py-3 text-gray-500 text-xs max-w-[160px] truncate">
+                        {e.location || '—'}
+                      </td>
+                      {showEmail && (
+                        <td className="px-3 py-3 text-xs max-w-[200px]">
+                          {e.emails?.length > 0 ? (
+                            <div className="flex flex-col gap-0.5">
+                              {e.emails.map((x, idx) => (
+                                <span key={idx} className="text-gray-800 truncate block">{x.email}</span>
+                              ))}
+                            </div>
+                          ) : (
+                            <span className="text-gray-300">—</span>
+                          )}
+                        </td>
+                      )}
+                      {showPhone && (
+                        <td className="px-3 py-3 text-xs max-w-[160px]">
+                          {e.phones?.length > 0 ? (
+                            <div className="flex flex-col gap-0.5">
+                              {e.phones.map((x, idx) => (
+                                <span key={idx} className="text-gray-800 truncate block">{x.number}</span>
+                              ))}
+                            </div>
+                          ) : (
+                            <span className="text-gray-300">—</span>
+                          )}
+                        </td>
+                      )}
                       <td className="px-3 py-3" onClick={(ev) => ev.stopPropagation()}>
                         {linkedInUrl ? (
                           <a href={linkedInUrl} target="_blank" rel="noopener noreferrer" className="text-[#D34E4E] hover:underline text-xs">View</a>
                         ) : (
                           <span className="text-gray-300">—</span>
                         )}
-                      </td>
-                      <td className="px-3 py-3 text-gray-600 text-xs max-w-[160px] truncate">
-                        {e.current_company || '—'}
-                      </td>
-                      <td className="px-3 py-3 text-gray-600 text-xs max-w-[140px] truncate">
-                        {e.location || '—'}
                       </td>
                     </tr>
                   )
