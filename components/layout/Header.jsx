@@ -14,6 +14,10 @@ import {
 
 export default function Header() {
   const [open, setOpen] = useState(false)
+  const [loggedIn] = useState(() =>
+    typeof window !== 'undefined' ? !!localStorage.getItem('bab_access_token') : false
+  )
+
   const nav = [
     { label: "Services", href: "/services" },
     { label: "Case Studies", href: "/case-studies" },
@@ -55,6 +59,14 @@ export default function Header() {
                 </Link>
               ))}
             </div>
+
+            <Link
+              href={loggedIn ? "/dashboard" : "/login"}
+              className="relative px-1 py-1 text-sm font-medium transition-colors hover:text-[var(--brand-red)] focus:outline-none focus-visible:rounded focus-visible:ring-2"
+              style={{ color: "var(--charcoal)" }}
+            >
+              {loggedIn ? "Dashboard" : "Login"}
+            </Link>
 
             <Button
               asChild
@@ -101,6 +113,15 @@ export default function Header() {
                       {item.label}
                     </Link>
                   ))}
+                  <Link
+                    href={loggedIn ? "/dashboard" : "/login"}
+                    onClick={() => setOpen(false)}
+                    className="block px-3 py-3 rounded-md text-base font-medium transition hover:bg-gray-100"
+                    style={{ color: "var(--charcoal)" }}
+                  >
+                    {loggedIn ? "Dashboard" : "Login"}
+                  </Link>
+
                   <Button
                     asChild
                     variant="outline"
