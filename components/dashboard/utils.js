@@ -29,25 +29,39 @@ export function getLinkedInUrl(e) {
   return e.profile?.url || e.profile?.profileUrl || null
 }
 
+export function getEnrichStatus(value) {
+  if (value === undefined) return 'Pending'
+  if (!value || value.length === 0) return 'Not found'
+  return 'Found'
+}
+
 export function exportBulkRunToCSV(profiles, enrichType) {
   const showEmail = enrichType === 'email' || enrichType === 'both'
   const showPhone = enrichType === 'phone' || enrichType === 'both'
   const headers = [
     'Name', 'LinkedIn URL', 'Company', 'Location',
-    ...(showEmail ? ['Email(s)'] : []),
-    ...(showPhone ? ['Phone(s)'] : []),
+    'Scrape Status',
+    ...(showEmail ? ['Email Status', 'Email(s)'] : []),
+    ...(showPhone ? ['Phone Status', 'Phone(s)'] : []),
   ]
   const rows = profiles.map((p) => {
     const name = p.full_name || [p.first_name, p.last_name].filter(Boolean).join(' ') || '—'
-    const emails = p.emails?.length > 0 ? p.emails.map((x) => x.email || x).join(', ') : '—'
-    const phones = p.phones?.length > 0 ? p.phones.map((x) => x.number || x).join(', ') : '—'
+    const emailStatus = showEmail ? getEnrichStatus(p.emails) : null
+    const phoneStatus = showPhone ? getEnrichStatus(p.phones) : null
+    const emails = p.emails?.length > 0
+      ? p.emails.map((x) => x.email || x).join(', ')
+      : p.emails === undefined ? '—' : 'Not found'
+    const phones = p.phones?.length > 0
+      ? p.phones.map((x) => x.number || x).join(', ')
+      : p.phones === undefined ? '—' : 'Not found'
     return [
       name,
       p.profile_url || '—',
       p.current_company || '—',
       p.location || '—',
-      ...(showEmail ? [emails] : []),
-      ...(showPhone ? [phones] : []),
+      'Scraped',
+      ...(showEmail ? [emailStatus, emails] : []),
+      ...(showPhone ? [phoneStatus, phones] : []),
     ]
   })
   const csv = [headers, ...rows]

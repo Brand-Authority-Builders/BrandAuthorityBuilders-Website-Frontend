@@ -1,9 +1,9 @@
 import { useState, useMemo, useEffect, useCallback } from 'react'
 import { Button } from '@/components/ui/button'
 import { apiClient } from '@/lib/api'
-import { StatCard } from './Charts'
+import { CreditDonut } from './Charts'
 import { StatusBadge } from './StatusBadge'
-import { formatDate, exportBulkRunToCSV } from './utils'
+import { formatDate, exportBulkRunToCSV, getEnrichStatus } from './utils'
 
 // ─── Badges ──────────────────────────────────────────────────────────────────
 
@@ -34,6 +34,27 @@ function RunStatusBadge({ status }) {
         <span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse" />
       )}
       {status ? status.replace(/_/g, ' ') : '—'}
+    </span>
+  )
+}
+
+function EnrichStatusBadge({ value }) {
+  const status = getEnrichStatus(value)
+  if (status === 'Pending') return (
+    <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-medium bg-gray-100 text-gray-500">
+      <span className="w-1.5 h-1.5 rounded-full bg-gray-400 animate-pulse" />
+      Pending
+    </span>
+  )
+  if (status === 'Not found') return (
+    <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium bg-orange-50 text-orange-500">
+      Not found
+    </span>
+  )
+  return (
+    <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-medium bg-green-50 text-green-600">
+      <span className="w-1.5 h-1.5 rounded-full bg-green-500" />
+      Found
     </span>
   )
 }
@@ -212,6 +233,11 @@ export function BulkRunDetail({ token, runId, onBack }) {
   const showEmail = run?.enrich_type === 'email' || run?.enrich_type === 'both'
   const showPhone = run?.enrich_type === 'phone' || run?.enrich_type === 'both'
 
+  const emailCreditsUsed = run?.email_credits_used ?? null
+  const phoneCreditsUsed = run?.phone_credits_used ?? null
+  const emailFound = showEmail ? details.filter((e) => e.emails?.length > 0).length : null
+  const phoneFound = showPhone ? details.filter((e) => e.phones?.length > 0).length : null
+
   async function handleDelete() {
     setDeleting(true)
     try {
@@ -282,14 +308,62 @@ export function BulkRunDetail({ token, runId, onBack }) {
 
       {/* Stats card */}
       <div className="bg-white rounded-xl border border-gray-200 p-5 shadow-sm">
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 mb-5">
-          <StatCard label="Total" value={run?.profile_count ?? details.length} sub="profiles" />
-          <StatCard label="Scraped" value={details.length} sub="profiles found" accent />
-          <StatCard label="Status" value={run?.status?.replace(/_/g, ' ') ?? '—'} sub="" />
-        </div>
+        {/* Enrichment donuts */}
+        {(showEmail || showPhone) && (
+          <div className={`grid ${showEmail && showPhone ? 'grid-cols-2' : 'grid-cols-1 max-w-xs mx-auto'} gap-8`}>
+            {showEmail && (
+              <div className="flex flex-col items-center gap-3">
+                <CreditDonut
+                  label="Emails Found"
+                  value={emailFound ?? 0}
+                  total={details.length}
+                  color="#10B981"
+                />
+                <div className="w-full space-y-1.5">
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="text-gray-500">Discovered</span>
+                    <span className="font-semibold text-gray-900">
+                      {emailFound ?? 0} / {details.length}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="text-gray-500">Credits used</span>
+                    <span className="font-semibold text-gray-900">
+                      {emailCreditsUsed ?? '—'} / {run?.profile_count ?? 0}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            )}
+            {showPhone && (
+              <div className="flex flex-col items-center gap-3">
+                <CreditDonut
+                  label="Phones Found"
+                  value={phoneFound ?? 0}
+                  total={details.length}
+                  color="#4C77FF"
+                />
+                <div className="w-full space-y-1.5">
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="text-gray-500">Discovered</span>
+                    <span className="font-semibold text-gray-900">
+                      {phoneFound ?? 0} / {details.length}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="text-gray-500">Credits used</span>
+                    <span className="font-semibold text-gray-900">
+                      {phoneCreditsUsed ?? '—'} / {run?.profile_count ?? 0}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        )}
 
         {isActive && (
-          <p className="text-[10px] text-gray-400 mt-2">Auto-refreshing every 10 seconds</p>
+          <p className="text-[10px] text-gray-400 mt-4">Auto-refreshing every 10 seconds</p>
         )}
       </div>
 
@@ -314,17 +388,32 @@ export function BulkRunDetail({ token, runId, onBack }) {
               {selectedKeys.size > 0 && <span className="ml-2 text-[#D34E4E] font-semibold">· {selectedKeys.size} selected</span>}
             </p>
           </div>
-          <Button
-            size="sm"
-            onClick={() => exportBulkRunToCSV(exportTarget, run?.enrich_type)}
-            disabled={exportTarget.length === 0}
-            className="bg-[#D34E4E] hover:bg-[#b83e3e] text-white disabled:opacity-40"
-          >
-            <svg className="w-3.5 h-3.5 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-            </svg>
-            {selectedKeys.size > 0 ? `Export ${selectedKeys.size} selected` : 'Export CSV'}
-          </Button>
+          <div className="flex items-center gap-2 shrink-0">
+            {selectedKeys.size > 0 && (
+              <Button
+                size="sm"
+                onClick={() => exportBulkRunToCSV(exportTarget, run?.enrich_type)}
+                disabled={exportTarget.length === 0}
+                className="bg-white border border-[#D34E4E] text-[#D34E4E] hover:bg-[#FFF0F0] disabled:opacity-40"
+              >
+                <svg className="w-3.5 h-3.5 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                </svg>
+                Export {selectedKeys.size} selected
+              </Button>
+            )}
+            <Button
+              size="sm"
+              onClick={() => exportBulkRunToCSV(details, run?.enrich_type)}
+              disabled={details.length === 0}
+              className="bg-[#D34E4E] hover:bg-[#b83e3e] text-white disabled:opacity-40"
+            >
+              <svg className="w-3.5 h-3.5 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              Export All
+            </Button>
+          </div>
         </div>
 
         {loading && details.length === 0 ? (
@@ -361,6 +450,7 @@ export function BulkRunDetail({ token, runId, onBack }) {
                   <th className="text-left px-3 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">Profile</th>
                   <th className="text-left px-3 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">Company</th>
                   <th className="text-left px-3 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">Location</th>
+                  <th className="text-left px-3 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">Scrape</th>
                   {showEmail && <th className="text-left px-3 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">Email</th>}
                   {showPhone && <th className="text-left px-3 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">Phone</th>}
                   <th className="text-left px-3 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">LinkedIn</th>
@@ -427,30 +517,38 @@ export function BulkRunDetail({ token, runId, onBack }) {
                       <td className="px-3 py-3 text-gray-500 text-xs max-w-[160px] truncate">
                         {e.location || '—'}
                       </td>
+                      <td className="px-3 py-3">
+                        <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-medium bg-green-50 text-green-600">
+                          <span className="w-1.5 h-1.5 rounded-full bg-green-500" />
+                          Scraped
+                        </span>
+                      </td>
                       {showEmail && (
                         <td className="px-3 py-3 text-xs max-w-[200px]">
-                          {e.emails?.length > 0 ? (
-                            <div className="flex flex-col gap-0.5">
-                              {e.emails.map((x, idx) => (
-                                <span key={idx} className="text-gray-800 truncate block">{x.email}</span>
-                              ))}
-                            </div>
-                          ) : (
-                            <span className="text-gray-300">—</span>
-                          )}
+                          <div className="flex flex-col gap-1">
+                            <EnrichStatusBadge value={e.emails} />
+                            {e.emails?.length > 0 && (
+                              <div className="flex flex-col gap-0.5 mt-0.5">
+                                {e.emails.map((x, idx) => (
+                                  <span key={idx} className="text-gray-800 truncate block">{x.email}</span>
+                                ))}
+                              </div>
+                            )}
+                          </div>
                         </td>
                       )}
                       {showPhone && (
                         <td className="px-3 py-3 text-xs max-w-[160px]">
-                          {e.phones?.length > 0 ? (
-                            <div className="flex flex-col gap-0.5">
-                              {e.phones.map((x, idx) => (
-                                <span key={idx} className="text-gray-800 truncate block">{x.number}</span>
-                              ))}
-                            </div>
-                          ) : (
-                            <span className="text-gray-300">—</span>
-                          )}
+                          <div className="flex flex-col gap-1">
+                            <EnrichStatusBadge value={e.phones} />
+                            {e.phones?.length > 0 && (
+                              <div className="flex flex-col gap-0.5 mt-0.5">
+                                {e.phones.map((x, idx) => (
+                                  <span key={idx} className="text-gray-800 truncate block">{x.number}</span>
+                                ))}
+                              </div>
+                            )}
+                          </div>
                         </td>
                       )}
                       <td className="px-3 py-3" onClick={(ev) => ev.stopPropagation()}>
