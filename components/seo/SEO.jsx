@@ -22,6 +22,7 @@ export default function SEO({ title, description, url, image, children }) {
       <meta property="og:description" content={metaDesc} />
       <meta property="og:url" content={metaUrl} />
       <meta property="og:image" content={logo} />
+      <meta property="og:site_name" content="Brand Authority Builders" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       {children}
     </Head>
