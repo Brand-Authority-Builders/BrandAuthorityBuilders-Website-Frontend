@@ -1,5 +1,4 @@
 import Link from 'next/link'
-import Image from 'next/image'
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { ArrowRight, TrendingUp } from "lucide-react"
@@ -75,13 +74,11 @@ export default function Hero({ data }) {
               +32% Avg Traffic Lift
             </Badge>
 
-            <Image
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
               src="/images/graph.png"
               alt="SEO performance dashboard"
-              width={700}
-              height={420}
               className="rounded-xl w-full h-auto"
-              priority
             />
 
             {/* Stats overlay */}

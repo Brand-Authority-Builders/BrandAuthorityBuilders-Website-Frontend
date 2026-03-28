@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useState } from "react"
+import React, { useState, useSyncExternalStore } from "react"
 import Link from "next/link"
 import { Menu } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -14,8 +14,12 @@ import {
 
 export default function Header() {
   const [open, setOpen] = useState(false)
-  const [loggedIn] = useState(() =>
-    typeof window !== 'undefined' ? !!localStorage.getItem('bab_access_token') : false
+  // useSyncExternalStore: getServerSnapshot returns false (matches SSR),
+  // getSnapshot reads localStorage on the client — no hydration mismatch.
+  const loggedIn = useSyncExternalStore(
+    () => () => {},
+    () => !!localStorage.getItem('bab_access_token'),
+    () => false
   )
 
   const nav = [
