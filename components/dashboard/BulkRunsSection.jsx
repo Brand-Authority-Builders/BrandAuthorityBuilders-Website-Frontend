@@ -24,6 +24,7 @@ function RunStatusBadge({ status }) {
   const map = {
     COMPLETED: 'bg-green-100 text-green-700',
     IN_PROGRESS: 'bg-blue-100 text-blue-700',
+    ENRICHING: 'bg-amber-100 text-amber-700',
     CREATED: 'bg-gray-100 text-gray-600',
     FAILED: 'bg-red-100 text-red-700',
   }
@@ -32,6 +33,9 @@ function RunStatusBadge({ status }) {
     <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-medium ${cls}`}>
       {status === 'IN_PROGRESS' && (
         <span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse" />
+      )}
+      {status === 'ENRICHING' && (
+        <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" />
       )}
       {status ? status.replace(/_/g, ' ') : '—'}
     </span>
