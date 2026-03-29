@@ -20,13 +20,14 @@ export function getPhones(e) {
 }
 
 export function getProfileName(e) {
+  if (e.fullName) return e.fullName
   if (e.result?.fullName) return e.result.fullName
   if (e.profile?.name) return e.profile.name
   return '—'
 }
 
 export function getLinkedInUrl(e) {
-  return e.profile?.url || e.profile?.profileUrl || null
+  return e.linkedinUrl || e.profile?.url || e.profile?.profileUrl || null
 }
 
 export function getEnrichStatus(value) {
@@ -85,7 +86,7 @@ export function exportToCSV(enrichments) {
     e.status || '',
     getEmails(e),
     getPhones(e),
-    formatDate(e.created_at || e.completed_at),
+    formatDate(e.createdAt || e.created_at || e.completedAt || e.completed_at),
   ])
   const csv = [headers, ...rows]
     .map((row) => row.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(','))

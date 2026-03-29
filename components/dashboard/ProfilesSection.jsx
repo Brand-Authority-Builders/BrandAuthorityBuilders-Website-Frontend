@@ -262,7 +262,7 @@ export function ProfilesSection({ enrichments, onExportCSV }) {
                         {getPhones(e)}
                       </td>
                       <td className="px-3 py-3 text-gray-400 whitespace-nowrap text-xs">
-                        {formatDate(e.created_at || e.completed_at)}
+                        {formatDate(e.createdAt || e.created_at || e.completedAt || e.completed_at)}
                       </td>
                     </tr>
                   )
