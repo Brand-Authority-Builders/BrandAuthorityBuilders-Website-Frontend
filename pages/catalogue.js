@@ -578,9 +578,11 @@ export default function CataloguePage() {
               </p>
             </div>
             <div style={{ height: '100%', minHeight: 400 }}>
-              <div className="cat-img-placeholder">
-                [ Insert High-Res Brand Hero Image ]
-              </div>
+              <img
+                src="/images/image-1.jpeg"
+                alt="Brand Hero"
+                style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: 18 }}
+              />
             </div>
           </div>
         </section>
@@ -754,9 +756,11 @@ export default function CataloguePage() {
                   marginBottom: '2rem',
                 }}
               >
-                <div className="cat-img-placeholder">
-                  [ Insert Dashboard Overview &amp; Extension UI Images ]
-                </div>
+                <img
+                  src="/images/image-2.jpeg"
+                  alt="Dashboard Overview"
+                  style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: 18 }}
+                />
               </div>
             </div>
             <div>
