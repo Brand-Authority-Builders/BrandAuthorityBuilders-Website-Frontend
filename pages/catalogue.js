@@ -579,7 +579,7 @@ export default function CataloguePage() {
             </div>
             <div style={{ height: '100%', minHeight: 400 }}>
               <img
-                src="/images/image-1.jpeg"
+                src="/images/image-1.png"
                 alt="Brand Hero"
                 style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: 18 }}
               />
