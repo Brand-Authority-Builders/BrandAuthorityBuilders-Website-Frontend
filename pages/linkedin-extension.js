@@ -1,353 +1,239 @@
-import Head from 'next/head'
-import Layout from '../components/layout/Layout'
 import SEO from '../components/seo/SEO'
+import Layout from '../components/layout/Layout'
+import CTABanner from '../components/cta/CTABanner'
+import { Chrome, Zap, Database, Download, Users, ArrowRight, CheckCircle2, Search, BarChart3 } from "lucide-react"
+
+const features = [
+  {
+    icon: Search,
+    title: 'Real-time contact intelligence',
+    desc: 'See verified email addresses, phone numbers, and job titles enriched directly on any LinkedIn profile — without leaving the page.',
+    accent: '#D34E4E',
+  },
+  {
+    icon: Zap,
+    title: 'Intent signals at a glance',
+    desc: 'Understand who is actively looking to buy right now with behavioral intent signals layered on top of profile data.',
+    accent: '#F2C14E',
+  },
+  {
+    icon: Database,
+    title: 'One-click data export',
+    desc: 'Export enriched contact data instantly to your CRM, outreach tool, or a CSV. No manual data entry, no copy-paste.',
+    accent: '#4C77FF',
+  },
+  {
+    icon: BarChart3,
+    title: 'Bulk prospecting',
+    desc: 'Enrich entire LinkedIn search result pages in one click — ideal for SDRs and growth teams building targeted lists fast.',
+    accent: '#4ade80',
+  },
+]
+
+const useCases = [
+  { title: 'SDRs & Sales Teams',       desc: 'Cut research time from hours to minutes. Find verified contact data without leaving LinkedIn.' },
+  { title: 'Recruiters',               desc: 'Get direct contact info for candidates and reach out with confidence.' },
+  { title: 'Growth Marketers',         desc: 'Build hyper-targeted prospect lists enriched with intent data.' },
+  { title: 'Founders & GTM Leaders',   desc: 'Prospect at the speed of thought — identify and reach key decision-makers instantly.' },
+]
+
+const steps = [
+  { step: '01', title: 'Install the extension',   desc: 'Add it to Chrome from the Web Store in under 60 seconds. Free to start.' },
+  { step: '02', title: 'Visit any LinkedIn profile', desc: 'The extension activates automatically and enriches the profile in real time.' },
+  { step: '03', title: 'Access contact data',     desc: 'See verified email, phone, company data, and intent signals instantly.' },
+  { step: '04', title: 'Export or reach out',     desc: 'Export to CSV or send directly to your CRM. Start conversations faster.' },
+]
 
 export default function LinkedInExtension() {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Brand Authority Builders LinkedIn Chrome Extension",
-    "applicationCategory": "BusinessApplication",
-    "operatingSystem": "Chrome",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    },
-    "description": "Instantly reveal verified work emails and direct dials while you browse LinkedIn. Turn cold profiles into warm leads with one click."
-  }
-
   return (
     <Layout>
-      <Head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-        <style>{`
-          .material-symbols-outlined {
-            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-          }
-        `}</style>
-      </Head>
-
       <SEO
-        title="LinkedIn Chrome Extension - Find B2B Contacts Instantly"
-        description="Reveal verified work emails and direct dials while browsing LinkedIn. Turn cold profiles into warm leads with one click."
+        title="LinkedIn Chrome Extension — Brand Authority Builders"
+        description="Real-time contact intelligence and intent signals directly inside LinkedIn. Free to start."
       />
 
-      {/* Hero Section */}
-      <div className="relative overflow-hidden pt-12 pb-24 lg:pt-20 lg:pb-32 bg-white dark:bg-gray-900">
-        {/* Background gradient blobs */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full z-0 pointer-events-none">
-          <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] rounded-full bg-red-50 dark:bg-red-900/10 blur-3xl opacity-60"></div>
-          <div className="absolute top-[20%] right-[-10%] w-[40%] h-[40%] rounded-full bg-orange-50 dark:bg-orange-900/10 blur-3xl opacity-60"></div>
-        </div>
+      {/* ── Hero ── */}
+      <section className="relative bg-[#070B14] pt-36 pb-24 overflow-hidden">
+        <div className="absolute inset-0 grid-texture pointer-events-none" />
+        <div
+          className="absolute top-0 right-0 w-[700px] h-[600px] rounded-full opacity-10 pointer-events-none"
+          style={{ background: 'radial-gradient(circle, #4C77FF, transparent 70%)' }}
+        />
+        <div
+          className="absolute bottom-0 left-0 w-[400px] h-[400px] rounded-full opacity-08 pointer-events-none"
+          style={{ background: 'radial-gradient(circle, #D34E4E, transparent 70%)' }}
+        />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 items-center">
-            {/* Left Column - Text Content */}
-            <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-50 dark:bg-red-900/20 text-red-500 text-sm font-semibold mb-6 border border-red-100 dark:border-red-900/30">
-                <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
-                Trusted by sales pros globally
-              </div>
-
-              <h1 className="text-4xl lg:text-6xl font-extrabold tracking-tight text-gray-900 dark:text-white mb-6 leading-tight">
-                Find any B2B contact <br />
-                <span className="text-red-500">in seconds</span>
-              </h1>
-
-              <p className="text-lg lg:text-xl text-gray-600 dark:text-gray-300 mb-8 leading-relaxed">
-                Instantly reveal verified work emails and direct dials while you browse LinkedIn. Turn cold profiles into warm leads with one click.
-              </p>
-
-              <div className="flex flex-col sm:flex-row gap-4 mb-8">
-                <a
-                  href="https://chromewebstore.google.com/detail/brand-authority-builders/doocgmhlgnbohigglccfoopdmggdlfig?pli=1"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center text-center gap-2 bg-red-500 hover:bg-red-600 text-white px-8 py-4 rounded-xl font-bold text-lg shadow-lg hover:shadow-xl transition transform hover:-translate-y-0.5"
-                >
-                  <span className="material-icons-outlined">extension</span>
-                  <span>Add to Chrome</span>
-                </a>
-                <a
-                  href="https://calendly.com/arnav-brandauthoritybuilders/new-meeting"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center text-center gap-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-200 px-8 py-4 rounded-xl font-semibold text-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition"
-                >
-                  <span>Contact for free trial and activation</span>
-                </a>
-              </div>
+        <div className="relative max-w-5xl mx-auto px-5 sm:px-8">
+          <div className="flex items-center gap-3 mb-6">
+            <div className="w-10 h-10 rounded-xl bg-[#4C77FF]/15 flex items-center justify-center">
+              <Chrome className="w-5 h-5 text-[#4C77FF]" />
             </div>
-
-            {/* Right Column - LinkedIn Profile Mockup */}
-            <div className="relative lg:pl-10">
-              <div className="relative bg-white dark:bg-gray-800 rounded-2xl shadow-2xl border border-gray-100 dark:border-gray-700 overflow-hidden">
-                {/* LinkedIn Header */}
-                <div className="h-16 bg-[#0077b5] w-full relative">
-                  <div className="absolute -bottom-10 left-6">
-                    <div className="w-20 h-20 rounded-full border-4 border-white dark:border-gray-800 bg-gray-200 overflow-hidden">
-                      <img
-                        alt="Profile"
-                        className="w-full h-full object-cover"
-                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjMntxxVU_IBeyC0rbVPkqzo4ktDEjzhlLBFYtCX-END01NIiAV8f8pDXJmKD6JRcei04tWBGuMRAIFXniCum0oQbS6KYAcVgdOqiCYYm5qliQTisIpW9oKneFIujlhAPC2R-dFbSAH-BTldcrok031F_kmX6C6EWEip3LuRz3ld8kyzsKr4P14QGXhPlf0ttoOLlCYVryqnTtLgURPRc-3PqvowIHCufgBihmQ7tNgkLG78jZ6FbSUEx8VXp3YKK8eF3Ohb3PhSJ7"
-                      />
-                    </div>
-                  </div>
-                </div>
-
-                {/* Profile Content */}
-                <div className="pt-12 px-6 pb-24">
-                  <h3 className="text-xl font-bold text-gray-900 dark:text-white">Sarah Jenkins</h3>
-                  <p className="text-sm text-gray-500 dark:text-gray-400 mb-1">VP of Sales at GrowthTech Inc.</p>
-                  <p className="text-xs text-gray-400 dark:text-gray-500 mb-4">San Francisco Bay Area • 500+ connections</p>
-
-                  <div className="flex gap-2 mb-6">
-                    <div className="px-4 py-1.5 bg-[#0077b5] text-white rounded-full text-sm font-semibold">Connect</div>
-                    <div className="px-4 py-1.5 border border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-300 rounded-full text-sm font-semibold">Message</div>
-                  </div>
-
-                  <div className="space-y-3">
-                    <div className="h-3 bg-gray-100 dark:bg-gray-700 rounded w-full"></div>
-                    <div className="h-3 bg-gray-100 dark:bg-gray-700 rounded w-5/6"></div>
-                    <div className="h-3 bg-gray-100 dark:bg-gray-700 rounded w-4/6"></div>
-                  </div>
-                </div>
-
-                {/* Contact Info Overlay */}
-                <div className="absolute top-20 right-6 w-64 bg-white dark:bg-gray-800 rounded-xl shadow-[0_10px_40px_-10px_rgba(0,0,0,0.2)] border border-gray-100 dark:border-gray-600 p-4 transform translate-y-4">
-                  <div className="flex items-center justify-between mb-3">
-                    <div className="flex items-center gap-2">
-                      <div className="w-6 h-6 bg-red-500 rounded flex items-center justify-center text-white text-xs">
-                        <svg fill="none" height="12" stroke="currentColor" strokeWidth="6" viewBox="0 0 40 40" width="12">
-                          <path d="M5 35L20 20L25 25L35 5" strokeLinecap="round" strokeLinejoin="round"></path>
-                        </svg>
-                      </div>
-                      <span className="font-bold text-gray-900 dark:text-white text-sm">Prospect Found</span>
-                    </div>
-                    <span className="bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-[10px] font-bold px-2 py-0.5 rounded-full">VERIFIED</span>
-                  </div>
-
-                  <div className="space-y-3">
-                    {/* Email */}
-                    <div className="flex items-center justify-between gap-2 p-2 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
-                      <div className="flex items-start gap-3">
-                        <span className="material-icons-outlined text-gray-400 text-sm mt-0.5">email</span>
-                        <div>
-                          <p className="text-xs text-gray-500 dark:text-gray-400">Work Email</p>
-                          <p className="text-sm font-medium text-gray-900 dark:text-white select-all">sarah.j@growthtech.io</p>
-                        </div>
-                      </div>
-                      <button className="text-gray-400 hover:text-red-500 transition" title="Copy to clipboard">
-                        <span className="material-icons-outlined text-sm">content_copy</span>
-                      </button>
-                    </div>
-
-                    {/* Phone */}
-                    <div className="flex items-center justify-between gap-2 p-2 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
-                      <div className="flex items-start gap-3">
-                        <span className="material-icons-outlined text-gray-400 text-sm mt-0.5">phone</span>
-                        <div>
-                          <p className="text-xs text-gray-500 dark:text-gray-400">Phone Number</p>
-                          <p className="text-sm font-medium text-gray-900 dark:text-white select-all">+1 (415) 555-0123</p>
-                        </div>
-                      </div>
-                      <button className="text-gray-400 hover:text-red-500 transition" title="Copy to clipboard">
-                        <span className="material-icons-outlined text-sm">content_copy</span>
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Response Rate Badge */}
-              <div className="absolute -top-4 -right-4 bg-gray-900 text-white px-4 py-2 rounded-lg shadow-lg rotate-3 z-20">
-                <span className="font-bold text-sm">High Accuracy &gt; 85% </span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* 3-Step Process Section */}
-      <section className="py-20 bg-gray-50 dark:bg-gray-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="text-red-500 font-bold uppercase tracking-wider text-sm">Simple Process</span>
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mt-2 mb-4">
-              Start prospecting in 3 steps
-            </h2>
-            <p className="text-gray-600 dark:text-gray-400">
-              No complex setups. Our extension integrates seamlessly into your workflow so you can focus on selling.
+            <p className="text-[11px] font-display font-semibold tracking-[0.22em] text-[#4C77FF] uppercase">
+              Chrome Extension
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {/* Step 1 */}
-            <div className="bg-white dark:bg-gray-900 p-8 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 relative group hover:shadow-md transition">
-              <div className="absolute -top-4 left-8 bg-gray-900 text-white w-8 h-8 flex items-center justify-center rounded-full font-bold shadow-lg">1</div>
-              <div className="w-14 h-14 bg-red-100 dark:bg-red-900/20 text-red-500 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition duration-300">
-                <span className="material-icons-outlined text-3xl">download</span>
-              </div>
-              <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3">Install Extension</h3>
-              <p className="text-gray-600 dark:text-gray-400">
-                Add our Chrome extension to your browser in one click. It&apos;s lightweight and secure.
-              </p>
-            </div>
+          <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl font-extrabold text-white leading-tight mb-8 max-w-3xl">
+            Prospect at the{' '}
+            <span className="text-stroke-red">speed</span>{' '}
+            of thought.
+          </h1>
 
-            {/* Step 2 */}
-            <div className="bg-white dark:bg-gray-900 p-8 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 relative group hover:shadow-md transition">
-              <div className="absolute -top-4 left-8 bg-gray-900 text-white w-8 h-8 flex items-center justify-center rounded-full font-bold shadow-lg">2</div>
-              <div className="w-14 h-14 bg-blue-100 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition duration-300">
-                <span className="material-icons-outlined text-3xl">search</span>
-              </div>
-              <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3">Browse LinkedIn</h3>
-              <p className="text-gray-600 dark:text-gray-400">
-                Navigate to any profile. The extension automatically detects prospects.
-              </p>
-            </div>
+          <p className="text-white/50 text-lg max-w-xl leading-relaxed mb-10">
+            Our LinkedIn Chrome extension delivers real-time contact intelligence and intent signals directly inside LinkedIn — no tab switching, no manual research.
+          </p>
 
-            {/* Step 3 */}
-            <div className="bg-white dark:bg-gray-900 p-8 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 relative group hover:shadow-md transition">
-              <div className="absolute -top-4 left-8 bg-gray-900 text-white w-8 h-8 flex items-center justify-center rounded-full font-bold shadow-lg">3</div>
-              <div className="w-14 h-14 bg-green-100 dark:bg-green-900/20 text-green-600 dark:text-green-400 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition duration-300">
-                <span className="material-icons-outlined text-3xl">person_add</span>
+          <div className="flex flex-wrap gap-4">
+            <a
+              href="https://chromewebstore.google.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#4C77FF] text-white font-semibold text-sm hover:bg-[#3A5FCC] transition-all shadow-[0_0_32px_rgba(76,119,255,0.4)] hover:shadow-[0_0_48px_rgba(76,119,255,0.6)]"
+            >
+              <Download className="w-4 h-4" />
+              Add to Chrome — Free
+            </a>
+            <a
+              href="https://calendly.com/arnav-brandauthoritybuilders/new-meeting"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-white/[0.10] text-white/60 font-medium text-sm hover:text-white hover:border-white/25 transition-all"
+            >
+              Book a demo
+              <ArrowRight className="w-4 h-4" />
+            </a>
+          </div>
+
+          {/* Stats */}
+          <div className="flex flex-wrap gap-10 mt-12 pt-12 border-t border-white/[0.06]">
+            {[
+              { value: 'Free',    label: 'To get started',      color: '#4ade80' },
+              { value: '60s',     label: 'To install',          color: '#F2C14E' },
+              { value: '10×',     label: 'Faster prospecting',  color: '#4C77FF' },
+            ].map((s) => (
+              <div key={s.label}>
+                <div className="text-3xl font-display font-bold" style={{ color: s.color }}>{s.value}</div>
+                <div className="text-xs text-white/38 mt-1">{s.label}</div>
               </div>
-              <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3">Connect &amp; Close</h3>
-              <p className="text-gray-600 dark:text-gray-400">
-                Reveal verified contact info instantly and push data to your CRM to start your outreach.
-              </p>
-            </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Comparison Table Section */}
-      <section className="py-24 bg-white dark:bg-gray-900 overflow-x-auto">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">
-              Why choose us
-            </h2>
-            <p className="text-gray-600 dark:text-gray-400">
-              The most powerful data enrichment engine on the market, compared to industry leaders.
+      {/* ── Features ── */}
+      <section className="bg-white py-24">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8">
+          <div className="mb-14">
+            <p className="text-[11px] font-display font-semibold tracking-[0.22em] text-[#D34E4E] uppercase mb-4">
+              Features
             </p>
+            <h2 className="font-display text-4xl sm:text-5xl font-extrabold text-[#070B14] leading-tight max-w-md">
+              Everything you need to prospect smarter.
+            </h2>
           </div>
-
-          <div className="overflow-x-auto">
-            <div className="min-w-[800px]">
-              <table className="w-full border-separate border-spacing-0">
-                <thead>
-                  <tr>
-                    <th className="py-6 px-4 text-left text-sm font-semibold text-gray-400 uppercase tracking-wider">
-                      Features
-                    </th>
-                    <th className="py-6 px-4 text-center bg-red-50/50 dark:bg-red-900/10 rounded-t-2xl border-x border-t border-red-100 dark:border-red-900/30">
-                      <span className="text-red-500 font-bold text-lg">Brand Authority Builders</span>
-                    </th>
-                    <th className="py-6 px-4 text-center text-sm font-semibold text-gray-500 dark:text-gray-400">
-                      Apollo
-                    </th>
-                    <th className="py-6 px-4 text-center text-sm font-semibold text-gray-500 dark:text-gray-400">
-                      Lusha
-                    </th>
-                    <th className="py-6 px-4 text-center text-sm font-semibold text-gray-500 dark:text-gray-400 whitespace-nowrap">
-                      ZoomInfo
-                    </th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
-                  {/* Data Accuracy */}
-                  <tr>
-                    <td className="py-6 px-4 font-medium text-gray-700 dark:text-gray-300">Data Accuracy</td>
-                    <td className="py-6 px-4 text-center bg-red-50/50 dark:bg-red-900/10 border-x border-red-100 dark:border-red-900/30">
-                      <span className="inline-flex items-center px-3 py-1 rounded-full bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs font-bold uppercase tracking-wider">
-                        High
-                      </span>
-                    </td>
-                    <td className="py-6 px-4 text-center text-gray-600 dark:text-gray-400">Low</td>
-                    <td className="py-6 px-4 text-center text-gray-600 dark:text-gray-400">High</td>
-                    <td className="py-6 px-4 text-center text-gray-600 dark:text-gray-400">Moderate</td>
-                  </tr>
-
-                  {/* Waterfall Enrichment */}
-                  <tr>
-                    <td className="py-6 px-4 font-medium text-gray-700 dark:text-gray-300">Waterfall Enrichment</td>
-                    <td className="py-6 px-4 text-center bg-red-50/50 dark:bg-red-900/10 border-x border-red-100 dark:border-red-900/30">
-                      <span className="material-symbols-outlined text-green-500 font-bold">check_circle</span>
-                    </td>
-                    <td className="py-6 px-4 text-center text-gray-400">
-                      <span className="material-symbols-outlined text-gray-300 dark:text-gray-700">cancel</span>
-                    </td>
-                    <td className="py-6 px-4 text-center text-gray-400">
-                      <span className="material-symbols-outlined text-gray-300 dark:text-gray-700">cancel</span>
-                    </td>
-                    <td className="py-6 px-4 text-center text-gray-400">
-                      <span className="material-symbols-outlined text-gray-300 dark:text-gray-700">cancel</span>
-                    </td>
-                  </tr>
-
-                  {/* Real-Time Data */}
-                  <tr>
-                    <td className="py-6 px-4 font-medium text-gray-700 dark:text-gray-300">Real-Time Data</td>
-                    <td className="py-6 px-4 text-center bg-red-50/50 dark:bg-red-900/10 border-x border-red-100 dark:border-red-900/30">
-                      <span className="material-symbols-outlined text-green-500 font-bold">check_circle</span>
-                    </td>
-                    <td className="py-6 px-4 text-center text-gray-400">
-                      <span className="material-symbols-outlined text-gray-300 dark:text-gray-700">cancel</span>
-                    </td>
-                    <td className="py-6 px-4 text-center text-gray-400">
-                      <span className="material-symbols-outlined text-gray-300 dark:text-gray-700">cancel</span>
-                    </td>
-                    <td className="py-6 px-4 text-center text-gray-400">
-                      <span className="material-symbols-outlined text-gray-300 dark:text-gray-700">cancel</span>
-                    </td>
-                  </tr>
-
-                  {/* Data as a Service */}
-                  <tr>
-                    <td className="py-6 px-4 font-medium text-gray-700 dark:text-gray-300">Data as a Service</td>
-                    <td className="py-6 px-4 text-center bg-red-50/50 dark:bg-red-900/10 border-x border-red-100 dark:border-red-900/30">
-                      <span className="material-symbols-outlined text-green-500 font-bold">check_circle</span>
-                    </td>
-                    <td className="py-6 px-4 text-center text-gray-400">
-                      <span className="material-symbols-outlined text-gray-300 dark:text-gray-700">cancel</span>
-                    </td>
-                    <td className="py-6 px-4 text-center text-gray-400">
-                      <span className="material-symbols-outlined text-gray-300 dark:text-gray-700">cancel</span>
-                    </td>
-                    <td className="py-6 px-4 text-center text-gray-400">
-                      <span className="material-symbols-outlined text-gray-300 dark:text-gray-700">cancel</span>
-                    </td>
-                  </tr>
-
-                  {/* Data Compliance */}
-                  <tr>
-                    <td className="py-6 px-4 font-medium text-gray-700 dark:text-gray-300 rounded-bl-2xl">
-                      Data Compliance
-                    </td>
-                    <td className="py-6 px-4 text-center bg-red-50/50 dark:bg-red-900/10 border-x border-b border-red-100 dark:border-red-900/30 rounded-b-2xl">
-                      <span className="material-symbols-outlined text-green-500 font-bold">check_circle</span>
-                    </td>
-                    <td className="py-6 px-4 text-center text-gray-400">
-                      <span className="material-symbols-outlined text-green-500">check_circle</span>
-                    </td>
-                    <td className="py-6 px-4 text-center text-gray-400">
-                      <span className="material-symbols-outlined text-green-500">check_circle</span>
-                    </td>
-                    <td className="py-6 px-4 text-center text-gray-400 rounded-br-2xl">
-                      <span className="material-symbols-outlined text-green-500">check_circle</span>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+          <div className="grid sm:grid-cols-2 gap-5">
+            {features.map((f, i) => {
+              const Icon = f.icon
+              return (
+                <div
+                  key={i}
+                  className="group relative rounded-2xl border border-gray-100 bg-[#F9FAFB] p-7 hover:border-[#4C77FF]/25 hover:shadow-lg transition-all duration-300"
+                >
+                  <div
+                    className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"
+                    style={{ background: `radial-gradient(ellipse at 50% 0%, ${f.accent}06 0%, transparent 70%)` }}
+                  />
+                  <div
+                    className="w-11 h-11 rounded-xl flex items-center justify-center mb-5"
+                    style={{ background: `${f.accent}12` }}
+                  >
+                    <Icon className="w-5 h-5" style={{ color: f.accent }} />
+                  </div>
+                  <h3 className="font-display font-bold text-[#070B14] text-lg mb-3">{f.title}</h3>
+                  <p className="text-sm text-[#4A4F57] leading-relaxed">{f.desc}</p>
+                </div>
+              )
+            })}
           </div>
         </div>
       </section>
+
+      {/* ── How it works ── */}
+      <section className="bg-[#070B14] py-24">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8">
+          <div className="text-center mb-14">
+            <p className="text-[11px] font-display font-semibold tracking-[0.22em] text-[#D34E4E] uppercase mb-4">
+              How it works
+            </p>
+            <h2 className="font-display text-4xl font-extrabold text-white">
+              From install to insight in 60 seconds
+            </h2>
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {steps.map((s) => (
+              <div
+                key={s.step}
+                className="rounded-2xl border border-white/[0.07] p-6"
+                style={{ background: 'rgba(13,18,32,0.6)' }}
+              >
+                <div className="font-display text-5xl font-extrabold text-white/8 mb-5">{s.step}</div>
+                <h3 className="font-display font-bold text-white mb-2">{s.title}</h3>
+                <p className="text-sm text-white/40 leading-relaxed">{s.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Use cases ── */}
+      <section className="bg-white py-24">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8">
+          <div className="mb-12">
+            <p className="text-[11px] font-display font-semibold tracking-[0.22em] text-[#D34E4E] uppercase mb-4">
+              Who it&apos;s for
+            </p>
+            <h2 className="font-display text-4xl font-extrabold text-[#070B14]">Built for revenue teams</h2>
+          </div>
+          <div className="grid sm:grid-cols-2 gap-4">
+            {useCases.map((u, i) => (
+              <div
+                key={i}
+                className="flex gap-4 p-6 rounded-2xl border border-gray-100 bg-[#F9FAFB] hover:border-[#4C77FF]/25 hover:shadow-md transition-all"
+              >
+                <CheckCircle2 className="w-5 h-5 text-[#4C77FF] shrink-0 mt-0.5" />
+                <div>
+                  <h3 className="font-display font-bold text-[#070B14] mb-1">{u.title}</h3>
+                  <p className="text-sm text-[#4A4F57] leading-relaxed">{u.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-10 flex gap-4 flex-wrap">
+            <a
+              href="https://chromewebstore.google.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#4C77FF] text-white text-sm font-semibold hover:bg-[#3A5FCC] transition-colors"
+            >
+              <Download className="w-4 h-4" />
+              Add to Chrome — Free
+            </a>
+            <a
+              href="https://calendly.com/arnav-brandauthoritybuilders/new-meeting"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-gray-200 text-[#070B14] text-sm font-medium hover:bg-gray-50 transition-colors"
+            >
+              Book a team demo
+              <ArrowRight className="w-4 h-4" />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <CTABanner />
     </Layout>
   )
 }

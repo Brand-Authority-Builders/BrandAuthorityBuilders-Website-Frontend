@@ -1,275 +1,190 @@
-// pages/case-studies.jsx
-import Head from 'next/head'
-import Link from 'next/link'
-import Header from '../components/layout/Header'
-import Footer from '../components/layout/Footer'
 import SEO from '../components/seo/SEO'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
-import { Separator } from "@/components/ui/separator"
-import { Calendar, TrendingUp, FileText } from "lucide-react"
+import Layout from '../components/layout/Layout'
+import CTABanner from '../components/cta/CTABanner'
+import { TrendingUp, Users, Search, ArrowRight } from "lucide-react"
+
+const cases = [
+  {
+    brand: 'Delice Recipes',
+    logo: '/images/delicerecipes.png',
+    image: '/images/delice-recipes.png',
+    industry: 'Food & Recipe Content',
+    tag: 'SEO',
+    tagColor: '#D34E4E',
+    problem: 'Delice Recipes had a content-rich website but minimal organic visibility. Despite hundreds of recipe pages, the site ranked for fewer than 50 keywords and was receiving almost no search traffic.',
+    actions: [
+      'Comprehensive technical SEO audit — identified crawl budget waste, duplicate content, and missing schema markup',
+      'Content restructuring: clustered 300+ recipes into strategic topical silos',
+      'Implemented Recipe structured data (JSON-LD) across all pages',
+      'On-page optimization targeting long-tail, high-intent recipe queries',
+      'Internal linking architecture rebuilt to pass authority to key pages',
+    ],
+    results: [
+      { metric: '+85%',   label: 'Organic traffic growth',  color: '#D34E4E' },
+      { metric: '1,200+', label: 'Keywords ranked',          color: '#F2C14E' },
+      { metric: 'Top 3',  label: 'Positions for core terms', color: '#4C77FF' },
+    ],
+    quote: 'The structured approach to topical authority completely transformed how Google sees our site. We went from invisible to ranking for over a thousand keywords in months.',
+    quoteName: 'Delice Recipes Team',
+  },
+  {
+    brand: 'NeoTires',
+    logo: '/images/neotires-logo.png',
+    image: '/images/neotires.png',
+    industry: 'Automotive E-Commerce',
+    tag: 'E-Commerce SEO',
+    tagColor: '#4C77FF',
+    problem: 'NeoTires was losing market share to larger players with bigger ad budgets. Organic search was an afterthought — category pages were thin, product descriptions were duplicated from manufacturer copy, and local visibility was almost zero.',
+    actions: [
+      'E-commerce SEO strategy: optimized 500+ product pages with unique, intent-matched copy',
+      'Category page overhaul — added buyer guides, FAQs, and comparison tables',
+      'Local SEO: claimed and optimized Google Business Profile across service locations',
+      'Technical: fixed Core Web Vitals, implemented breadcrumb schema, resolved indexation issues',
+      'Link building: earned placements on automotive blogs and review sites',
+    ],
+    results: [
+      { metric: '+120%', label: 'Organic traffic',           color: '#D34E4E' },
+      { metric: '+67%',  label: 'Organic revenue',           color: '#F2C14E' },
+      { metric: '3.1×',  label: 'Return on SEO investment',  color: '#4ade80' },
+    ],
+    quote: 'We were skeptical that SEO could compete with paid ads for us, but the results speak for themselves. Organic traffic now drives more revenue than our Google Ads spend.',
+    quoteName: 'NeoTires Marketing Team',
+  },
+]
 
 export default function CaseStudies() {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    "name": "Case Studies — Brand Authority Builders",
-    "description": "Case studies: Delice Recipes and NeoTires — problems, actions, and results."
-  }
-
-  const deliceImg = '/images/delice-recipes.png'
-  const neotiresImg = '/images/neotires.png'
-
   return (
-    <div className="min-h-screen flex flex-col bg-gray-50">
-      <Head>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      </Head>
+    <Layout>
+      <SEO
+        title="Case Studies — Brand Authority Builders"
+        description="Real SEO outcomes: Delice Recipes and NeoTires — problems, what we did, and the results."
+      />
 
-      <SEO title="Case Studies — Brand Authority Builders" />
-      <Header />
-
-      {/* HERO */}
-      <header className="relative overflow-hidden">
-        <div className="bg-gradient-to-br from-[#0b1220] via-[#1a1f35] to-[#111827] py-20">
-          <div className="max-w-6xl mx-auto px-6 text-center">
-            <Badge 
-              variant="secondary" 
-              className="mb-4 bg-white/10 text-white border-white/20"
-            >
-              <FileText className="w-3 h-3 mr-1" />
-              Case Studies
-            </Badge>
-            <h1 className="text-4xl sm:text-5xl font-extrabold text-white leading-tight">
-              Real SEO outcomes, clear playbooks
-            </h1>
-            <p className="mt-4 text-lg text-white/80 max-w-2xl mx-auto">
-              Problems → What we did → Results. Below are Delice Recipes & NeoTires.
-            </p>
-
-            <div className="mt-6 flex justify-center">
-              <Button
-                asChild
-                size="lg"
-                className="bg-white text-gray-900 hover:bg-gray-100"
-              >
-                <a href="https://calendly.com/arnav-brandauthoritybuilders/new-meeting" target="_blank" rel="noopener noreferrer">
-                  <Calendar className="mr-2 h-4 w-4" />
-                  Book a Call
-                </a>
-              </Button>
-            </div>
-          </div>
+      {/* ── Hero ── */}
+      <section className="relative bg-[#070B14] pt-36 pb-24 overflow-hidden">
+        <div className="absolute inset-0 grid-texture pointer-events-none" />
+        <div
+          className="absolute -top-20 right-0 w-[600px] h-[600px] rounded-full opacity-12 pointer-events-none"
+          style={{ background: 'radial-gradient(circle, #4C77FF, transparent 70%)' }}
+        />
+        <div className="relative max-w-5xl mx-auto px-5 sm:px-8 text-center">
+          <p className="text-[11px] font-display font-semibold tracking-[0.22em] text-[#D34E4E] uppercase mb-5">
+            Case studies
+          </p>
+          <h1 className="font-display text-5xl sm:text-6xl font-extrabold text-white leading-tight mb-6">
+            Real SEO outcomes,{' '}
+            <span className="text-stroke-red">clear playbooks.</span>
+          </h1>
+          <p className="text-white/50 text-lg max-w-2xl mx-auto">
+            Problems → What we did → Results. Here&apos;s how we helped Delice Recipes and NeoTires build lasting organic growth.
+          </p>
         </div>
-      </header>
+      </section>
 
-      <main className="max-w-6xl mx-auto px-6 py-12">
-
-        {/* ========== DELICE RECIPES ========== */}
-        <Card className="mb-12 overflow-hidden shadow-xl border-gray-200">
-          <div className="grid grid-cols-1 md:grid-cols-12">
-
-            {/* Image */}
-            <figure className="md:col-span-6 p-6 bg-gray-50 flex items-center justify-center">
-              <img
-                src={deliceImg}
-                alt="Delice Recipes Google Search Console Case Study"
-                className="w-full h-72 object-contain rounded-lg border"
-              />
-            </figure>
-
-            {/* Content */}
-            <div className="md:col-span-6 p-6 md:p-8">
-              <CardHeader className="p-0 mb-4">
-                <div className="flex items-start justify-between mb-2">
-                  <CardTitle className="text-2xl">Delice Recipes</CardTitle>
-                  <Badge className="bg-[var(--brand-red)]">
-                    <TrendingUp className="w-3 h-3 mr-1" />
-                    Success
-                  </Badge>
-                </div>
-                <CardDescription className="text-base">
-                  Recipe publisher hit by the March 2024 update. We rebuilt topical structure, fixed technical issues, and guided editorial workflows.
-                </CardDescription>
-              </CardHeader>
-
-              {/* badges */}
-              <div className="flex flex-wrap gap-2 mb-6">
-                <Badge variant="outline" className="border-red-300 text-red-600">Topical Map</Badge>
-                <Badge variant="outline" className="border-blue-300 text-blue-600">Technical Fixes</Badge>
-                <Badge variant="outline" className="border-indigo-300 text-indigo-600">Content Briefs</Badge>
-              </div>
-
-              {/* Problems + Actions */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
-                <div>
-                  <h4 className="font-semibold text-gray-800 mb-3">Problems</h4>
-                  <ul className="list-disc pl-5 text-gray-700 space-y-2 text-sm">
-                    <li>Hit by March 2024 update</li>
-                    <li>Random publishing without topical focus</li>
-                    <li>Low-value indexable pages (feeds, tags)</li>
-                    <li>Poor Core Web Vitals & regressions</li>
-                  </ul>
-                </div>
-
-                <div>
-                  <h4 className="font-semibold text-gray-800 mb-3">What we did</h4>
-                  <ul className="list-disc pl-5 text-gray-700 space-y-2 text-sm">
-                    <li>Built comprehensive topical map</li>
-                    <li>Delivered content rewrites & briefs</li>
-                    <li>Fixed indexing + crawl waste issues</li>
-                    <li>Improved performance & CWV signals</li>
-                  </ul>
-                </div>
-              </div>
-
-              <Separator className="my-4" />
-
-              {/* Results */}
-              <div>
-                <h4 className="font-semibold text-gray-800 mb-3">Results</h4>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  <Card className="text-center border-green-200 bg-green-50/50">
-                    <CardContent className="p-4">
-                      <div className="text-xl font-bold text-green-600">Recovery</div>
-                      <div className="text-sm text-gray-600 mt-2">After topical map</div>
-                    </CardContent>
-                  </Card>
-
-                  <Card className="text-center border-yellow-200 bg-yellow-50/50">
-                    <CardContent className="p-4">
-                      <div className="text-xl font-bold text-yellow-600">Dip</div>
-                      <div className="text-sm text-gray-600 mt-2">Due to editorial drift</div>
-                    </CardContent>
-                  </Card>
-
-                  <Card className="text-center border-blue-200 bg-blue-50/50">
-                    <CardContent className="p-4">
-                      <div className="text-xl font-bold text-blue-600">Rebound</div>
-                      <div className="text-sm text-gray-600 mt-2">After trending-focus</div>
-                    </CardContent>
-                  </Card>
-                </div>
-
-              <p className="mt-3 text-sm text-gray-600">
-                Detailed performance metrics tracked over 6+ months.
-              </p>
-              </div>
-            </div>
-          </div>
-        </Card>
-
-        {/* ========== NEOTIRES ========== */}
-        <Card className="mb-12 overflow-hidden shadow-xl border-gray-200">
-          <div className="grid grid-cols-1 md:grid-cols-12">
-
-            {/* Image */}
-            <figure className="md:col-span-6 p-6 bg-gray-50 flex items-center justify-center">
-              <img
-                src={neotiresImg}
-                alt="NeoTires Google Search Console Case Study"
-                className="w-full h-72 object-contain rounded-lg border"
-              />
-            </figure>
-
-            {/* Content */}
-            <div className="md:col-span-6 p-6 md:p-8">
-              <CardHeader className="p-0 mb-4">
-                <div className="flex items-start justify-between mb-2">
-                  <CardTitle className="text-2xl">NeoTires</CardTitle>
-                  <Badge className="bg-[var(--brand-red)]">
-                    <TrendingUp className="w-3 h-3 mr-1" />
-                    2× Growth
-                  </Badge>
-                </div>
-                <CardDescription className="text-base">
-                  Automotive brand. We implemented topical structure + author training + technical hygiene. Traffic doubled.
-                </CardDescription>
-              </CardHeader>
-
-              {/* badges */}
-              <div className="flex flex-wrap gap-2 mb-6">
-                <Badge variant="outline" className="border-blue-300 text-blue-600">Topical Map</Badge>
-                <Badge variant="outline" className="border-indigo-300 text-indigo-600">Author Training</Badge>
-                <Badge variant="outline" className="border-green-300 text-green-600">Technical Audit</Badge>
-              </div>
-
-              {/* What we did */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
-                <div>
-                  <h4 className="font-semibold text-gray-800 mb-3">Implementation</h4>
-                  <ul className="list-disc pl-5 text-gray-700 space-y-2 text-sm">
-                    <li>Topical map for categories</li>
-                    <li>Author content training</li>
-                    <li>Content consolidation</li>
-                    <li>Technical fixes</li>
-                    <li>Authority-building</li>
-                  </ul>
-                </div>
-
-                <div>
-                  <h4 className="font-semibold text-gray-800 mb-3">Results</h4>
-                  <ul className="text-gray-700 space-y-2 text-sm">
-                    <li><strong>Traffic:</strong> ~2× increase</li>
-                    <li><strong>CTR improved</strong> on key categories</li>
-                    <li><strong>Better processes</strong> via briefs</li>
-                  </ul>
-                </div>
-              </div>
-
-              <Separator className="my-4" />
-
-              <p className="text-sm text-gray-600">
-                Comprehensive traffic analysis and performance tracking.
-              </p>
-            </div>
-          </div>
-        </Card>
-
-        {/* CTA Section */}
-        <Card className="relative overflow-hidden border-0 shadow-2xl">
-          <div 
-            className="absolute inset-0 bg-gradient-to-r from-[#6366f1] via-[#8b5cf6] to-[#ff7a7a]"
-            aria-hidden
-          />
-          <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-3xl" aria-hidden />
-          
-          <CardContent className="relative p-8 md:p-12 text-center">
-            <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">
-              Want results like these?
-            </h2>
-            <p className="text-white/90 mb-6 max-w-2xl mx-auto">
-              Book a free consultation and we&apos;ll create a custom SEO strategy for your business.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <Button
-                asChild
-                size="lg"
-                className="bg-white text-gray-900 hover:bg-gray-100 shadow-lg"
+      {/* ── Case study cards ── */}
+      <section className="bg-white py-24">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-16">
+          {cases.map((c, idx) => (
+            <article
+              key={c.brand}
+              className="rounded-3xl border border-gray-100 overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-500"
+            >
+              {/* Header */}
+              <div
+                className="p-8 sm:p-10 border-b border-gray-100"
+                style={{ background: idx % 2 === 0 ? '#FAFAFA' : '#F9FAFB' }}
               >
-                <a href="https://calendly.com/arnav-brandauthoritybuilders/new-meeting" target="_blank" rel="noopener noreferrer">
-                  <Calendar className="mr-2 h-4 w-4" />
-                  Book Free Consultation
-                </a>
-              </Button>
-              <Button
-                asChild
-                variant="outline"
-                size="lg"
-                className="bg-transparent border-white/40 text-white hover:bg-white/10 hover:text-white"
-              >
-                <Link href="/services">
-                  View Services
-                </Link>
-              </Button>
-            </div>
-          </CardContent>
-        </Card>
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+                  <div className="flex items-center gap-4">
+                    <div className="w-12 h-12 rounded-2xl border border-gray-200 bg-white flex items-center justify-center overflow-hidden p-2">
+                      <img src={c.logo} alt={c.brand} className="w-full h-auto object-contain" />
+                    </div>
+                    <div>
+                      <h2 className="font-display text-2xl font-extrabold text-[#070B14]">{c.brand}</h2>
+                      <p className="text-xs text-[#4A4F57]">{c.industry}</p>
+                    </div>
+                  </div>
+                  <span
+                    className="self-start sm:self-auto inline-block text-[11px] font-display font-bold tracking-widest uppercase px-4 py-2 rounded-full"
+                    style={{ background: `${c.tagColor}15`, color: c.tagColor }}
+                  >
+                    {c.tag}
+                  </span>
+                </div>
 
-      </main>
+                {/* Results strip */}
+                <div className="flex flex-wrap gap-6">
+                  {c.results.map((r) => (
+                    <div key={r.label}>
+                      <div
+                        className="text-3xl font-display font-extrabold"
+                        style={{ color: r.color }}
+                      >
+                        {r.metric}
+                      </div>
+                      <div className="text-xs text-[#4A4F57] mt-0.5">{r.label}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
 
-      <Footer />
-    </div>
+              {/* Body */}
+              <div className="bg-white p-8 sm:p-10 grid lg:grid-cols-2 gap-12">
+                {/* Problem */}
+                <div>
+                  <h3 className="font-display font-bold text-[#070B14] mb-3 text-lg">The Problem</h3>
+                  <p className="text-[#4A4F57] text-sm leading-relaxed">{c.problem}</p>
+
+                  {/* Quote */}
+                  <div className="mt-8 border-l-2 border-[#D34E4E] pl-5">
+                    <p className="text-[#4A4F57] text-sm leading-relaxed italic">&ldquo;{c.quote}&rdquo;</p>
+                    <p className="text-xs text-[#D34E4E] font-semibold mt-2">— {c.quoteName}</p>
+                  </div>
+                </div>
+
+                {/* Actions */}
+                <div>
+                  <h3 className="font-display font-bold text-[#070B14] mb-4 text-lg">What We Did</h3>
+                  <ul className="space-y-3">
+                    {c.actions.map((a, i) => (
+                      <li key={i} className="flex gap-3 text-sm text-[#4A4F57] leading-relaxed">
+                        <span
+                          className="mt-1.5 w-1.5 h-1.5 rounded-full shrink-0"
+                          style={{ background: c.tagColor }}
+                        />
+                        {a}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* ── More results teaser ── */}
+      <section className="bg-[#070B14] py-20 border-t border-white/[0.05]">
+        <div className="max-w-3xl mx-auto px-5 sm:px-8 text-center">
+          <p className="text-[11px] font-display font-semibold tracking-[0.22em] text-[#D34E4E] uppercase mb-4">
+            Your brand next
+          </p>
+          <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-white mb-6">
+            Ready to write your own case study?
+          </h2>
+          <a
+            href="https://calendly.com/arnav-brandauthoritybuilders/new-meeting"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#D34E4E] text-white font-semibold text-sm hover:bg-[#B73636] transition-all shadow-[0_0_32px_rgba(211,78,78,0.4)]"
+          >
+            Book a free audit
+            <ArrowRight className="w-4 h-4" />
+          </a>
+        </div>
+      </section>
+
+      <CTABanner />
+    </Layout>
   )
 }

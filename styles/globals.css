@@ -4,6 +4,16 @@
 
 @custom-variant dark (&:is(.dark *));
 :root{
+  /* ── New dark design system ── */
+  --deep-dark: #070B14;
+  --dark-surface: #0D1220;
+  --dark-card: #111827;
+  --dark-border: rgba(255,255,255,0.07);
+  --text-on-dark: rgba(255,255,255,0.92);
+  --text-dim: rgba(255,255,255,0.48);
+  --text-muted-dark: rgba(255,255,255,0.28);
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'Outfit', sans-serif;
   /* Primary brand red family */
   --brand-red: #D34E4E;
   --brand-red-dark: #B73636;
@@ -53,6 +63,102 @@
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
+}
+
+/* ── Typography utilities ── */
+body { font-family: var(--font-body); }
+.font-display { font-family: var(--font-display); }
+
+/* ── Keyframe animations ── */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes floatCard {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50%       { transform: translateY(-10px) rotate(0.5deg); }
+}
+@keyframes floatCardAlt {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50%       { transform: translateY(-8px) rotate(-0.5deg); }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes pulse-red {
+  0%, 100% { box-shadow: 0 0 20px rgba(211,78,78,0.35); }
+  50%       { box-shadow: 0 0 44px rgba(211,78,78,0.65), 0 0 80px rgba(211,78,78,0.2); }
+}
+@keyframes beam-rotate {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ── Animation helpers ── */
+.animate-marquee     { animation: marquee 28s linear infinite; }
+.animate-fade-in-up  { animation: fadeInUp 0.7s cubic-bezier(0.22,1,0.36,1) forwards; }
+.animate-fade-in     { animation: fadeIn 0.6s ease forwards; }
+.animate-float       { animation: floatCard 5s ease-in-out infinite; }
+.animate-float-alt   { animation: floatCardAlt 6s ease-in-out infinite; animation-delay: 1.5s; }
+.animate-pulse-red   { animation: pulse-red 2.8s ease-in-out infinite; }
+
+/* ── Text effects ── */
+.text-stroke-red {
+  -webkit-text-stroke: 2px #D34E4E;
+  color: transparent;
+}
+.text-stroke-white {
+  -webkit-text-stroke: 1.5px rgba(255,255,255,0.7);
+  color: transparent;
+}
+.text-gradient-red {
+  background: linear-gradient(135deg, #D34E4E 0%, #FF6B6B 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.text-gradient-gold {
+  background: linear-gradient(135deg, #F2C14E 0%, #FFD47A 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ── Glass effects ── */
+.glass-dark {
+  background: rgba(13,18,32,0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.07);
+}
+.glass-light {
+  background: rgba(255,255,255,0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(0,0,0,0.07);
+}
+
+/* ── Grid texture overlay ── */
+.grid-texture {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.028) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* ── Section dividers ── */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
 }
 
 /* small helpers */

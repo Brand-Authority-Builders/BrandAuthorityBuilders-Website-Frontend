@@ -1,282 +1,217 @@
-import { useState } from 'react'
-import Header from '../components/layout/Header'
-import Footer from '../components/layout/Footer'
 import SEO from '../components/seo/SEO'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
-import { Label } from "@/components/ui/label"
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
-import { Mail, Phone, Calendar, CheckCircle2, AlertCircle, MapPin } from "lucide-react"
+import Layout from '../components/layout/Layout'
+import { MapPin, Mail, Calendar, ArrowRight } from "lucide-react"
 
 export default function Contact() {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    website: '',
-    company: '',
-    message: ''
-  })
-  const [isSubmitting, setIsSubmitting] = useState(false)
-  const [submitStatus, setSubmitStatus] = useState(null) // 'success' | 'error' | null
-  const [statusMessage, setStatusMessage] = useState('')
-
-  const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.id]: e.target.value
-    })
-  }
-
-  const handleSubmit = async (e) => {
-    e.preventDefault()
-    setIsSubmitting(true)
-    setSubmitStatus(null)
-
-    try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(formData),
-      })
-
-      const data = await response.json()
-
-      if (response.ok) {
-        setSubmitStatus('success')
-        setStatusMessage(data.message || 'Thank you! We\'ll be in touch soon.')
-        // Reset form
-        setFormData({
-          name: '',
-          email: '',
-          website: '',
-          company: '',
-          message: ''
-        })
-      } else {
-        setSubmitStatus('error')
-        setStatusMessage(data.error || 'Something went wrong. Please try again.')
-      }
-    } catch (error) {
-      console.error('Form submission error:', error)
-      setSubmitStatus('error')
-      setStatusMessage('Network error. Please check your connection and try again.')
-    } finally {
-      setIsSubmitting(false)
-    }
-  }
   return (
-    <div className="min-h-screen flex flex-col">
-      <SEO title="Contact — Brand Authority Builders" />
-      <Header />
-      
-      <main className="flex-1 bg-gradient-to-b from-white to-gray-50">
-        <div className="max-w-6xl mx-auto px-6 py-12">
-          
-          {/* Header Section */}
-          <div className="text-center mb-12">
-            <Badge 
-              variant="secondary" 
-              className="mb-4 bg-[var(--brand-red-soft)] text-[var(--brand-red)]"
-            >
-              Get in Touch
-            </Badge>
-            <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight">
-              Contact / Book a Call
-            </h1>
-            <p className="text-gray-600 mt-4 text-lg max-w-2xl mx-auto">
-              Ready to grow your organic traffic? Book a strategy call and we&apos;ll show you 3 quick wins you can implement in 30 days.
-            </p>
-          </div>
+    <Layout>
+      <SEO
+        title="Contact — Brand Authority Builders"
+        description="Get in touch to start growing your brand. Book a strategy call or send us a message."
+      />
 
-          <div className="grid md:grid-cols-3 gap-8">
-            
-            {/* Contact Form - Takes 2 columns */}
-            <div className="md:col-span-2">
-              <Card className="shadow-lg border-gray-200">
-                <CardHeader>
-                  <CardTitle className="text-2xl">Send us a message</CardTitle>
-                  <CardDescription>
-                    Fill out the form below and we&apos;ll get back to you within 24 hours.
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  {/* Success/Error Messages */}
-                  {submitStatus === 'success' && (
-                    <div className="mb-6 p-4 bg-green-50 border border-green-200 rounded-lg flex items-start gap-3">
-                      <CheckCircle2 className="w-5 h-5 text-green-600 shrink-0 mt-0.5" />
-                      <div>
-                        <p className="text-green-800 font-medium">Success!</p>
-                        <p className="text-green-700 text-sm">{statusMessage}</p>
-                      </div>
-                    </div>
-                  )}
-                  
-                  {submitStatus === 'error' && (
-                    <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg flex items-start gap-3">
-                      <AlertCircle className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
-                      <div>
-                        <p className="text-red-800 font-medium">Error</p>
-                        <p className="text-red-700 text-sm">{statusMessage}</p>
-                      </div>
-                    </div>
-                  )}
+      {/* ── Hero ── */}
+      <section className="relative bg-[#070B14] pt-36 pb-24 overflow-hidden">
+        <div className="absolute inset-0 grid-texture pointer-events-none" />
+        <div
+          className="absolute top-0 left-1/3 w-[500px] h-[400px] rounded-full opacity-12 pointer-events-none"
+          style={{ background: 'radial-gradient(circle, #D34E4E, transparent 70%)' }}
+        />
+        <div className="relative max-w-3xl mx-auto px-5 sm:px-8 text-center">
+          <p className="text-[11px] font-display font-semibold tracking-[0.22em] text-[#D34E4E] uppercase mb-5">
+            Let&apos;s talk
+          </p>
+          <h1 className="font-display text-5xl sm:text-6xl font-extrabold text-white leading-tight mb-6">
+            Start your growth{' '}
+            <span className="text-stroke-red">conversation.</span>
+          </h1>
+          <p className="text-white/50 text-lg max-w-xl mx-auto">
+            Book a free 30-minute strategy call, and we&apos;ll deliver a free audit of your current digital position within 48 hours.
+          </p>
+        </div>
+      </section>
 
-                  <form onSubmit={handleSubmit} className="space-y-6">
-                    <div className="grid sm:grid-cols-2 gap-4">
-                      <div className="space-y-2">
-                        <Label htmlFor="name">Name *</Label>
-                        <Input 
-                          id="name" 
-                          placeholder="John Doe" 
-                          value={formData.name}
-                          onChange={handleChange}
-                          required
-                          disabled={isSubmitting}
-                        />
-                      </div>
-                      <div className="space-y-2">
-                        <Label htmlFor="email">Email *</Label>
-                        <Input 
-                          id="email" 
-                          type="email"
-                          placeholder="john@company.com" 
-                          value={formData.email}
-                          onChange={handleChange}
-                          required
-                          disabled={isSubmitting}
-                        />
-                      </div>
-                    </div>
+      {/* ── Main content ── */}
+      <section className="bg-white py-24">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8">
+          <div className="grid lg:grid-cols-[1fr_480px] gap-14">
 
-                    <div className="space-y-2">
-                      <Label htmlFor="website">Website (optional)</Label>
-                      <Input 
-                        id="website" 
-                        type="url"
-                        placeholder="https://yourwebsite.com" 
-                        value={formData.website}
-                        onChange={handleChange}
-                        disabled={isSubmitting}
-                      />
-                    </div>
-
-                    <div className="space-y-2">
-                      <Label htmlFor="company">Company</Label>
-                      <Input 
-                        id="company" 
-                        placeholder="Your Company Name" 
-                        value={formData.company}
-                        onChange={handleChange}
-                        disabled={isSubmitting}
-                      />
-                    </div>
-
-                    <div className="space-y-2">
-                      <Label htmlFor="message">Tell us about your goals *</Label>
-                      <Textarea 
-                        id="message" 
-                        placeholder="Tell us about your current challenges and what you're hoping to achieve..."
-                        className="min-h-[150px]"
-                        value={formData.message}
-                        onChange={handleChange}
-                        required
-                        disabled={isSubmitting}
-                      />
-                    </div>
-
-                    <Button 
-                      type="submit" 
-                      size="lg"
-                      className="w-full bg-[var(--brand-red)] hover:bg-[var(--brand-red-dark)]"
-                      disabled={isSubmitting}
-                    >
-                      {isSubmitting ? (
-                        <>
-                          <span className="mr-2">Submitting...</span>
-                          <span className="animate-spin">⏳</span>
-                        </>
-                      ) : (
-                        <>
-                          <Calendar className="mr-2 h-4 w-4" />
-                          Book a Strategy Call
-                        </>
-                      )}
-                    </Button>
-
-                    <p className="text-xs text-gray-500 text-center">
-                      By submitting this form, you agree to our privacy policy. We&apos;ll never share your information.
-                    </p>
-                  </form>
-                </CardContent>
-              </Card>
+            {/* Contact form */}
+            <div>
+              <h2 className="font-display text-3xl font-extrabold text-[#070B14] mb-8">
+                Send us a message
+              </h2>
+              <form className="space-y-5" action="/api/contact" method="POST">
+                <div className="grid sm:grid-cols-2 gap-5">
+                  <div>
+                    <label className="block text-xs font-medium text-[#4A4F57] mb-2" htmlFor="firstName">
+                      First name
+                    </label>
+                    <input
+                      id="firstName"
+                      name="firstName"
+                      type="text"
+                      required
+                      placeholder="Arjun"
+                      className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm text-[#070B14] placeholder:text-gray-300 bg-[#F9FAFB] focus:outline-none focus:border-[#D34E4E] focus:ring-1 focus:ring-[#D34E4E]/20 transition-colors"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-medium text-[#4A4F57] mb-2" htmlFor="lastName">
+                      Last name
+                    </label>
+                    <input
+                      id="lastName"
+                      name="lastName"
+                      type="text"
+                      required
+                      placeholder="Mehta"
+                      className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm text-[#070B14] placeholder:text-gray-300 bg-[#F9FAFB] focus:outline-none focus:border-[#D34E4E] focus:ring-1 focus:ring-[#D34E4E]/20 transition-colors"
+                    />
+                  </div>
+                </div>
+                <div>
+                  <label className="block text-xs font-medium text-[#4A4F57] mb-2" htmlFor="email">
+                    Work email
+                  </label>
+                  <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    required
+                    placeholder="you@company.com"
+                    className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm text-[#070B14] placeholder:text-gray-300 bg-[#F9FAFB] focus:outline-none focus:border-[#D34E4E] focus:ring-1 focus:ring-[#D34E4E]/20 transition-colors"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-medium text-[#4A4F57] mb-2" htmlFor="company">
+                    Company
+                  </label>
+                  <input
+                    id="company"
+                    name="company"
+                    type="text"
+                    placeholder="Your company name"
+                    className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm text-[#070B14] placeholder:text-gray-300 bg-[#F9FAFB] focus:outline-none focus:border-[#D34E4E] focus:ring-1 focus:ring-[#D34E4E]/20 transition-colors"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-medium text-[#4A4F57] mb-2" htmlFor="service">
+                    What are you looking for?
+                  </label>
+                  <select
+                    id="service"
+                    name="service"
+                    className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm text-[#070B14] bg-[#F9FAFB] focus:outline-none focus:border-[#D34E4E] focus:ring-1 focus:ring-[#D34E4E]/20 transition-colors"
+                  >
+                    <option value="">Select a service</option>
+                    <option value="seo">SEO</option>
+                    <option value="b2b-lead-gen">B2B Lead Generation</option>
+                    <option value="website-optimization">Website Optimization</option>
+                    <option value="daas">Data as a Service (DaaS)</option>
+                    <option value="linkedin-extension">LinkedIn Chrome Extension</option>
+                    <option value="other">Other / Custom</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs font-medium text-[#4A4F57] mb-2" htmlFor="message">
+                    Tell us about your goals
+                  </label>
+                  <textarea
+                    id="message"
+                    name="message"
+                    rows={5}
+                    placeholder="What are you trying to achieve? What's your current situation? The more context, the better."
+                    className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm text-[#070B14] placeholder:text-gray-300 bg-[#F9FAFB] focus:outline-none focus:border-[#D34E4E] focus:ring-1 focus:ring-[#D34E4E]/20 transition-colors resize-none"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#D34E4E] text-white font-semibold text-sm hover:bg-[#B73636] transition-all shadow-[0_0_24px_rgba(211,78,78,0.35)] hover:shadow-[0_0_36px_rgba(211,78,78,0.5)] hover:-translate-y-0.5"
+                >
+                  Send message
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              </form>
             </div>
 
-            {/* Contact Info Sidebar - Takes 1 column */}
+            {/* Contact info */}
             <div className="space-y-6">
-              
-              {/* Contact Details Card */}
-              <Card className="shadow-lg border-gray-200">
-                <CardHeader>
-                  <CardTitle className="text-xl">Contact Details</CardTitle>
-                  <CardDescription>
-                    Reach out to us directly
-                  </CardDescription>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <div className="flex items-start gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-[var(--brand-red-soft)] flex items-center justify-center shrink-0">
-                      <Mail className="w-5 h-5 text-[var(--brand-red)]" />
-                    </div>
-                    <div>
-                      <div className="font-semibold text-sm">Email</div>
-                      <a 
-                        href="mailto:contact@brandauthoritybuilders.com" 
-                        className="text-sm text-gray-600 hover:text-[var(--brand-red)] transition"
-                      >
-                        contact@brandauthoritybuilders.com
-                      </a>
-                    </div>
-                  </div>
+              {/* Book a call CTA */}
+              <div
+                className="rounded-2xl border border-white/[0.07] p-7"
+                style={{ background: '#070B14' }}
+              >
+                <div className="w-10 h-10 rounded-xl bg-[#D34E4E]/10 flex items-center justify-center mb-5">
+                  <Calendar className="w-5 h-5 text-[#D34E4E]" />
+                </div>
+                <h3 className="font-display font-bold text-white text-lg mb-2">
+                  Prefer to talk directly?
+                </h3>
+                <p className="text-white/45 text-sm leading-relaxed mb-6">
+                  Book a free 30-minute strategy session. We&apos;ll review your current digital position and identify your biggest growth opportunities.
+                </p>
+                <a
+                  href="https://calendly.com/arnav-brandauthoritybuilders/new-meeting"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#D34E4E] text-white text-sm font-semibold hover:bg-[#B73636] transition-colors"
+                >
+                  Book a free call
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+              </div>
 
-                  <div className="flex items-start gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-[var(--brand-red-soft)] flex items-center justify-center shrink-0">
-                      <Phone className="w-5 h-5 text-[var(--brand-red)]" />
-                    </div>
-                    <div>
-                      <div className="font-semibold text-sm">Phone</div>
-                      <a 
-                        href="tel:+917006615176" 
-                        className="text-sm text-gray-600 hover:text-[var(--brand-red)] transition"
-                      >
-                        +91 7006615176
-                      </a>
-                    </div>
+              {/* Email */}
+              <div className="rounded-2xl border border-gray-100 bg-[#F9FAFB] p-6">
+                <div className="flex gap-4 items-start">
+                  <div className="w-9 h-9 rounded-xl bg-[#D34E4E]/08 flex items-center justify-center shrink-0">
+                    <Mail className="w-4 h-4 text-[#D34E4E]" />
                   </div>
-
-                  <div className="flex items-start gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-[var(--brand-red-soft)] flex items-center justify-center shrink-0">
-                      <MapPin className="w-5 h-5 text-[var(--brand-red)]" />
-                    </div>
-                    <div>
-                      <div className="font-semibold text-sm">Address</div>
-                      <p className="text-sm text-gray-600">
-                        Building Q2, Aurum Q Parc, Thane - Belapur Rd, Reliance Corporate Park, MIDC Industrial Area, Ghansoli, Navi Mumbai, Maharashtra 400710
-                      </p>
-                    </div>
+                  <div>
+                    <p className="font-medium text-[#070B14] text-sm mb-1">Email us</p>
+                    <a
+                      href="mailto:contact@brandauthoritybuilders.com"
+                      className="text-sm text-[#D34E4E] hover:underline"
+                    >
+                      contact@brandauthoritybuilders.com
+                    </a>
                   </div>
-                </CardContent>
-              </Card>
+                </div>
+              </div>
 
+              {/* Location */}
+              <div className="rounded-2xl border border-gray-100 bg-[#F9FAFB] p-6">
+                <div className="flex gap-4 items-start">
+                  <div className="w-9 h-9 rounded-xl bg-[#4C77FF]/08 flex items-center justify-center shrink-0">
+                    <MapPin className="w-4 h-4 text-[#4C77FF]" />
+                  </div>
+                  <div>
+                    <p className="font-medium text-[#070B14] text-sm mb-1">Office</p>
+                    <p className="text-sm text-[#4A4F57] leading-relaxed">
+                      Building Q2, Aurum Q Parc, Thane-Belapur Rd,<br />
+                      Reliance Corporate Park, MIDC, Ghansoli,<br />
+                      Navi Mumbai, Maharashtra 400710
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Guarantee */}
+              <div
+                className="rounded-2xl border border-[#D34E4E]/20 p-6"
+                style={{ background: 'rgba(211,78,78,0.04)' }}
+              >
+                <p className="text-sm font-semibold text-[#D34E4E] mb-1">Free audit, no commitment</p>
+                <p className="text-xs text-[#4A4F57] leading-relaxed">
+                  Every inquiry gets a free audit of your current digital presence delivered within 48 hours. No sales pitch, no commitment required.
+                </p>
+              </div>
             </div>
+
           </div>
         </div>
-      </main>
-
-      <Footer />
-    </div>
+      </section>
+    </Layout>
   )
 }

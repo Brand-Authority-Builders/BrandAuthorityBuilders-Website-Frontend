@@ -1,121 +1,214 @@
 import Link from 'next/link'
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
-import { ArrowRight, TrendingUp } from "lucide-react"
+import { ArrowRight, TrendingUp, Users, Zap } from "lucide-react"
 
 export default function Hero({ data }) {
   return (
-    <header className="relative overflow-hidden bg-gradient-to-br from-white via-gray-50 to-gray-100 py-20">
+    <section className="relative min-h-screen flex items-center overflow-hidden bg-[#070B14]">
 
-      {/* Decorative glow */}
-      <div className="absolute top-[-200px] left-1/2 -translate-x-1/2 w-[600px] h-[600px] rounded-full bg-[var(--brand-red)] opacity-[0.15] blur-[140px] pointer-events-none"></div>
+      {/* ── Background atmosphere ── */}
+      <div className="absolute inset-0 grid-texture pointer-events-none" />
+      <div className="absolute inset-0 pointer-events-none overflow-hidden">
+        {/* Red glow — top right */}
+        <div
+          className="absolute -top-40 -right-20 w-[700px] h-[700px] rounded-full opacity-20"
+          style={{ background: 'radial-gradient(circle, #D34E4E 0%, transparent 70%)' }}
+        />
+        {/* Blue glow — bottom left */}
+        <div
+          className="absolute -bottom-60 -left-40 w-[600px] h-[600px] rounded-full opacity-10"
+          style={{ background: 'radial-gradient(circle, #4C77FF 0%, transparent 70%)' }}
+        />
+        {/* Gold glow — center */}
+        <div
+          className="absolute top-1/2 left-1/3 -translate-y-1/2 w-[500px] h-[400px] rounded-full opacity-[0.04]"
+          style={{ background: 'radial-gradient(circle, #F2C14E 0%, transparent 70%)' }}
+        />
+      </div>
 
-      <div className="relative max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+      <div className="relative max-w-7xl mx-auto px-5 sm:px-8 pt-28 pb-20 w-full">
+        <div className="grid lg:grid-cols-[1fr_460px] gap-16 xl:gap-24 items-center">
 
-        {/* LEFT TEXT SIDE */}
-        <div className="animate-[fadeUp_0.8s_ease_0.1s_backwards]">
-          <Badge 
-            variant="secondary" 
-            className="mb-4 bg-[var(--brand-red-soft)] text-[var(--brand-red)] px-4 py-1.5"
-          >
-            Trusted by 50+ clients
-          </Badge>
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight">
-            {data.headline}
-          </h1>
+          {/* ── Left: Text ── */}
+          <div style={{ animation: 'fadeInUp 0.8s cubic-bezier(0.22,1,0.36,1) 0.1s backwards' }}>
 
-          <p className="mt-5 text-lg md:text-xl text-gray-700 max-w-lg">
-            {data.sub}
-          </p>
+            {/* Trust pill */}
+            <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/[0.06] border border-white/[0.08] text-xs font-medium text-white/60 mb-8 font-display tracking-wide">
+              <span className="w-2 h-2 rounded-full bg-[#4ade80]" style={{ boxShadow: '0 0 8px #4ade80' }} />
+              Trusted by 50+ global brands
+            </div>
 
-          <div className="mt-8 flex flex-wrap gap-4">
-            <Button
-              asChild
-              size="lg"
-              className="bg-[var(--brand-red)] hover:bg-[var(--brand-red-dark)] shadow-lg shadow-red-200 hover:shadow-xl hover:shadow-red-300 transition-all"
-            >
-              <a href="https://calendly.com/arnav-brandauthoritybuilders/new-meeting" target="_blank" rel="noopener noreferrer">
+            {/* Headline */}
+            <h1 className="font-display leading-[0.88] tracking-tight mb-7">
+              <span
+                className="block text-[clamp(3rem,8vw,5.5rem)] text-white font-extrabold"
+              >
+                {data?.headline?.split(' ').slice(0, 2).join(' ') || 'Helping brands'}
+              </span>
+              <span
+                className="block text-[clamp(3rem,8vw,5.5rem)] font-extrabold text-stroke-red"
+              >
+                {data?.headline?.split(' ').slice(2, 4).join(' ') || 'grow digitally'}
+              </span>
+              <span
+                className="block text-[clamp(3rem,8vw,5.5rem)] text-white font-extrabold"
+              >
+                {data?.headline?.split(' ').slice(4).join(' ') || 'at a global level.'}
+              </span>
+            </h1>
+
+            <p className="text-white/50 text-lg max-w-xl mb-10 leading-relaxed">
+              {data?.sub || 'Get more customers, clients, and revenue with Brand Authority Builders.'}
+              {' '}ROI-first strategy, executed by specialists.
+            </p>
+
+            {/* CTAs */}
+            <div className="flex flex-wrap gap-4">
+              <a
+                href="https://calendly.com/arnav-brandauthoritybuilders/new-meeting"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#D34E4E] text-white font-semibold text-sm hover:bg-[#B73636] transition-all duration-200 shadow-[0_0_32px_rgba(211,78,78,0.42)] hover:shadow-[0_0_52px_rgba(211,78,78,0.64)] hover:-translate-y-0.5"
+              >
                 Book a Strategy Call
-                <ArrowRight className="ml-2 h-4 w-4" />
+                <ArrowRight className="w-4 h-4" />
               </a>
-            </Button>
-
-            <Button
-              asChild
-              variant="outline"
-              size="lg"
-              className="border-gray-300 hover:bg-gray-100"
-            >
-              <Link href="/case-studies">
-                View Case Studies
+              <Link
+                href="/case-studies"
+                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-white/[0.12] text-white/60 font-medium text-sm hover:text-white hover:border-white/25 hover:bg-white/[0.04] transition-all duration-200"
+              >
+                View Results
               </Link>
-            </Button>
+            </div>
+
+            {/* Stat bar */}
+            <div
+              className="flex flex-wrap gap-10 mt-12 pt-12 border-t border-white/[0.07]"
+              style={{ animation: 'fadeInUp 0.8s cubic-bezier(0.22,1,0.36,1) 0.4s backwards' }}
+            >
+              {[
+                { value: '120%', label: 'Avg. Traffic Lift',  color: '#D34E4E' },
+                { value: '3.2×', label: 'Average ROI',        color: '#F2C14E' },
+                { value: '50+',  label: 'Brands Served',      color: '#4C77FF' },
+                { value: '48h',  label: 'Free Audit Turnaround', color: '#4ade80' },
+              ].map((s) => (
+                <div key={s.label}>
+                  <div
+                    className="text-3xl font-display font-bold"
+                    style={{ color: s.color }}
+                  >
+                    {s.value}
+                  </div>
+                  <div className="text-xs text-white/38 mt-1 tracking-wide">{s.label}</div>
+                </div>
+              ))}
+            </div>
           </div>
 
-          <p className="mt-6 text-sm text-gray-500 flex items-center gap-2">
-            <svg className="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20">
-              <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-            </svg>
-            Free analysis and strategy for your business within 48 hours.
-          </p>
-        </div>
+          {/* ── Right: Dashboard visual ── */}
+          <div
+            className="hidden lg:block relative"
+            style={{ animation: 'fadeInUp 0.9s cubic-bezier(0.22,1,0.36,1) 0.25s backwards' }}
+          >
+            {/* Main card */}
+            <div className="relative rounded-2xl border border-white/[0.08] overflow-hidden"
+              style={{ background: 'rgba(13,18,32,0.7)', backdropFilter: 'blur(24px)' }}>
+              <div className="px-6 pt-5 pb-4 border-b border-white/[0.06]">
+                <div className="flex items-center gap-2">
+                  <div className="w-2.5 h-2.5 rounded-full bg-[#D34E4E]" />
+                  <div className="w-2.5 h-2.5 rounded-full bg-[#F2C14E]" />
+                  <div className="w-2.5 h-2.5 rounded-full bg-[#4ade80]" />
+                  <span className="ml-2 text-xs text-white/30 font-display tracking-widest uppercase">
+                    Performance Dashboard
+                  </span>
+                </div>
+              </div>
+              <div className="p-5">
+                <img
+                  src="/images/graph.png"
+                  alt="SEO performance dashboard"
+                  className="w-full h-auto rounded-xl"
+                />
+              </div>
+              {/* Bottom overlay */}
+              <div
+                className="absolute bottom-0 left-0 right-0 h-28"
+                style={{ background: 'linear-gradient(to top, rgba(13,18,32,0.95) 0%, transparent 100%)' }}
+              />
+              <div className="absolute bottom-5 left-5 right-5 grid grid-cols-3 gap-3">
+                {[
+                  { n: '120%', l: 'Traffic' },
+                  { n: '85%',  l: 'Leads'   },
+                  { n: '3.2×', l: 'ROI'     },
+                ].map((s) => (
+                  <div
+                    key={s.l}
+                    className="rounded-xl border border-white/[0.08] px-3 py-2.5 text-center"
+                    style={{ background: 'rgba(7,11,20,0.7)', backdropFilter: 'blur(8px)' }}
+                  >
+                    <div className="text-xl font-display font-bold text-[#D34E4E]">{s.n}</div>
+                    <div className="text-[10px] text-white/35 mt-0.5">{s.l}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
 
-        {/* RIGHT IMAGE SIDE */}
-        <div
-          aria-hidden
-          className="flex justify-center animate-[fadeUp_0.8s_ease_0.3s_backwards]"
-        >
-          <div className="rounded-3xl bg-white shadow-2xl shadow-gray-300/50 p-6 w-full max-w-md relative border border-gray-100">
-
-            {/* Floating badge */}
-            <Badge 
-              className="absolute -top-3 -right-3 bg-[var(--brand-red)] text-white shadow-lg px-3 py-1.5 text-xs"
+            {/* Floating card — ROI */}
+            <div
+              className="absolute -left-10 top-[38%] rounded-xl border border-white/[0.08] px-4 py-3.5 shadow-2xl animate-float"
+              style={{ background: 'rgba(13,18,32,0.9)', backdropFilter: 'blur(20px)' }}
             >
-              +32% Avg Traffic Lift
-            </Badge>
-
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/images/graph.png"
-              alt="SEO performance dashboard"
-              className="rounded-xl w-full h-auto"
-            />
-
-            {/* Stats overlay */}
-            <div className="absolute bottom-8 left-8 right-8 bg-white/95 backdrop-blur-sm rounded-lg p-4 shadow-lg border border-gray-100">
-              <div className="grid grid-cols-3 gap-4 text-center">
-                <div>
-                  <div className="text-2xl font-bold text-[var(--brand-red)]">120%</div>
-                  <div className="text-xs text-gray-600">Traffic</div>
+              <div className="flex items-center gap-3">
+                <div className="w-9 h-9 rounded-lg flex items-center justify-center" style={{ background: 'rgba(242,193,78,0.12)' }}>
+                  <TrendingUp className="w-4 h-4 text-[#F2C14E]" />
                 </div>
                 <div>
-                  <div className="text-2xl font-bold text-[var(--brand-red)]">85%</div>
-                  <div className="text-xs text-gray-600">Leads</div>
+                  <div className="text-white text-sm font-display font-bold">3.2× ROI</div>
+                  <div className="text-white/35 text-[10px]">Average return</div>
+                </div>
+              </div>
+            </div>
+
+            {/* Floating card — Clients */}
+            <div
+              className="absolute -right-6 top-6 rounded-xl border border-white/[0.08] px-4 py-3.5 shadow-2xl animate-float-alt"
+              style={{ background: 'rgba(13,18,32,0.9)', backdropFilter: 'blur(20px)' }}
+            >
+              <div className="flex items-center gap-3">
+                <div className="w-9 h-9 rounded-lg flex items-center justify-center" style={{ background: 'rgba(76,119,255,0.12)' }}>
+                  <Users className="w-4 h-4 text-[#4C77FF]" />
                 </div>
                 <div>
-                  <div className="text-2xl font-bold text-[var(--brand-red)]">3.2x</div>
-                  <div className="text-xs text-gray-600">ROI</div>
+                  <div className="text-white text-sm font-display font-bold">50+ Clients</div>
+                  <div className="text-white/35 text-[10px]">Globally</div>
+                </div>
+              </div>
+            </div>
+
+            {/* Floating card — Free audit */}
+            <div
+              className="absolute -right-4 bottom-28 rounded-xl border border-white/[0.08] px-4 py-3.5 shadow-2xl animate-float"
+              style={{ background: 'rgba(13,18,32,0.9)', backdropFilter: 'blur(20px)', animationDelay: '0.8s' }}
+            >
+              <div className="flex items-center gap-3">
+                <div className="w-9 h-9 rounded-lg flex items-center justify-center" style={{ background: 'rgba(74,222,128,0.1)' }}>
+                  <Zap className="w-4 h-4 text-[#4ade80]" />
+                </div>
+                <div>
+                  <div className="text-white text-sm font-display font-bold">Free Audit</div>
+                  <div className="text-white/35 text-[10px]">Within 48 hours</div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
 
+        </div>
       </div>
 
-      {/* Animation Keyframes */}
-      <style jsx>{`
-        @keyframes fadeUp {
-          from {
-            opacity: 0;
-            transform: translateY(20px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-      `}</style>
-    </header>
+      {/* Bottom gradient fade to next section */}
+      <div
+        className="absolute bottom-0 left-0 right-0 h-32 pointer-events-none"
+        style={{ background: 'linear-gradient(to bottom, transparent, #070B14)' }}
+      />
+    </section>
   )
 }
