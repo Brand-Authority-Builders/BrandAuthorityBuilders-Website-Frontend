@@ -484,14 +484,15 @@ export default function CataloguePage() {
             display: block;
             height: auto !important;
             min-height: 100dvh;
-            padding: 6rem 1.5rem !important;
+            padding: 5.5rem 1.5rem 4rem !important;
           }
           .cat-grid {
             grid-template-columns: 1fr;
-            gap: 3rem;
+            gap: 2rem;
           }
           .cat-pricing-grid {
             grid-template-columns: 1fr;
+            gap: 1rem;
           }
           .cat-nav {
             top: auto;
@@ -506,11 +507,12 @@ export default function CataloguePage() {
             border: 1px solid var(--cat-glass-border) !important;
           }
           .cat-concierge {
-            top: 1.5rem;
+            top: 1rem;
             bottom: auto;
-            right: 1.5rem;
-            padding: 0.5rem 1rem;
-            font-size: 0.7rem;
+            right: 1rem;
+            padding: 0.5rem 0.9rem;
+            font-size: 0.65rem;
+            gap: 6px;
           }
           .cat-fiche {
             height: auto;
@@ -520,22 +522,103 @@ export default function CataloguePage() {
           .cat-fiche-left {
             border-right: none !important;
             border-bottom: 1px solid var(--cat-glass-border) !important;
-            padding: 2.5rem;
+            padding: 2rem;
           }
           .cat-fiche-right {
-            padding: 3rem 2.5rem;
+            padding: 2rem;
           }
           .cat-img-placeholder {
-            min-height: 250px;
+            min-height: 200px;
+          }
+          .cat-cover-img {
+            min-height: 220px !important;
+            max-height: 280px;
+          }
+          .cat-tools-img {
+            min-height: 180px !important;
+            max-height: 220px;
+            margin-bottom: 1.5rem !important;
           }
           .cat-step-card {
-            padding: 1.5rem 0;
+            padding: 1.25rem 0;
+            opacity: 1;
+          }
+          .cat-step-card:hover,
+          .cat-step-card.active {
+            opacity: 1;
           }
           .cat-feature-card {
-            padding: 1.5rem;
+            padding: 1.25rem;
+            margin-bottom: 0.75rem;
+          }
+          .cat-section-title {
+            font-size: clamp(1.9rem, 8vw, 2.5rem);
+          }
+          .cat-display-title {
+            font-size: clamp(2.4rem, 10vw, 3.5rem);
+          }
+          .cat-pricing-price {
+            font-size: 2.4rem;
           }
           .cat-page-pricing {
-            padding-bottom: 8rem !important;
+            padding-bottom: 6rem !important;
+          }
+          .cat-pricing-card {
+            padding: 1.5rem;
+          }
+        }
+
+        @media (max-width: 480px) {
+          .cat-page {
+            padding: 5rem 1rem 3.5rem !important;
+          }
+          .cat-concierge {
+            top: 0.75rem;
+            right: 0.75rem;
+            padding: 0.4rem 0.75rem;
+            font-size: 0.6rem;
+          }
+          .cat-concierge-dot {
+            width: 6px;
+            height: 6px;
+          }
+          .cat-display-title {
+            font-size: clamp(2rem, 11vw, 2.8rem);
+          }
+          .cat-section-title {
+            font-size: clamp(1.6rem, 8.5vw, 2rem);
+            margin-bottom: 1rem;
+          }
+          .cat-sub-label {
+            font-size: 0.65rem;
+            margin-bottom: 1.25rem;
+          }
+          .cat-fiche-left,
+          .cat-fiche-right {
+            padding: 1.5rem;
+          }
+          .cat-cover-img {
+            min-height: 180px !important;
+            max-height: 240px;
+          }
+          .cat-tools-img {
+            min-height: 150px !important;
+            max-height: 190px;
+          }
+          .cat-step-title {
+            font-size: 1.2rem;
+          }
+          .cat-pricing-price {
+            font-size: 2rem;
+          }
+          .cat-feature-card h3 {
+            font-size: 1.2rem;
+          }
+          .cat-pricing-grid {
+            margin-top: 1rem;
+          }
+          .cat-page-pricing {
+            padding-bottom: 5rem !important;
           }
         }
       `}</style>
@@ -566,7 +649,7 @@ export default function CataloguePage() {
               </h1>
               <p
                 style={{
-                  fontSize: '1.25rem',
+                  fontSize: 'clamp(1rem, 2.5vw, 1.25rem)',
                   color: 'var(--cat-text-muted)',
                   maxWidth: 450,
                   lineHeight: 1.6,
@@ -577,7 +660,7 @@ export default function CataloguePage() {
                 deliverability.
               </p>
             </div>
-            <div style={{ height: '100%', minHeight: 400 }}>
+            <div className="cat-cover-img" style={{ height: '100%', minHeight: 400 }}>
               <img
                 src="/images/image-1.png"
                 alt="Brand Hero"
@@ -750,6 +833,7 @@ export default function CataloguePage() {
                 adapts.
               </p>
               <div
+                className="cat-tools-img"
                 style={{
                   height: '100%',
                   minHeight: 250,
