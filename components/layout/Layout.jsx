@@ -86,7 +86,7 @@ export default function Layout({ children, meta = {} }) {
         Skip to content
       </Link>
 
-      <div className="min-h-screen flex flex-col bg-gray-50 text-gray-900">
+      <div className="min-h-screen flex flex-col bg-[#070B14] text-white">
         <Header />
 
         {/* Main content region; pages should use id="content" for skip links */}

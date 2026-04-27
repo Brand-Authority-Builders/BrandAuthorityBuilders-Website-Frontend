@@ -1,42 +1,43 @@
-// components/trust/TrustStrip.jsx
-'use client'
-import { useEffect, useRef } from 'react'
-import { Card } from "@/components/ui/card"
-
 export default function TrustStrip({ logos = [] }) {
-  const ref = useRef()
-  useEffect(() => {
-    // very small client-only behavior: simple auto-scroll
-    let el = ref.current
-    if (!el) return
-    let pos = 0
-    const id = setInterval(() => {
-      pos = (pos + 1) % (logos.length * 200)
-      el.scrollLeft = pos
-    }, 2500)
-    return () => clearInterval(id)
-  }, [logos])
-  
+  // Duplicate 4× for a seamless loop at any speed
+  const all = [...logos, ...logos, ...logos, ...logos]
+
   return (
-    <div className="overflow-hidden">
-      <div 
-        ref={ref} 
-        className="flex items-center justify-center gap-8 py-6 px-4 overflow-x-auto scrollbar-hide"
-        style={{ scrollBehavior: 'smooth' }}
-      >
-        {logos.map((l, i) => (
-          <Card 
-            key={i} 
-            className="flex-shrink-0 h-24 w-40 flex items-center justify-center bg-white border-gray-200 hover:shadow-lg transition-all p-4"
-          >
-            <img 
-              src={l} 
-              alt={`Partner logo ${i + 1}`} 
-              className="max-h-16 max-w-full object-contain grayscale hover:grayscale-0 transition-all" 
-            />
-          </Card>
-        ))}
+    <section className="bg-[#070B14] py-16 border-t border-b border-white/[0.05] overflow-hidden">
+      <p className="text-center text-[10px] font-display font-medium tracking-[0.25em] text-white/28 uppercase mb-8">
+        Brands we have worked with
+      </p>
+
+      <div className="relative">
+        {/* Left edge fade */}
+        <div
+          className="absolute left-0 top-0 bottom-0 w-28 z-10 pointer-events-none"
+          style={{ background: 'linear-gradient(to right, #070B14, transparent)' }}
+        />
+        {/* Right edge fade */}
+        <div
+          className="absolute right-0 top-0 bottom-0 w-28 z-10 pointer-events-none"
+          style={{ background: 'linear-gradient(to left, #070B14, transparent)' }}
+        />
+
+        <div
+          className="flex items-center gap-16 animate-marquee"
+          style={{ width: 'max-content' }}
+        >
+          {all.map((src, i) => (
+            <div
+              key={i}
+              className="shrink-0 flex items-center justify-center px-4 opacity-35 hover:opacity-70 transition-opacity duration-300"
+            >
+              <img
+                src={src}
+                alt={`Client logo ${(i % logos.length) + 1}`}
+                className="h-9 max-w-[130px] w-auto object-contain brightness-0 invert"
+              />
+            </div>
+          ))}
+        </div>
       </div>
-    </div>
+    </section>
   )
 }

@@ -1,380 +1,172 @@
-import Header from '../components/layout/Header'
-import Footer from '../components/layout/Footer'
 import SEO from '../components/seo/SEO'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
-import { Separator } from "@/components/ui/separator"
-import { Button } from "@/components/ui/button"
-import { Users, Target, TrendingUp, Globe, Award, Clock, Search, BarChart, Rocket, Monitor, Share2, Database, CheckCircle2 } from "lucide-react"
+import Layout from '../components/layout/Layout'
+import CTABanner from '../components/cta/CTABanner'
 import Link from 'next/link'
+import { ArrowRight, Search, BarChart, Rocket, Monitor, Share2, Database, Globe, Target, Users, TrendingUp } from "lucide-react"
+
+const services = [
+  { icon: Search,    title: "Search Engine Optimization",      desc: "Including Generative Search Optimization for AI-driven platforms" },
+  { icon: BarChart,  title: "B2B Lead Generation",             desc: "Powered by Data as a Service (DaaS) and high-intent audience data" },
+  { icon: Rocket,    title: "Go-To-Market Strategy",           desc: "To accelerate customer acquisition and revenue growth" },
+  { icon: Monitor,   title: "Website Optimization & UI/UX",   desc: "Based on real user behavior and conversion data" },
+  { icon: Share2,    title: "Social Media Strategy",           desc: "To build authority, engagement, and brand presence" },
+  { icon: Database,  title: "Data & Growth Tools",             desc: "Including our LinkedIn contact intelligence Chrome extension" },
+]
+
+const values = [
+  { icon: BarChart,  title: "Data-led",           desc: "Decisions informed by insights, not assumptions" },
+  { icon: Users,     title: "User-centric",        desc: "Optimized for how real people discover, engage, and convert" },
+  { icon: Target,    title: "Technology-driven",   desc: "Leveraging modern tools, AI, and automation" },
+  { icon: TrendingUp,title: "Outcome-focused",     desc: "Every initiative measured by revenue impact" },
+]
 
 export default function About() {
-  const services = [
-    {
-      icon: Search,
-      title: "Search Engine Optimization (SEO)",
-      description: "Including Generative Search Optimization for AI-driven platforms"
-    },
-    {
-      icon: BarChart,
-      title: "B2B Lead Generation",
-      description: "Powered by Data as a Service (DaaS) and high-intent audience data"
-    },
-    {
-      icon: Rocket,
-      title: "Go-To-Market (GTM) Strategy",
-      description: "To accelerate customer acquisition"
-    },
-    {
-      icon: Monitor,
-      title: "Website Optimization & UI/UX Design",
-      description: "Based on real user behavior"
-    },
-    {
-      icon: Share2,
-      title: "Social Media Strategy & Management",
-      description: "To build authority and engagement"
-    },
-    {
-      icon: Database,
-      title: "Data & Growth Tools",
-      description: "Including our LinkedIn contact intelligence Chrome extension"
-    }
-  ]
-
-  const approach = [
-    {
-      icon: BarChart,
-      title: "Data-led",
-      description: "Decisions informed by insights, not assumptions"
-    },
-    {
-      icon: Users,
-      title: "User-centric",
-      description: "Optimized for how real people discover, engage, and convert"
-    },
-    {
-      icon: Target,
-      title: "Technology-driven",
-      description: "Leveraging modern tools, AI, and automation"
-    },
-    {
-      icon: TrendingUp,
-      title: "Outcome-focused",
-      description: "Measured by leads, revenue, and brand authority"
-    }
-  ]
-
-  const whyUs = [
-    "End-to-end digital expertise under one roof",
-    "Deep focus on B2B growth and demand generation",
-    "Future-ready SEO and AI discovery strategies",
-    "Proven frameworks for GTM, lead generation, and conversion optimization",
-    "Transparent, measurable, and scalable execution"
-  ]
-
-  const stats = [
-    { number: "120%", label: "Avg Traffic Increase" },
-    { number: "3.2x", label: "Average ROI" },
-    { number: "5+", label: "Years Experience" }
-  ]
-
   return (
-    <div className="min-h-screen flex flex-col">
-      <SEO title="About — Brand Authority Builders" />
-      <Header />
-      
-      <main className="flex-1">
-        {/* Hero Section */}
-        <section className="bg-gradient-to-br from-white via-gray-50 to-gray-100 py-16">
-          <div className="max-w-4xl mx-auto px-6 text-center">
-            <Badge 
-              variant="secondary" 
-              className="mb-4 bg-[var(--brand-red-soft)] text-[var(--brand-red)]"
-            >
-              About Us
-            </Badge>
-            <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight">
-              About Us
-            </h1>
-            <p className="text-gray-600 mt-6 text-lg leading-relaxed">
-              Brand Authority Builders is a growth-focused digital agency helping businesses build authority, generate demand, and convert attention into revenue.
-            </p>
-            <p className="text-gray-600 mt-4 text-lg leading-relaxed">
-              We partner with B2B brands, startups, and growing companies to design and execute digital strategies that are rooted in data, driven by user behavior, and built for long-term impact. From search visibility and AI-driven discovery to lead generation, go-to-market execution, and high-performance digital experiences, we manage every digital touchpoint that influences growth.
-            </p>
-          </div>
-        </section>
+    <Layout>
+      <SEO
+        title="About — Brand Authority Builders"
+        description="We're a performance-driven digital marketing agency helping brands grow their digital authority globally."
+      />
 
-        {/* Stats Section */}
-        <section className="py-12 bg-white">
-          <div className="max-w-6xl mx-auto px-6">
-            <div className="flex flex-wrap justify-center gap-6">
-              {stats.map((stat, i) => (
-                <Card key={i} className="text-center border-gray-200 shadow-md w-full sm:w-[calc(50%-0.75rem)] md:w-[calc(25%-1.125rem)]">
-                  <CardContent className="p-6">
-                    <div className="text-3xl md:text-4xl font-bold text-[var(--brand-red)] mb-2">
-                      {stat.number}
-                    </div>
-                    <div className="text-sm text-gray-600">
-                      {stat.label}
-                    </div>
-                  </CardContent>
-                </Card>
+      {/* ── Hero ── */}
+      <section className="relative bg-[#070B14] pt-36 pb-24 overflow-hidden">
+        <div className="absolute inset-0 grid-texture pointer-events-none" />
+        <div
+          className="absolute top-0 right-0 w-[500px] h-[500px] rounded-full opacity-15 pointer-events-none"
+          style={{ background: 'radial-gradient(circle, #D34E4E, transparent 70%)' }}
+        />
+        <div className="relative max-w-5xl mx-auto px-5 sm:px-8">
+          <p className="text-[11px] font-display font-semibold tracking-[0.22em] text-[#D34E4E] uppercase mb-5">
+            About us
+          </p>
+          <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl font-extrabold text-white leading-tight mb-8 max-w-3xl">
+            We build digital{' '}
+            <span className="text-stroke-red">authority</span>{' '}
+            that converts.
+          </h1>
+          <p className="text-white/55 text-lg max-w-2xl leading-relaxed">
+            Brand Authority Builders is a performance-driven digital marketing agency that partners with ambitious brands to build lasting digital authority and drive measurable growth — globally.
+          </p>
+        </div>
+      </section>
+
+      {/* ── Mission ── */}
+      <section className="bg-white py-24">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8">
+          <div className="grid lg:grid-cols-2 gap-16 items-start">
+            <div>
+              <p className="text-[11px] font-display font-semibold tracking-[0.22em] text-[#D34E4E] uppercase mb-4">
+                Our mission
+              </p>
+              <h2 className="font-display text-4xl sm:text-5xl font-extrabold text-[#070B14] leading-tight mb-6">
+                ROI-first strategy, executed by specialists.
+              </h2>
+              <p className="text-[#4A4F57] leading-relaxed mb-6">
+                We exist to help brands unlock the full potential of digital channels — not through guesswork, but through rigorous data analysis, deep domain expertise, and a relentless focus on outcomes that matter: more customers, more revenue, stronger brand equity.
+              </p>
+              <p className="text-[#4A4F57] leading-relaxed">
+                Our team brings together specialists in SEO, B2B lead generation, website optimization, and data intelligence — coordinated around your specific revenue goals, not vanity metrics.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-2 gap-4">
+              {[
+                { value: '50+',  label: 'Global brand clients',     color: '#D34E4E' },
+                { value: '120%', label: 'Avg. traffic lift',         color: '#F2C14E' },
+                { value: '3.2×', label: 'Average client ROI',        color: '#4C77FF' },
+                { value: '4+',   label: 'Years of expertise',        color: '#4ade80' },
+              ].map((s) => (
+                <div
+                  key={s.value}
+                  className="rounded-2xl border border-gray-100 p-6 bg-[#F9FAFB]"
+                >
+                  <div
+                    className="text-4xl font-display font-extrabold mb-1"
+                    style={{ color: s.color }}
+                  >
+                    {s.value}
+                  </div>
+                  <div className="text-xs text-[#4A4F57] leading-snug">{s.label}</div>
+                </div>
               ))}
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <Separator />
-
-        {/* What We Do Section */}
-        <section className="py-16 bg-white">
-          <div className="max-w-6xl mx-auto px-6">
-            <div className="text-center mb-12">
-              <Badge 
-                variant="secondary" 
-                className="mb-4 bg-[var(--brand-red-soft)] text-[var(--brand-red)]"
-              >
-                What We Do
-              </Badge>
-              <h2 className="text-3xl font-bold mb-4">We help brands grow by aligning strategy, technology, and execution.</h2>
-              <p className="text-gray-600 mt-3 max-w-2xl mx-auto text-lg">
-                Our services span:
-              </p>
-            </div>
-
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
-              {services.map((service, i) => {
-                const Icon = service.icon
-                return (
-                  <Card 
-                    key={i} 
-                    className="group hover:shadow-lg transition-all border-gray-200"
-                  >
-                    <CardHeader>
-                      <div 
-                        className="w-12 h-12 rounded-xl flex items-center justify-center mb-3 transition-all group-hover:scale-110"
-                        style={{
-                          background: "linear-gradient(135deg, var(--brand-red-soft) 0%, var(--mist) 100%)",
-                        }}
-                      >
-                        <Icon className="w-6 h-6 text-[var(--brand-red)]" strokeWidth={2} />
-                      </div>
-                      <CardTitle className="text-lg">{service.title}</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <CardDescription className="text-sm">
-                        {service.description}
-                      </CardDescription>
-                    </CardContent>
-                  </Card>
-                )
-              })}
-            </div>
-
-            <div className="text-center">
-              <p className="text-lg text-gray-700 leading-relaxed max-w-3xl mx-auto">
-                Every solution we deliver is designed to work together — creating a unified growth engine rather than disconnected tactics.
-              </p>
-            </div>
+      {/* ── Approach ── */}
+      <section className="bg-[#070B14] py-24">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8">
+          <div className="text-center mb-14">
+            <p className="text-[11px] font-display font-semibold tracking-[0.22em] text-[#D34E4E] uppercase mb-4">
+              How we work
+            </p>
+            <h2 className="font-display text-4xl sm:text-5xl font-extrabold text-white max-w-2xl mx-auto leading-tight">
+              Our approach to growth
+            </h2>
           </div>
-        </section>
-
-        <Separator />
-
-        {/* How We Work Section */}
-        <section className="py-16 bg-gray-50">
-          <div className="max-w-6xl mx-auto px-6">
-            <div className="text-center mb-12">
-              <Badge 
-                variant="secondary" 
-                className="mb-4 bg-[var(--brand-red-soft)] text-[var(--brand-red)]"
-              >
-                How We Work
-              </Badge>
-              <h2 className="text-3xl font-bold mb-4">We don&apos;t believe in one-size-fits-all marketing.</h2>
-              <p className="text-gray-600 mt-3 max-w-2xl mx-auto text-lg">
-                Our approach is:
-              </p>
-            </div>
-
-            <div className="grid md:grid-cols-2 gap-6 mb-8">
-              {approach.map((item, i) => {
-                const Icon = item.icon
-                return (
-                  <Card 
-                    key={i} 
-                    className="group hover:shadow-lg transition-all border-gray-200"
-                  >
-                    <CardHeader>
-                      <div 
-                        className="w-12 h-12 rounded-xl flex items-center justify-center mb-3 transition-all group-hover:scale-110"
-                        style={{
-                          background: "linear-gradient(135deg, var(--brand-red-soft) 0%, var(--mist) 100%)",
-                        }}
-                      >
-                        <Icon className="w-6 h-6 text-[var(--brand-red)]" strokeWidth={2} />
-                      </div>
-                      <CardTitle className="text-xl">{item.title}</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <CardDescription className="text-base">
-                        {item.description}
-                      </CardDescription>
-                    </CardContent>
-                  </Card>
-                )
-              })}
-            </div>
-
-            <div className="text-center">
-              <p className="text-lg text-gray-700 leading-relaxed max-w-3xl mx-auto">
-                Whether you&apos;re launching a new brand, scaling demand, or refining your digital presence, we tailor strategies to your goals and growth stage.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <Separator />
-
-        {/* Why Brand Authority Builders Section */}
-        <section className="py-16 bg-white">
-          <div className="max-w-4xl mx-auto px-6">
-            <div className="text-center mb-12">
-              <Badge 
-                variant="secondary" 
-                className="mb-4 bg-[var(--brand-red-soft)] text-[var(--brand-red)]"
-              >
-                Why Choose Us
-              </Badge>
-              <h2 className="text-3xl font-bold mb-4">Why Brand Authority Builders</h2>
-            </div>
-
-            <Card className="border-gray-200 shadow-lg">
-              <CardContent className="p-8">
-                <div className="space-y-4">
-                  {whyUs.map((item, i) => (
-                    <div key={i} className="flex items-start gap-3">
-                      <CheckCircle2 className="w-6 h-6 text-[var(--brand-red)] shrink-0 mt-0.5" />
-                      <p className="text-lg text-gray-700">{item}</p>
-                    </div>
-                  ))}
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {values.map((v, i) => {
+              const Icon = v.icon
+              return (
+                <div
+                  key={i}
+                  className="rounded-2xl border border-white/[0.07] p-6 transition-all hover:border-white/[0.13]"
+                  style={{ background: 'rgba(13,18,32,0.6)' }}
+                >
+                  <div className="w-10 h-10 rounded-xl bg-[#D34E4E]/10 flex items-center justify-center mb-5">
+                    <Icon className="w-5 h-5 text-[#D34E4E]" />
+                  </div>
+                  <h3 className="font-display font-bold text-white mb-2">{v.title}</h3>
+                  <p className="text-sm text-white/40 leading-relaxed">{v.desc}</p>
                 </div>
-                <div className="mt-8 pt-8 border-t border-gray-200 text-center">
-                  <p className="text-xl font-semibold text-gray-900">
-                    We don&apos;t just help you get seen — we help you get chosen.
-                  </p>
-                </div>
-              </CardContent>
-            </Card>
+              )
+            })}
           </div>
-        </section>
+        </div>
+      </section>
 
-        <Separator />
-
-        {/* Mission Section */}
-        <section className="py-16 bg-gray-50">
-          <div className="max-w-4xl mx-auto px-6">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold mb-4">Our Mission</h2>
-              <p className="text-lg text-gray-600 leading-relaxed">
-                To help businesses build lasting digital authority and predictable growth through strategy, data, and meaningful user experiences.
-              </p>
-            </div>
+      {/* ── Services overview ── */}
+      <section className="bg-white py-24">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8">
+          <div className="mb-12">
+            <p className="text-[11px] font-display font-semibold tracking-[0.22em] text-[#D34E4E] uppercase mb-4">
+              What we offer
+            </p>
+            <h2 className="font-display text-4xl font-extrabold text-[#070B14]">Core capabilities</h2>
           </div>
-        </section>
-
-        <Separator />
-
-        {/* Timezone & Support Section */}
-        <section className="py-16 bg-gray-50">
-          <div className="max-w-4xl mx-auto px-6">
-            <Card className="border-[var(--brand-red)] shadow-xl">
-              <CardHeader className="text-center">
-                <div className="flex justify-center mb-4">
-                  <div 
-                    className="w-16 h-16 rounded-2xl flex items-center justify-center"
-                    style={{
-                      background: "linear-gradient(135deg, var(--brand-red-soft) 0%, var(--mist) 100%)",
-                    }}
-                  >
-                    <Clock className="w-8 h-8 text-[var(--brand-red)]" strokeWidth={2} />
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {services.map((s, i) => {
+              const Icon = s.icon
+              return (
+                <div
+                  key={i}
+                  className="group flex gap-4 p-5 rounded-2xl border border-gray-100 bg-[#F9FAFB] hover:border-[#D34E4E]/25 hover:shadow-lg transition-all duration-300"
+                >
+                  <div className="shrink-0 w-10 h-10 rounded-xl bg-[#D34E4E]/08 flex items-center justify-center group-hover:bg-[#D34E4E]/12 transition-colors">
+                    <Icon className="w-5 h-5 text-[#D34E4E]" />
+                  </div>
+                  <div>
+                    <h3 className="font-display font-bold text-[#070B14] text-sm mb-1">{s.title}</h3>
+                    <p className="text-xs text-[#4A4F57] leading-relaxed">{s.desc}</p>
                   </div>
                 </div>
-                <CardTitle className="text-2xl">Timezone & Support</CardTitle>
-                <CardDescription className="text-base mt-3">
-                  We provide timezone friendly calls and reporting. Our global team ensures 
-                  you get timely responses and support when you need it most.
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <div className="grid sm:grid-cols-2 gap-4 mt-4">
-                  <div className="flex items-start gap-3 p-4 bg-white rounded-lg">
-                    <Award className="w-5 h-5 text-[var(--brand-red)] shrink-0 mt-1" />
-                    <div>
-                      <div className="font-semibold text-sm mb-1">Expert Team</div>
-                      <div className="text-sm text-gray-600">Certified professionals with 5+ years experience</div>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-3 p-4 bg-white rounded-lg">
-                    <Globe className="w-5 h-5 text-[var(--brand-red)] shrink-0 mt-1" />
-                    <div>
-                      <div className="font-semibold text-sm mb-1">Global Coverage</div>
-                      <div className="text-sm text-gray-600">Teams across US, UK, and Europe timezones</div>
-                    </div>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
+              )
+            })}
           </div>
-        </section>
-
-        {/* CTA Section */}
-        <section className="py-16 bg-white">
-          <div className="max-w-4xl mx-auto px-6">
-            <Card className="relative overflow-hidden border-0 shadow-2xl">
-              <div 
-                className="absolute inset-0 bg-gradient-to-r from-[#6366f1] via-[#8b5cf6] to-[#ff7a7a]"
-                aria-hidden
-              />
-              <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-3xl" aria-hidden />
-              
-              <CardContent className="relative p-8 md:p-12 text-center">
-                <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">
-                  Let&apos;s Build Authority Together
-                </h2>
-                <p className="text-white/90 mb-6 max-w-2xl mx-auto">
-                  If you&apos;re ready to strengthen your digital presence, generate high-quality leads, and scale with confidence, Brand Authority Builders is your growth partner.
-                </p>
-                <div className="flex flex-col sm:flex-row gap-3 justify-center">
-                  <Button
-                    asChild
-                    size="lg"
-                    className="bg-white text-gray-900 hover:bg-gray-100 shadow-lg"
-                  >
-                    <a href="https://calendly.com/arnav-brandauthoritybuilders/new-meeting" target="_blank" rel="noopener noreferrer">
-                      Get Started
-                    </a>
-                  </Button>
-                  <Button
-                    asChild
-                    variant="outline"
-                    size="lg"
-                    className="border-white/40 bg-transparent text-white hover:bg-white/10 hover:text-white"
-                  >
-                    <Link href="/services">
-                      View Services
-                    </Link>
-                  </Button>
-                </div>
-              </CardContent>
-            </Card>
+          <div className="mt-10">
+            <Link
+              href="/services"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#070B14] text-white text-sm font-semibold hover:bg-[#111827] transition-colors"
+            >
+              Explore all services
+              <ArrowRight className="w-4 h-4" />
+            </Link>
           </div>
-        </section>
-      </main>
+        </div>
+      </section>
 
-      <Footer />
-    </div>
+      <CTABanner />
+    </Layout>
   )
 }
