@@ -268,6 +268,16 @@ export default function CataloguePage() {
           align-items: center;
         }
 
+        .cat-cover-img {
+  width: 100%;
+  max-width: 520px;
+  height: 420px;
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
         /* ── Ambient glow ── */
         .cat-glow {
           position: absolute;
@@ -530,10 +540,24 @@ export default function CataloguePage() {
           .cat-img-placeholder {
             min-height: 200px;
           }
+
           .cat-cover-img {
-            min-height: 220px !important;
-            max-height: 280px;
-          }
+  width: 100%;
+  max-width: 320px;
+  height: 260px;
+  margin: 0 auto;
+}
+  .cat-page-cover .cat-grid {
+  gap: 1rem;
+  align-items: center;
+}
+
+.cat-display-title {
+  font-size: clamp(2.2rem, 10vw, 3.2rem);
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+  word-break: break-word;
+}
           .cat-tools-img {
             min-height: 180px !important;
             max-height: 220px;
@@ -582,9 +606,7 @@ export default function CataloguePage() {
             width: 6px;
             height: 6px;
           }
-          .cat-display-title {
-            font-size: clamp(2rem, 11vw, 2.8rem);
-          }
+          .cat-display-title {  font-size: clamp(1.8rem, 10vw, 2.5rem);  line-height: 0.95;}
           .cat-section-title {
             font-size: clamp(1.6rem, 8.5vw, 2rem);
             margin-bottom: 1rem;
@@ -598,9 +620,9 @@ export default function CataloguePage() {
             padding: 1.5rem;
           }
           .cat-cover-img {
-            min-height: 180px !important;
-            max-height: 240px;
-          }
+  max-width: 260px;
+  height: 210px;
+}
           .cat-tools-img {
             min-height: 150px !important;
             max-height: 190px;
@@ -632,6 +654,44 @@ export default function CataloguePage() {
         </div>
 
         {/* ── COVER ── */}
+        {/* <section
+          className="cat-page cat-page-cover"
+          ref={(el) => setPageRef(el, 0)}
+        >
+          <div className="cat-glow" style={{ top: '-10%', right: '-10%' }} />
+          <div className="cat-grid">
+            <div>
+              <span className="cat-sub-label">Brand Authority Builders</span>
+              <h1 className="cat-display-title">
+                B2B Data
+                <br />
+                Enrichment
+                <br />
+                Suite.
+              </h1>
+              <p
+                style={{
+                  fontSize: 'clamp(1rem, 2.5vw, 1.25rem)',
+                  color: 'var(--cat-text-muted)',
+                  maxWidth: 450,
+                  lineHeight: 1.6,
+                }}
+              >
+                Precision-led B2B Growth. An elite repository engineered with a
+                redundant verification layer for uncompromising data quality and
+                deliverability.
+              </p>
+            </div>
+            <div className="cat-cover-img" style={{ height: '100%', minHeight: 400 }}>
+              <img
+                src="/images/image-1.png"
+                alt="Brand Hero"
+                style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: 18 }}
+              />
+            </div>
+          </div>
+        </section> */}
+
         <section
           className="cat-page cat-page-cover"
           ref={(el) => setPageRef(el, 0)}
@@ -669,7 +729,7 @@ export default function CataloguePage() {
             </div>
           </div>
         </section>
-
+        
         {/* ── INTELLIGENCE ── */}
         <section
           className="cat-page cat-page-intelligence"
