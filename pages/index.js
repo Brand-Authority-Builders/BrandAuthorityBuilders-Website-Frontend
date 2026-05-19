@@ -1,7 +1,7 @@
 import dynamic from 'next/dynamic'
 import SEO from '../components/seo/SEO'
 import Layout from '../components/layout/Layout'
-import Hero from '../components/hero/Hero'           // server-rendered hero
+import Hero from '../components/hero/Hero.jsx'           // server-rendered hero
 import CTABanner from '../components/cta/CTABanner'
 
 
