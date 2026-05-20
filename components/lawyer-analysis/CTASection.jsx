@@ -19,7 +19,7 @@ export default function CTASection({ report }) {
           </div>
 
           <h2 className="text-5xl md:text-6xl font-extrabold tracking-tight leading-tight">
-            Stop Losing Cases to Other Firms in {report.city}.
+            Take action and stop losing clients to other lawyers in {report.city}.
           </h2>
           
           <p className="mt-6 text-xl text-neutral-400 max-w-2xl mx-auto leading-relaxed">
@@ -27,9 +27,6 @@ export default function CTASection({ report }) {
           </p>
 
           <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <button className="w-full sm:w-auto px-8 py-4 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-lg font-bold transition-all duration-300 shadow-[0_0_20px_-5px_rgba(225,29,72,0.6)] hover:shadow-[0_0_30px_-5px_rgba(225,29,72,0.8)]">
-              Request Detailed Analysis
-            </button>
             <button className="w-full sm:w-auto px-8 py-4 rounded-xl bg-neutral-900 border border-neutral-700 hover:border-neutral-500 text-white text-lg font-semibold transition-all duration-300">
               Schedule a Consultation
             </button>

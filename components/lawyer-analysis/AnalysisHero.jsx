@@ -2,59 +2,69 @@ import { motion } from "framer-motion";
 
 export default function AnalysisHero({ report }) {
   return (
-    <section className="relative bg-neutral-950 text-white py-24 md:py-32 overflow-hidden">
-      <div className="absolute inset-0 bg-[url('/grid-pattern.svg')] opacity-10" />
-      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-rose-600/20 blur-[120px] rounded-full pointer-events-none" />
+    <section className="relative bg-[#FFE8E6] py-20 md:py-28 lg:py-32 overflow-hidden font-sans">
+      {/* Brand Guideline: Diagonal Speed Lines Pattern (10-20% opacity) */}
+      <div 
+        className="absolute inset-0 opacity-[0.15] pointer-events-none" 
+        style={{ backgroundImage: 'repeating-linear-gradient(45deg, #CCCCCC 0, #CCCCCC 1px, transparent 1px, transparent 40px)' }} 
+      />
 
-      <div className="relative max-w-7xl mx-auto px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="max-w-4xl"
-        >
-          <div className="inline-flex items-center space-x-2 rounded-full border border-neutral-800 bg-neutral-900/50 px-4 py-2 backdrop-blur-md">
-            <span className="flex h-2 w-2 rounded-full bg-rose-500 animate-pulse"></span>
-            <span className="text-xs font-semibold uppercase tracking-widest text-neutral-300">
-              Private Practice Analysis • {report.city}
-            </span>
-          </div>
+      <div className="relative max-w-7xl mx-auto px-6 lg:px-8 w-full">
+        {/* Grid Container: Stacks on mobile, 50/50 split on desktop */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          
+          {/* Left Column: Narrative (Appears FIRST on mobile) */}
+          <motion.div 
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+            className="w-full max-w-2xl mx-auto lg:mx-0"
+          >
+            <div className="inline-flex items-center space-x-3 mb-6 md:mb-8">
+              <span className="flex h-2 w-2 rounded-full bg-[#FF5B4D] animate-pulse"></span>
+              <span className="text-[10px] md:text-xs font-bold tracking-[0.2em] text-[#666666] uppercase">
+                Executive Practice Analysis • {report.city}
+              </span>
+            </div>
 
-          <h1 className="mt-8 text-5xl md:text-7xl font-extrabold tracking-tight leading-[1.1]">
-            People in <span className="text-transparent bg-clip-text bg-gradient-to-r from-rose-400 to-rose-600">{report.city}</span> are Actively Searching for a Divorce Lawyer.
-          </h1>
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-[#000000] leading-[1.15]">
+              <span className="text-[#FF5B4D] relative inline-block">
+                {report.searches.toLocaleString()}+
+                {/* Subtle Brand Red underline highlight */}
+                <span className="absolute bottom-1 left-0 w-full h-2 bg-[#FF5B4D]/20 -z-10"></span>
+              </span> People in {report.city} search and find Divorce Lawyer every month on Google.
+            </h1>
 
-          <p className="mt-6 text-xl md:text-2xl text-neutral-400 leading-relaxed font-light max-w-3xl">
-            When someone searches for divorce representation, they are ready to book a consultation. Right now, those calls are going to your competitors.
-          </p>
-        </motion.div>
+            <p className="mt-6 md:mt-8 text-lg md:text-xl text-[#666666] leading-relaxed font-normal">
+              When someone searches for divorce lawyers in {report.city}, they are usually ready to hire a divorce lawyer for their case. Right now, those clients may be going to your competitors.
+            </p>
+            
+          </motion.div>
 
-        <div className="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-          {[
-            { label: "Local Monthly Searches", value: `${report.searches.toLocaleString()}+`, highlight: false },
-            { label: "Lost Consultation Calls", value: `${report.inquiries_max}+`, highlight: false },
-            { label: "Competitor Visibility", value: `${report.competition_score}/100`, highlight: false },
-            { label: "Missed Retainer Value", value: "₹10L+", highlight: true },
-          ].map((stat, idx) => (
-            <motion.div
-              key={idx}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 + idx * 0.1 }}
-              className={`relative rounded-[24px] p-8 border ${
-                stat.highlight 
-                  ? "bg-gradient-to-br from-rose-600 to-rose-900 border-rose-500 shadow-[0_0_40px_-10px_rgba(225,29,72,0.5)]" 
-                  : "bg-neutral-900/50 border-neutral-800 backdrop-blur-sm"
-              }`}
-            >
-              <div className={`text-sm font-medium tracking-wide ${stat.highlight ? "text-rose-200" : "text-neutral-500"}`}>
-                {stat.label}
-              </div>
-              <div className={`mt-4 text-4xl md:text-5xl font-bold tracking-tight ${stat.highlight ? "text-white" : "text-neutral-100"}`}>
-                {stat.value}
-              </div>
-            </motion.div>
-          ))}
+          {/* Right Column: Video Embed (Appears SECOND on mobile) */}
+          <motion.div 
+            initial={{ opacity: 0, x: 40 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
+            className="relative w-full max-w-2xl mx-auto lg:mx-0"
+          >
+            {/* Soft glowing effect behind the video */}
+            <div className="absolute inset-0 bg-[#FF5B4D] rounded-[24px] blur-2xl opacity-20 animate-pulse translate-y-4" />
+            
+            {/* 16:9 Aspect Ratio Container with Premium White Border */}
+            <div className="relative w-full aspect-video rounded-[24px] overflow-hidden shadow-2xl bg-[#000000] border-[6px] border-[#FFFFFF]">
+              <iframe 
+                className="absolute inset-0 w-full h-full"
+                src="https://www.youtube.com/embed/_dTLq5WRfHs?si=sgnE3qbH6q0u961z&autoplay=1&controls=1" 
+                title="YouTube video player" 
+                frameBorder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                referrerPolicy="strict-origin-when-cross-origin" 
+                allowFullScreen
+              ></iframe>
+            </div>
+          </motion.div>
+          
         </div>
       </div>
     </section>

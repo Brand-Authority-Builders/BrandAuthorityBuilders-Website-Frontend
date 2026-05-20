@@ -1,96 +1,120 @@
-// 
-
 import { motion } from "framer-motion";
 
 function formatCurrency(num) {
+  if (num >= 10000000) return `₹${(num / 10000000).toFixed(2)}Cr`;
   if (num >= 100000) return `₹${(num / 100000).toFixed(1)}L`;
   if (num >= 1000) return `₹${(num / 1000).toFixed(0)}K`;
   return `₹${num}`;
 }
 
 export default function RevenueOpportunity({ report }) {
+  // Calculate projected losses
+  const monthlyAvg = (report.revenue_min + report.revenue_max) / 2;
+  const yearlyLoss = monthlyAvg * 12;
+  const fiveYearLoss = yearlyLoss * 5;
+
   return (
-    <section className="py-24 bg-neutral-50 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+    <section className="py-24 md:py-32 bg-[#000000] overflow-hidden text-white">
+      {/* Subtle brand pattern background */}
+      <div className="absolute inset-0 opacity-[0.03] bg-[repeating-linear-gradient(45deg,transparent,transparent_10px,#FFFFFF_10px,#FFFFFF_11px)]" />
+      
+      <div className="relative max-w-7xl mx-auto px-6 lg:px-8">
         
-        <div className="text-center max-w-3xl mx-auto">
-          <div className="text-xs font-bold tracking-widest uppercase text-rose-600">
+        <div className="text-center max-w-4xl mx-auto">
+          <div className="text-xs font-bold tracking-widest uppercase text-[#FF5B4D]">
             The Cost of Invisibility
           </div>
-          <h2 className="mt-4 text-4xl md:text-5xl font-bold tracking-tight text-neutral-950">
-            The Retainers Being Left on the Table
+          <h2 className="mt-4 text-4xl md:text-6xl font-bold tracking-tight">
+             Searches, Enquiries, & Clients you are losing each month!
           </h2>
-          <p className="mt-4 text-lg text-neutral-600">
-            Based on {report.searches.toLocaleString()} people actively looking for lawyers in {report.city} this month, this is the estimated revenue currently going to your visible competitors.
+          <p className="mt-6 text-xl text-[#CCCCCC] leading-relaxed">
+            Based on {report.searches.toLocaleString()} people actively looking for representation in {report.city} this month, this is the estimated capital currently flowing to your visible competitors.
           </p>
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="mt-16 bg-white rounded-[32px] shadow-xl border border-neutral-200 overflow-hidden"
-        >
-          <div className="grid lg:grid-cols-5">
+        <div className="mt-20 grid lg:grid-cols-2 gap-12 items-center">
+          
+          {/* Left Column: The Monthly Breakdown */}
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+            className="bg-[#2C3E50]/20 border border-[#2C3E50] rounded-[32px] p-10 md:p-12 backdrop-blur-sm"
+          >
+            <h3 className="text-2xl font-bold text-white mb-10 border-b border-[#2C3E50] pb-6">
+              Current Monthly Deficit
+            </h3>
             
-            <div className="lg:col-span-3 p-8 md:p-12 border-b lg:border-b-0 lg:border-r border-neutral-100">
-              <h3 className="text-xl font-bold text-neutral-900 mb-8">The Search-to-Retainer Path</h3>
-              <div className="space-y-8 relative before:absolute before:inset-y-0 before:left-[27px] before:w-0.5 before:bg-neutral-100">
-                {[
-                  { label: "Total Local Searches", val: report.searches.toLocaleString(), sub: "People searching for divorce lawyers" },
-                  { label: "Potential Profile Views", val: `${report.visitors_min} - ${report.visitors_max}`, sub: "Users clicking on top search results" },
-                  { label: "Consultation Inquiries", val: `${report.inquiries_min} - ${report.inquiries_max}`, sub: "Calls and emails to the firm" },
-                  { label: "New Retained Clients", val: `${report.clients_min} - ${report.clients_max}`, sub: "Cases successfully booked" }
-                ].map((step, i) => (
-                  <div key={i} className="relative flex items-start gap-6">
-                    <div className="relative z-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-white border-4 border-rose-50 shadow-sm">
-                      <span className="text-rose-600 font-bold">{i + 1}</span>
-                    </div>
-                    <div className="pt-2">
-                      <div className="text-2xl font-bold text-neutral-900">{step.val}</div>
-                      <div className="text-sm font-semibold text-neutral-700 mt-1">{step.label}</div>
-                      <div className="text-xs text-neutral-500 mt-1">{step.sub}</div>
-                    </div>
-                  </div>
-                ))}
+            <div className="space-y-8">
+              <div className="flex justify-between items-end">
+                <div>
+                  <p className="text-[#CCCCCC] text-sm uppercase tracking-wide">Missed Monthly Revenue</p>
+                  <p className="text-5xl font-bold text-white mt-2">
+                    {formatCurrency(report.revenue_min)} <span className="text-[#666666] text-3xl font-light">to</span> {formatCurrency(report.revenue_max)}
+                  </p>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-6 pt-8 border-t border-[#2C3E50]">
+                <div>
+                  <p className="text-[#666666] text-xs uppercase tracking-wide mb-1">Avg. Case Value</p>
+                  <p className="text-xl font-semibold text-white">{formatCurrency(report.avg_client_value_min)}+</p>
+                </div>
+                <div>
+                  <p className="text-[#666666] text-xs uppercase tracking-wide mb-1">Lost Consultations</p>
+                  <p className="text-xl font-semibold text-[#FF5B4D]">{report.inquiries_min} - {report.inquiries_max} / month</p>
+                </div>
               </div>
             </div>
+            <p className="mt-8 text-[11px] text-[#666666] leading-relaxed">
+                *Illustrative estimates based on local search volume and typical family-law engagement fees. Actual outcomes depend on firm reputation and specific case complexity.
+              </p>
+          </motion.div>
 
-            <div className="lg:col-span-2 bg-neutral-950 p-8 md:p-12 text-white flex flex-col justify-center">
-              <div className="text-xs font-semibold tracking-widest text-rose-500 uppercase">
-                Missed Monthly Revenue
-              </div>
-              <div className="mt-4 flex items-baseline gap-2">
-                <span className="text-5xl md:text-6xl font-extrabold tracking-tight">
-                  {formatCurrency(report.revenue_min)}
-                </span>
-                <span className="text-2xl text-neutral-500">to</span>
-              </div>
-              <div className="mt-1 text-5xl md:text-6xl font-extrabold tracking-tight text-neutral-400">
-                {formatCurrency(report.revenue_max)}
-              </div>
-              
-              <div className="mt-12 space-y-4 pt-8 border-t border-neutral-800">
-                <div className="flex justify-between items-center text-sm">
-                  <span className="text-neutral-400">Avg. Case Value / Retainer</span>
-                  <span className="font-bold text-white">{formatCurrency(report.avg_client_value_min)} - {formatCurrency(report.avg_client_value_max)}</span>
-                </div>
-                <div className="flex justify-between items-center text-sm">
-                  <span className="text-neutral-400">Local Visibility Opportunity</span>
-                  <span className="inline-flex items-center rounded-full bg-emerald-400/10 px-2.5 py-0.5 text-xs font-medium text-emerald-400">
-                    High Potential
-                  </span>
-                </div>
-              </div>
-              
-              <p className="mt-8 text-[11px] text-neutral-600 leading-relaxed">
-                *Illustrative estimates based on local search volume and typical family-law engagement fees[cite: 1136]. Actual outcomes depend on firm reputation, consultation experience, and specific case complexity[cite: 1137].
+          {/* Right Column: The 5-Year Impact Chart */}
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            viewport={{ once: true }}
+            className="space-y-8"
+          >
+            <div>
+              <h3 className="text-3xl font-bold text-white leading-tight">
+                The Compounding Loss
+              </h3>
+              <p className="mt-3 text-[#CCCCCC]">
+                Digital visibility is a winner-takes-most ecosystem. Here is the projected value of cases lost to competitors over time if current visibility remains unchanged.
               </p>
             </div>
 
-          </div>
-        </motion.div>
+            {/* Custom Persuasive Graph */}
+            <div className="space-y-6 pt-6">
+              {[
+                { label: "1 Month Loss", value: formatCurrency(monthlyAvg), width: "15%", delay: 0.4 },
+                { label: "1 Year Projected Loss", value: formatCurrency(yearlyLoss), width: "45%", delay: 0.6 },
+                { label: "5 Year Projected Loss", value: formatCurrency(fiveYearLoss), width: "100%", delay: 0.8, isHighlight: true }
+              ].map((bar, i) => (
+                <div key={i} className="relative">
+                  <div className="flex justify-between text-sm font-semibold mb-2">
+                    <span className={bar.isHighlight ? "text-[#FF5B4D]" : "text-white"}>{bar.label}</span>
+                    <span className="text-white">{bar.value}</span>
+                  </div>
+                  <div className="h-4 w-full bg-[#2C3E50]/30 rounded-full overflow-hidden">
+                    <motion.div 
+                      initial={{ width: 0 }}
+                      whileInView={{ width: bar.width }}
+                      transition={{ duration: 1.2, delay: bar.delay, ease: "easeOut" }}
+                      viewport={{ once: true }}
+                      className={`h-full rounded-full ${bar.isHighlight ? "bg-[#FF5B4D]" : "bg-[#2C3E50]"}`}
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+        </div>
       </div>
     </section>
   );

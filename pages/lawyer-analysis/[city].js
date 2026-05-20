@@ -1,11 +1,12 @@
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
 import Head from "next/head";
+import Header from '../../components/layout/Header'
+import Footer from '../../components/layout/Footer'
 
 import { supabase } from "@/lib/supabase";
 
 import AnalysisHero from "@/components/lawyer-analysis/AnalysisHero";
-// import MarketStats from "@/components/lawyer-analysis/MarketStats";
 import CompetitorSection from "@/components/lawyer-analysis/CompetitorSection";
 import RevenueOpportunity from "@/components/lawyer-analysis/RevenueOpportunity";
 import GrowthOpportunities from "@/components/lawyer-analysis/GrowthOpportunities";
@@ -56,6 +57,7 @@ export default function LawyerAnalysisPage() {
 
   return (
     <>
+    <Header/>
       <Head>
         <title>
           {report.city} Divorce Lawyer Market Analysis
@@ -71,8 +73,6 @@ export default function LawyerAnalysisPage() {
 
         <AnalysisHero report={report} />
 
-        {/* <MarketStats report={report} /> */}
-
         <CompetitorSection report={report} />
 
         <RevenueOpportunity report={report} />
@@ -82,6 +82,7 @@ export default function LawyerAnalysisPage() {
         <CTASection report={report} />
 
       </main>
+      <Footer/>
     </>
   );
 }
