@@ -233,21 +233,6 @@ export async function getStaticProps() {
       timeline: '3-6 months',
     },
     {
-      title: 'B2B Lead Generation & GTM Enablement',
-      slug: 'b2b-lead-generation',
-      short: 'Data-driven solutions to scale your pipeline',
-      content:
-        'Brand Authority Builders provides data-driven B2B lead generation solutions designed to scale pipeline and accelerate customer acquisition. Our approach focuses on connecting revenue teams with the right decision-makers at the right time.',
-      problem: 'Revenue teams struggle to convert data into meetings and revenue due to poor targeting, weak messaging, and fragmented go-to-market execution. This results in inefficient outreach, low conversion rates, and slow pipeline growth.',
-      what:
-        'We combine high-intent data with go-to-market strategy and execution to help teams reach buyers at the moment intent is highest. This is not just lead generation—it\'s pipeline engineering. From market entry to expansion, we align data, messaging, and execution to drive measurable growth.',
-      benefits:
-        'A scaled and predictable pipeline, higher conversion rates, faster deal velocity, and stronger alignment between sales and marketing teams.',
-      deliverables:
-        'Qualified B2B leads, high-intent targeting strategy, GTM strategy and playbooks, multichannel campaign execution, performance tracking, and ongoing optimization.',
-      timeline: '4-8 weeks',
-    },
-    {
       title: 'Website Optimization',
       slug: 'website-optimization',
       short: 'User-focused design that drives conversions',

@@ -21,21 +21,6 @@ const services = [
     }
   },
   {
-    id: 'b2b-lead-generation',
-    title: 'B2B Lead Generation',
-    description: 'Generate high-quality B2B leads by combining high-intent data, advanced targeting, and GTM strategy.',
-    icon: TrendingUp,
-    dialogContent: {
-      title: 'B2B Lead Generation',
-      description: [
-        'We deliver data-driven B2B lead generation designed to scale pipeline and accelerate customer acquisition. Our approach focuses on identifying high-intent decision-makers and engaging them at the right moment with relevant, targeted outreach.',
-        'By combining high-intent data with go-to-market strategy and execution, we help revenue teams generate predictable, high-quality leads. This ensures outreach is efficient, conversion rates improve, and sales teams spend time on opportunities that matter.'
-      ],
-      capabilities: '',
-      cta: ''
-    }
-  },
-  {
     id: 'website-optimization',
     title: 'Website Optimization',
     description: 'Get your brand website optimized by considering user behaviours and conversion paths.',

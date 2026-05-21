@@ -12,6 +12,7 @@ import RevenueOpportunity from "@/components/lawyer-analysis/RevenueOpportunity"
 import GrowthOpportunities from "@/components/lawyer-analysis/GrowthOpportunities";
 import CTASection from "@/components/lawyer-analysis/CTASection";
 import LoadingScreen from "@/components/lawyer-analysis/LoadingScreen";
+import SearchGrowthSection from "@/components/lawyer-analysis/SearchGrowthSection";
 
 export default function LawyerAnalysisPage() {
 
@@ -74,6 +75,8 @@ export default function LawyerAnalysisPage() {
         <AnalysisHero report={report} />
 
         <CompetitorSection report={report} />
+
+        <SearchGrowthSection report={report} />
 
         <RevenueOpportunity report={report} />
 

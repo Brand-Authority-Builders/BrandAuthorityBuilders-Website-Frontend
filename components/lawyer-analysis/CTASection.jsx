@@ -1,10 +1,11 @@
+import Link from "next/link";
 import { motion } from "framer-motion";
 
 export default function CTASection({ report }) {
   return (
-    <section className="relative py-32 bg-neutral-950 overflow-hidden text-white">
+    <section className="relative py-32 bg-black overflow-hidden text-white">
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full max-w-[1000px] pointer-events-none">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,#e11d48_0%,transparent_50%)] opacity-20" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,#FF5B4D_0%,transparent_50%)] opacity-20" />
       </div>
 
       <div className="relative max-w-5xl mx-auto px-6 lg:px-8 text-center">
@@ -14,7 +15,7 @@ export default function CTASection({ report }) {
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
         >
-          <div className="inline-flex items-center rounded-full bg-neutral-900 border border-neutral-800 px-4 py-2 text-xs font-bold tracking-widest text-rose-500 uppercase mb-8">
+          <div className="inline-flex items-center rounded-full bg-neutral-900 border border-neutral-800 px-4 py-2 text-xs font-bold tracking-widest text-[#FF5B4D] uppercase mb-8">
             Exclusive Practice Growth Analysis
           </div>
 
@@ -27,9 +28,15 @@ export default function CTASection({ report }) {
           </p>
 
           <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <button className="w-full sm:w-auto px-8 py-4 rounded-xl bg-neutral-900 border border-neutral-700 hover:border-neutral-500 text-white text-lg font-semibold transition-all duration-300">
-              Schedule a Consultation
-            </button>
+
+            <Link href="/contact">
+
+              <button className="w-full sm:w-auto px-8 py-4 rounded-xl bg-[#FF5B4D] hover:bg-[#ff6b5e] text-white text-lg font-semibold transition-all duration-300 shadow-xl shadow-[#FF5B4D]/20">
+                Schedule a Consultation
+              </button>
+
+            </Link>
+
           </div>
           
           <p className="mt-6 text-xs text-neutral-600">

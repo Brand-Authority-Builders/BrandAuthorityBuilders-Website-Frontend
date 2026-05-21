@@ -202,7 +202,7 @@ export default function Contact() {
                       ) : (
                         <>
                           <Calendar className="mr-2 h-4 w-4" />
-                          Book a Strategy Call
+                          Submit
                         </>
                       )}
                     </Button>
@@ -252,7 +252,7 @@ export default function Contact() {
                         href="tel:+917006615176" 
                         className="text-sm text-gray-600 hover:text-[var(--brand-red)] transition"
                       >
-                        +91 7006615176
+                        +91 9359544160
                       </a>
                     </div>
                   </div>

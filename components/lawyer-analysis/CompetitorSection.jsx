@@ -21,11 +21,11 @@ export default function CompetitorSection({ report }) {
             </div>
             
             <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-[#000000] leading-[1.2]">
-              Lawyers in {report.city} are Getting Calls You Should Be Getting.
+              Lawyers in {report.city} are getting calls you should be getting.
 
             </h2>
             <p className="mt-6 text-lg text-[#666666] leading-relaxed">
-              In most cities, only a handful of law firms dominate Google Maps and organic search. Because they show up first, they receive the majority of consultation inquiries every single month.
+              In most cities, only a handful of law firms and lawyers dominate Google Maps and organic search. Because they show up first, they receive the majority of consultation inquiries every single month.
             </p>
             <ul className="mt-8 space-y-4 border-l-2 border-[#FFE8E6] pl-6">
               <li className="text-[#666666]">
