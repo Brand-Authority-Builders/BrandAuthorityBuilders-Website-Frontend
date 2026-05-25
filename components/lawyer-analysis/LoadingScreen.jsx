@@ -123,16 +123,6 @@ export default function LoadingScreen() {
           </motion.div>
 
           {/* Bottom Note */}
-          <div className="mt-10 pt-6 border-t border-[#F3D4CF] text-center">
-
-            <p className="text-xs tracking-[0.18em] uppercase text-[#999999]">
-
-              Confidential • Executive Use Only
-
-            </p>
-
-          </div>
-
         </motion.div>
 
       </div>
