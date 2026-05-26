@@ -59,7 +59,7 @@ export default function GrowthOpportunities({ report }) {
             <div>
               <h4 className="text-[#000000] font-bold text-lg">100% Compliant with BCI Guidelines</h4>
               <p className="text-sm text-[#666666] mt-1 max-w-2xl">
-                Our strategies are strictly informational and designed to adhere to Section 36 of the Bar Council Of India Rules[cite: 1154]. We engineer discoverability, not solicitation.
+                Our strategies are strictly informational and designed to adhere to Section 36 of the Bar Council Of India Rules. We engineer discoverability, not solicitation.
               </p>
             </div>
           </div>
