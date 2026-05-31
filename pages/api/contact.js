@@ -1,7 +1,7 @@
 import { supabase } from '@/lib/supabase'
 import { Resend } from 'resend'
 
-const resend = new Resend(process.env.RESEND_API_KEY)
+const resend = new Resend(process.env.RESEND_API_KEY_MAIN)
 
 export default async function handler(req, res) {
 
@@ -70,7 +70,7 @@ export default async function handler(req, res) {
     // SEND EMAIL NOTIFICATION
     await resend.emails.send({
 
-      from: 'Brand Authority Builders <onboarding@resend.dev>',
+      from: 'Brand Authority Builders <contact@brandauthoritybuilders.com>',
 
       to: ['raghunathsingh@brandauthoritybuilders.com'],
 

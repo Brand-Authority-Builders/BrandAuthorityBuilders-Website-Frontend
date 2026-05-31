@@ -1,0 +1,979 @@
+"use client";
+
+import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
+import { supabase } from "@/lib/supabase";
+import toast from "react-hot-toast";
+
+import {
+  Check,
+  CheckCheck,
+  Star,
+  ArrowRight,
+  ShieldCheck,
+  Mail,
+  Lock,
+  Zap,
+  Target,
+  TrendingUp,
+} from "lucide-react";
+
+const testimonials = [
+  {
+    name: "Rahul Sharma",
+    role: "Frontend Developer (Fresher)",
+    message:
+      "Bhai seriously helpful tha 😭 2 HRs replied within 3 days and assessment link aa gaya.",
+    time: "9:42 PM",
+  },
+  {
+    name: "Sneha Patil",
+    role: "Data Analyst",
+    message:
+      "LinkedIn se kuch nahi ho raha tha. Yaha se directly HR ko mail kiya. Worth every rupee honestly.",
+    time: "11:16 AM",
+  },
+  {
+    name: "Karan Verma",
+    role: "React Native Dev",
+    message:
+      "Got an interview call from a Pune startup after cold mailing from your ₹199 sheet. Thanks man!",
+    time: "6:51 PM",
+  },
+  {
+    name: "Priyanshi Desai",
+    role: "UI/UX Designer",
+    message:
+      "The email templates included were a lifesaver. Sent to 50 HRs, got 4 direct replies. 🔥",
+    time: "2:12 PM",
+  },
+  {
+    name: "Nikhil Reddy",
+    role: "Java Full Stack",
+    message:
+      "Took the 6000+ dataset. Already got 4 responses. Best investment for off-campus placements.",
+    time: "8:20 PM",
+  },
+  {
+    name: "Anjali Singh",
+    role: "QA Tester Intern",
+    message:
+      "Resume bhejne ke baad HR directly connected on WhatsApp. Never knew cold emailing works this well.",
+    time: "4:40 PM",
+  },
+];
+
+const pricing = [
+  {
+    title: "Starter Pack",
+    originalPrice: 999,
+    discountedPrice: 99,
+    data: "1000+ HR Emails",
+    features: [
+      "Top IT Companies",
+      "Direct Recruiter Access",
+      "Instant Delivery",
+    ],
+    popular: false,
+  },
+  {
+    title: "Growth Pack",
+    originalPrice: 1999,
+    discountedPrice: 199,
+    data: "2500+ HR Emails",
+    features: [
+      "Startup + MNC Mix",
+      "Better Response Chances",
+      "Instant Delivery",
+    ],
+    popular: false,
+  },
+  {
+    title: "Advanced Pack",
+    originalPrice: 3999,
+    discountedPrice: 399,
+    data: "4800+ HR Emails",
+    features: [
+      "Massive Database",
+      "PAN India Opportunities",
+      "HR + TA Contacts",
+    ],
+    popular: false,
+  },
+  {
+    title: "All India Premium",
+    originalPrice: 4999,
+    discountedPrice: 499,
+    data: "6000+ HR Contacts",
+    features: [
+      "Complete Master Database",
+      "Highest Reply Rate",
+      "Lifetime Access",
+      "Free Email Templates",
+    ],
+    popular: true,
+  },
+];
+
+export default function HRLandingPage() {
+
+const [email, setEmail] = useState("");
+
+const [discountCode, setDiscountCode] = useState("");
+
+const [otp, setOtp] = useState("");
+
+const [otpSent, setOtpSent] = useState(false);
+
+const [loading, setLoading] = useState(false);
+
+const [discountActive, setDiscountActive] = useState(false);
+
+const [expiresAt, setExpiresAt] = useState(null);
+
+const [timeLeft, setTimeLeft] = useState({
+  days: 0,
+  hours: 0,
+  minutes: 0,
+  seconds: 0,
+});
+
+
+  const scrollToPricing = () => {
+    document.getElementById("pricing")?.scrollIntoView({
+      behavior: "smooth",
+    });
+  };
+
+
+const sendOtp = async () => {
+
+  if (!email || !discountCode) {
+    alert("Please enter email and discount code");
+    return;
+  }
+
+  setLoading(true);
+
+  try {
+
+    const { data: campaign, error } =
+      await supabase
+        .from("campaign_codes")
+        .select("*")
+        .eq(
+          "code",
+          discountCode.toUpperCase()
+        )
+        .eq("active", true)
+        .single();
+
+    if (error || !campaign) {
+      toast.error("Invalid discount code");
+      return;
+    }
+
+    const response = await fetch(
+      "/api/send-otp",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type":
+            "application/json",
+        },
+        body: JSON.stringify({
+          email,
+          discountCode,
+        }),
+      }
+    );
+
+    const result =
+      await response.json();
+
+    if (!response.ok) {
+      alert(
+        result.error ||
+        "Failed to send OTP"
+      );
+      return;
+    }
+
+    setOtpSent(true);
+
+    toast.success(
+  "Verification code sent"
+);
+
+  } catch (err) {
+
+    console.error(err);
+
+    alert("Something went wrong");
+
+  } finally {
+
+    setLoading(false);
+
+  }
+};
+
+const verifyOtp = async () => {
+
+  if (!otp) {
+    alert("Enter OTP");
+    return;
+  }
+
+  setLoading(true);
+
+  try {
+
+    const response = await fetch(
+      "/api/verify-otp",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type":
+            "application/json",
+        },
+        body: JSON.stringify({
+          email,
+          otp,
+          discountCode,
+        }),
+      }
+    );
+
+    const result =
+      await response.json();
+
+    if (!response.ok) {
+      alert(
+        result.error ||
+        "Invalid OTP"
+      );
+      return;
+    }
+
+    const student =
+      result.student;
+
+    setDiscountActive(true);
+
+    setExpiresAt(
+      student.expires_at
+    );
+
+    localStorage.setItem(
+      "student_email",
+      student.email
+    );
+
+    toast.success(
+  "90% OFF Activated 🎉"
+);
+
+  } catch (err) {
+
+    console.error(err);
+
+    alert("Something went wrong");
+
+  } finally {
+
+    setLoading(false);
+
+  }
+};
+
+useEffect(() => {
+
+  const restoreStudent =
+    async () => {
+
+      const savedEmail =
+        localStorage.getItem(
+          "student_email"
+        );
+
+      if (!savedEmail) return;
+
+      const {
+        data: student,
+      } = await supabase
+        .from("students")
+        .select("*")
+        .eq(
+          "email",
+          savedEmail
+        )
+        .single();
+
+      if (!student) return;
+
+      const expiry =
+        new Date(
+          student.expires_at
+        );
+
+      if (
+        expiry.getTime() <
+        Date.now()
+      ) {
+        return;
+      }
+
+      setEmail(
+        student.email
+      );
+
+      setDiscountActive(true);
+
+      setExpiresAt(
+        student.expires_at
+      );
+
+    };
+
+  restoreStudent();
+
+}, []);
+
+
+
+useEffect(() => {
+
+  if (!expiresAt) return;
+
+  const interval = setInterval(() => {
+
+    const now = Date.now();
+
+    const expiry =
+      new Date(expiresAt).getTime();
+
+    const diff = expiry - now;
+
+    if (diff <= 0) {
+
+      clearInterval(interval);
+
+      setDiscountActive(false);
+
+      setTimeLeft({
+        days: 0,
+        hours: 0,
+        minutes: 0,
+        seconds: 0,
+      });
+
+      return;
+    }
+
+    setTimeLeft({
+      days: Math.floor(
+        diff / (1000 * 60 * 60 * 24)
+      ),
+
+      hours: Math.floor(
+        (diff / (1000 * 60 * 60)) % 24
+      ),
+
+      minutes: Math.floor(
+        (diff / (1000 * 60)) % 60
+      ),
+
+      seconds: Math.floor(
+        (diff / 1000) % 60
+      ),
+    });
+
+  }, 1000);
+
+  return () => clearInterval(interval);
+
+}, [expiresAt]);
+
+  return (
+    <main className="bg-[#FFFFFF] text-[#000000] overflow-hidden font-sans selection:bg-[#FF5B4D] selection:text-white">
+
+      {/* URGENCY TICKER */}
+      <div className="bg-[#FF5B4D] text-white py-2 overflow-hidden whitespace-nowrap flex items-center">
+        <motion.div
+          animate={{ x: ["0%", "-50%"] }}
+          transition={{ repeat: Infinity, duration: 15, ease: "linear" }}
+          className="flex gap-10 font-bold text-sm tracking-wide"
+        >
+          <span>🚨 90% OF JOB PORTAL APPLICATIONS ARE NEVER SEEN BY A HUMAN</span>
+          <span>🚨 STOP GETTING GHOSTED</span>
+          <span>🚨 BYPASS THE ATS ALGORITHM</span>
+          <span>🚨 90% OF JOB PORTAL APPLICATIONS ARE NEVER SEEN BY A HUMAN</span>
+          <span>🚨 STOP GETTING GHOSTED</span>
+          <span>🚨 BYPASS THE ATS ALGORITHM</span>
+        </motion.div>
+      </div>
+
+      {/* FLOATING CTA */}
+      <motion.button
+        initial={{ y: 0 }}
+        animate={{ y: [0, -8, 0] }}
+        transition={{ repeat: Infinity, duration: 2 }}
+        onClick={scrollToPricing}
+        className="fixed bottom-6 right-6 z-50 bg-[#000000] text-white px-6 py-4 rounded-full shadow-2xl font-bold text-sm md:text-base flex items-center gap-2 hover:scale-105 transition-transform border-2 border-[#FF5B4D]"
+      >
+        <Zap size={18} className="text-[#FF5B4D] fill-current" />
+        Get Dataset Now
+      </motion.button>
+
+      {/* HERO */}
+<section className="relative bg-[#FFE8E6] pt-16 pb-24 md:pt-20 md:pb-32 overflow-hidden flex flex-col items-center justify-center border-b-[8px] border-[#000000]">
+
+  <div
+    className="absolute inset-0 opacity-[0.20] pointer-events-none"
+    style={{
+      backgroundImage:
+        "repeating-linear-gradient(45deg, #CCCCCC 0, #CCCCCC 1px, transparent 1px, transparent 40px)",
+    }}
+  />
+
+  {/* Increased max-w to 7xl to give the side-by-side layout enough room */}
+  <div className="relative max-w-7xl mx-auto px-6 w-full flex flex-col items-center">
+
+    {/* --- TWO COLUMN LAYOUT --- */}
+    <div className="flex flex-col lg:flex-row items-center justify-between w-full gap-16 lg:gap-12">
+
+      {/* LEFT COLUMN: Text Content */}
+      <motion.div
+        initial={{ opacity: 0, x: -30 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ duration: 0.8 }}
+        className="flex flex-col items-start text-left flex-1 w-full"
+      >
+        <div className="inline-flex items-center space-x-2 bg-white px-5 py-2.5 rounded-full shadow-md border border-[#FF5B4D]/30 mb-8">
+          <span className="text-[12px] md:text-xs font-bold tracking-[0.1em] text-[#000000] uppercase">
+            <span className="text-[#FF5B4D]">42 Students</span> downloaded this today
+          </span>
+        </div>
+
+        <h1 className="text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-[#000000] leading-[1.1]">
+          Your Resume Isn&apos;t The Problem. <br />
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF5B4D] to-[#D83A2D] relative inline-block mt-2">
+            The Algorithm Is.
+          </span>
+        </h1>
+
+        <p className="mt-8 text-xl md:text-2xl text-[#666666] leading-relaxed max-w-2xl font-medium">
+          Stop applying into the black hole of job portals. Get direct access to <strong className="text-[#000000]">6000+ verified hiring HRs</strong>, send a cold email, and force them to see your skills.
+        </p>
+
+        <p className="mt-8 text-sm text-[#666666] flex items-center gap-1 font-bold">
+          <ShieldCheck size={16} className="text-[#2ECC71]" />
+          Subsidized Student Pricing • Instant Access
+        </p>
+      </motion.div>
+
+      {/* RIGHT COLUMN: Form Container */}
+      <motion.div
+        initial={{ opacity: 0, x: 30 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ duration: 0.8, delay: 0.2 }}
+        className="w-full max-w-md lg:max-w-lg shrink-0"
+      >
+        <div className="w-full">
+          {!otpSent && !discountActive && (
+            <div className="space-y-4">
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Enter your email"
+                className="w-full px-6 py-5 rounded-2xl border-2 border-black outline-none text-lg font-bold"
+              />
+
+              <input
+                type="text"
+                value={discountCode}
+                onChange={(e) => setDiscountCode(e.target.value.toUpperCase())}
+                placeholder="Enter discount code"
+                className="w-full px-6 py-5 rounded-2xl border-2 border-black outline-none text-lg font-bold"
+              />
+
+              <button
+                onClick={sendOtp}
+                disabled={loading}
+                className="w-full bg-[#FF5B4D] hover:bg-[#E54A3D] text-white py-5 rounded-2xl font-bold text-lg"
+              >
+                {loading ? "Sending..." : "Send Verification Code"}
+              </button>
+
+              <p className="text-sm text-[#666666] font-medium text-center">
+                📩 Your purchased dataset will be delivered to this email after successful payment.
+              </p>
+            </div>
+          )}
+
+          {otpSent && !discountActive && (
+            <div className="space-y-4">
+              <input
+                type="text"
+                value={otp}
+                onChange={(e) => setOtp(e.target.value)}
+                placeholder="Enter OTP"
+                className="w-full px-6 py-5 rounded-2xl border-2 border-black outline-none text-lg font-bold"
+              />
+
+              <button
+                onClick={verifyOtp}
+                disabled={loading}
+                className="w-full bg-[#FF5B4D] hover:bg-[#E54A3D] text-white py-5 rounded-2xl font-bold text-lg"
+              >
+                {loading ? "Verifying..." : "Verify & Activate"}
+              </button>
+            </div>
+          )}
+
+          {discountActive && (
+  <div className="w-full bg-white p-2.5 rounded-[24px] shadow-[0_8px_30px_rgba(0,0,0,0.08)] border border-gray-100 transform transition-all">
+    
+    <div className="border border-gray-200 rounded-[16px] overflow-hidden flex flex-col">
+      
+      {/* Top Row: Success Header */}
+      <div className="px-4 py-4 flex items-center justify-center gap-2.5 border-b border-gray-200 bg-white">
+        <div className="bg-[#2ECC71] rounded-full p-1 shadow-sm">
+          <Check size={16} className="text-white stroke-[3]" />
+        </div>
+        <span className="font-black text-[#000000] text-[15px] md:text-base tracking-wide uppercase">
+          90% Off Activated Successfully 🎉
+        </span>
+      </div>
+
+      {/* Middle Row: Split Email Display */}
+      <div className="flex flex-col sm:flex-row border-b border-gray-200">
+        <div className="px-5 py-4 sm:w-[35%] bg-white border-b sm:border-b-0 sm:border-r border-gray-200 flex items-center justify-start">
+          <span className="text-[11px] font-black text-gray-400 uppercase tracking-[0.15em] leading-relaxed">
+            Delivery<br />Details
+          </span>
+        </div>
+        <div className="px-5 py-4 sm:w-[65%] bg-[#F8FAFC] flex items-center justify-start">
+          <span className="font-black text-[17px] text-[#0F172A] break-all">
+            {email}
+          </span>
+        </div>
+      </div>
+
+      {/* Bottom Row: Status Indicators */}
+      <div className="flex flex-col sm:flex-row divide-y sm:divide-y-0 sm:divide-x divide-gray-200 bg-white">
+        <div className="px-5 py-4 sm:w-1/2 flex items-start gap-3">
+          <ShieldCheck size={18} className="text-gray-400 shrink-0 mt-0.5" />
+          <div>
+            <p className="text-sm font-bold text-[#000000]">Student Verified</p>
+            <p className="text-xs text-gray-500 font-medium mt-1">Status confirmed.</p>
+          </div>
+        </div>
+        <div className="px-5 py-4 sm:w-1/2 flex items-start gap-3">
+          <Zap size={18} className="text-gray-400 shrink-0 mt-0.5" />
+          <div>
+            <p className="text-sm font-bold text-[#000000]">Discount Unlocked</p>
+            <p className="text-xs text-gray-500 font-medium mt-1">Valid on all datasets.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    {/* CTA Button */}
+    <button
+      onClick={scrollToPricing}
+      className="mt-2.5 w-full bg-[#FF5B4D] hover:bg-[#E54A3D] text-white py-4.5 rounded-[16px] font-black text-lg transition-transform active:scale-95 flex items-center justify-center gap-2 shadow-lg shadow-[#FF5B4D]/20"
+    >
+      Select Your Dataset <ArrowRight size={20} strokeWidth={3} />
+    </button>
+
+  </div>
+)}
+        </div>
+      </motion.div>
+
+    </div>
+
+    {/* --- BOTTOM SECTION: VIDEO --- */}
+    <motion.div
+      initial={{ opacity: 0, y: 30 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.8, delay: 0.4 }}
+      className="relative w-full max-w-5xl mx-auto mt-24 group cursor-pointer"
+    >
+      <div className="absolute inset-0 bg-[#FF5B4D] rounded-[24px] blur-[60px] opacity-30 animate-pulse translate-y-4" />
+
+      <div className="relative w-full aspect-video rounded-[24px] overflow-hidden shadow-2xl bg-[#000000] border-[8px] border-[#FFFFFF]">
+        <iframe
+          className="absolute inset-0 w-full h-full"
+          src="https://www.youtube.com/embed/_dTLq5WRfHs?si=yI6UZo-VMeVkb_lq"
+          title="YouTube video player"
+          frameBorder="0"
+          allowFullScreen
+        />
+      </div>
+    </motion.div>
+
+  </div>
+</section>
+
+      {/* STEPS */}
+      <section className="py-24 bg-white">
+
+        <div className="max-w-4xl mx-auto px-6">
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mb-16"
+          >
+            <h2 className="text-4xl md:text-5xl font-black text-[#000000]">
+              Three steps to your first <span className="text-[#FF5B4D]">interview call.</span>
+            </h2>
+          </motion.div>
+
+          <div className="relative">
+
+            <div className="absolute left-7 top-8 bottom-8 w-0.5 bg-[#CCCCCC] md:left-1/2 md:-translate-x-0.5" />
+
+            {[
+              {
+                step: "01",
+                title: "Buy your dataset",
+                body: "Choose a pack based on how many HRs you want to reach.",
+                icon: Target,
+              },
+              {
+                step: "02",
+                title: "Personalize + send",
+                body: "Use included cold email templates.",
+                icon: Mail,
+              },
+              {
+                step: "03",
+                title: "Reply lands in inbox",
+                body: "HR replies directly to your email.",
+                icon: TrendingUp,
+              },
+            ].map(({ step, title, body, icon: Icon }, i) => (
+
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, x: i % 2 === 0 ? -30 : 30 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1 }}
+                className={`flex items-start gap-6 mb-12 ${i % 2 === 1 ? "md:flex-row-reverse" : ""}`}
+              >
+
+                <div className="relative z-10 w-14 h-14 rounded-2xl bg-[#FF5B4D] text-white flex items-center justify-center font-black text-lg shadow-lg shadow-red-200 shrink-0">
+                  <Icon size={22} />
+                </div>
+
+                <div className={`bg-[#FFE8E6] rounded-3xl p-7 flex-1 ${i % 2 === 1 ? "md:text-right" : ""}`}>
+
+                  <div className="text-xs font-black text-[#FF5B4D] tracking-widest mb-2">
+                    STEP {step}
+                  </div>
+
+                  <h3 className="text-2xl font-black text-[#000000] mb-2">
+                    {title}
+                  </h3>
+
+                  <p className="text-[#666666] leading-relaxed">
+                    {body}
+                  </p>
+
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* TESTIMONIALS */}
+      <section className="py-24 bg-[#FAFAFA]">
+
+        <div className="max-w-6xl mx-auto px-6">
+
+          <div className="text-center max-w-3xl mx-auto mb-16">
+
+            <div className="inline-flex items-center gap-2 bg-[#DCF8C6] text-[#25D366] px-4 py-1.5 rounded-full text-sm font-bold mb-6">
+              <CheckCheck size={16} />
+              Verified Success Stories
+            </div>
+
+            <h2 className="text-4xl md:text-5xl font-bold text-[#000000]">
+              Don&apos;t Believe Us? <br />
+              Read Their WhatsApps. 👇
+            </h2>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            {testimonials.map((item, i) => (
+
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1 }}
+                className="flex flex-col hover:-translate-y-2 transition-transform duration-300"
+              >
+
+                <div className="flex items-center gap-3 mb-2 px-2">
+
+                  <div className="w-10 h-10 rounded-full bg-[#2C3E50] text-white flex items-center justify-center font-bold text-sm shadow-md">
+                    {item.name.charAt(0)}
+                  </div>
+
+                  <div>
+                    <h4 className="font-bold text-sm text-[#000000]">
+                      {item.name}
+                    </h4>
+
+                    <p className="text-xs text-[#666666]">
+                      {item.role}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="bg-[#DCF8C6] rounded-2xl rounded-tl-none p-5 shadow-sm border border-[#25D366]/20 relative ml-4">
+
+                  <p className="text-[15px] leading-relaxed text-[#000000] font-medium">
+                    &quot;{item.message}&quot;
+                  </p>
+
+                  <div className="flex items-center justify-end gap-1 mt-3 text-[11px] text-gray-500 font-bold">
+                    {item.time}
+                    <CheckCheck size={16} className="text-[#34B7F1]" />
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* PRICING */}
+      <section id="pricing" className="py-24 bg-[#FFFFFF]">
+
+        <div className="max-w-7xl mx-auto px-6">
+
+          <div className="text-center mb-16">
+
+            <h2 className="text-4xl md:text-5xl font-extrabold text-[#000000]">
+              Steal Our HR Database
+            </h2>
+
+            <p className="mt-4 text-xl text-[#FF5B4D] font-bold">
+              Subsidized Student Pricing.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+            {pricing.map((plan, i) => (
+
+              <motion.div
+                key={i}
+                whileHover={{ y: -8 }}
+                className={`relative rounded-[32px] p-8 transition-all duration-300 flex flex-col ${
+                  plan.popular
+                    ? "bg-[#000000] text-white shadow-2xl shadow-black/40 scale-105 border-4 border-[#FF5B4D] z-10"
+                    : "bg-white border-2 border-[#CCCCCC] text-[#000000] hover:border-[#FF5B4D]/50"
+                }`}
+              >
+
+                {plan.popular && (
+                  <div className="absolute -top-5 left-1/2 -translate-x-1/2 bg-[#FF5B4D] text-white px-6 py-2 rounded-full text-sm font-bold flex items-center gap-2 shadow-lg shadow-red-500/30 w-max">
+                    <Star size={14} className="fill-current" />
+                    THE &quot;GET HIRED&quot; PACK
+                  </div>
+                )}
+
+                <h3 className={`text-2xl font-bold mb-4 ${plan.popular ? "text-white" : "text-[#2C3E50]"}`}>
+                  {plan.title}
+                </h3>
+
+                <div className="mb-6">
+
+                  {discountActive ? (
+                    <div className="flex flex-col gap-2">
+
+                      <span className="text-2xl line-through text-gray-400 font-bold">
+                        ₹{plan.originalPrice}
+                      </span>
+
+                      <span className="text-5xl font-extrabold text-[#FF5B4D]">
+                        ₹{plan.discountedPrice}
+                      </span>
+
+                    </div>
+                  ) : (
+                    <span className="text-5xl font-extrabold">
+                      ₹{plan.originalPrice}
+                    </span>
+                  )}
+
+                  <span className={`text-sm font-bold ${plan.popular ? "text-gray-400" : "text-[#666666]"}`}>
+                    {" "} / lifetime
+                  </span>
+                </div>
+
+                <div className={`py-4 px-4 rounded-xl mb-8 font-extrabold text-center text-lg ${plan.popular ? "bg-[#FF5B4D] text-white" : "bg-[#FFE8E6] text-[#FF5B4D]"}`}>
+                  {plan.data}
+                </div>
+
+                <div className="space-y-4 mb-10 flex-grow">
+
+                  {plan.features.map((feature, idx) => (
+                    <div key={idx} className="flex items-start gap-3">
+
+                      <Check
+                        size={20}
+                        className={`mt-0.5 shrink-0 ${
+                          plan.popular
+                            ? "text-[#FF5B4D]"
+                            : "text-[#2ECC71]"
+                        }`}
+                      />
+
+                      <span className={`text-base font-bold ${plan.popular ? "text-gray-300" : "text-[#666666]"}`}>
+                        {feature}
+                      </span>
+
+                    </div>
+                  ))}
+                </div>
+
+                <button
+                  className={`w-full py-5 rounded-xl font-bold text-lg transition-colors ${
+                    plan.popular
+                      ? "bg-[#FF5B4D] text-white hover:bg-[#E54A3D]"
+                      : "bg-[#FFE8E6] text-[#FF5B4D] hover:bg-[#FF5B4D] hover:text-white"
+                  }`}
+                >
+                  Buy {plan.title}
+                </button>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FINAL CTA */}
+      <section className="bg-[#FF5B4D] text-white py-24 relative overflow-hidden">
+
+        <div
+          className="absolute inset-0 opacity-20"
+          style={{
+            backgroundImage:
+              "repeating-linear-gradient(45deg, #000000 0, #000000 2px, transparent 2px, transparent 40px)"
+          }}
+        />
+
+        <div className="relative max-w-4xl mx-auto text-center px-6">
+
+          <h2 className="text-4xl md:text-6xl font-extrabold leading-tight mb-8 drop-shadow-lg">
+            Every Day You Wait, Another Student Emails *Your* Future HR.
+          </h2>
+
+          <button
+            onClick={scrollToPricing}
+            className="bg-[#000000] hover:bg-[#222222] text-white px-12 py-6 rounded-2xl font-black text-xl md:text-2xl shadow-2xl transition-transform hover:scale-105 border-4 border-black hover:border-white/20"
+          >
+            CLAIM YOUR DATASET NOW
+          </button>
+
+          <p className="mt-6 text-white/80 font-bold flex items-center justify-center gap-2">
+            <Lock size={16} />
+            Encrypted & Secure Checkout
+          </p>
+        </div>
+      </section>
+
+      {/* TIMER */}
+      {discountActive && (
+  <motion.div
+    initial={{ opacity: 0, y: 50, scale: 0.9 }}
+    animate={{ 
+      opacity: 1, 
+      y: 0,
+      scale: [1, 1.02, 1, 1.01, 1] // Smoothed out heartbeat for a premium feel
+    }}
+    transition={{ 
+      opacity: { duration: 0.4, ease: "easeOut" },
+      y: { type: "spring", stiffness: 250, damping: 25 },
+      scale: {
+        repeat: Infinity,
+        repeatType: "loop",
+        duration: 1.5,
+        times: [0, 0.1, 0.25, 0.35, 1], 
+        ease: "easeInOut"
+      }
+    }}
+    // Mobile: Floats centered at bottom. Desktop: Floats bottom right.
+    className="fixed bottom-4 left-4 right-4 md:left-auto md:right-6 md:bottom-6 z-50 md:w-[380px]"
+  >
+    {/* Premium Midnight Glass Container */}
+    <div className="bg-[#161618]/85 backdrop-blur-2xl text-white rounded-[24px] border border-white/15 shadow-[0_16px_40px_-10px_rgba(0,0,0,0.6)] p-1.5 overflow-hidden">
+      
+      {/* Inner Subtle Wrapper */}
+      <div className="flex items-center justify-between bg-white/[0.03] rounded-[18px] p-3 gap-3 border border-white/[0.02]">
+        
+        {/* Left Side: Timer Details */}
+        <div className="flex flex-col flex-1 pl-2">
+          
+          <div className="flex items-center gap-2 mb-1.5">
+            <div className="w-1.5 h-1.5 rounded-full bg-[#32D74B] animate-pulse shadow-[0_0_8px_rgba(50,215,75,0.6)]" />
+            <span className="text-[9px] uppercase tracking-[0.2em] font-semibold text-white/60">
+              90% Off Reserved
+            </span>
+          </div>
+          
+          {/* Clean Digital Timer */}
+          <div className="flex items-center gap-1.5 text-white tabular-nums tracking-tight">
+            <div className="flex flex-col items-center">
+              <span className="text-[20px] font-medium leading-none">{String(timeLeft.days).padStart(2, "0")}</span>
+              <span className="text-[7px] text-white/40 font-semibold tracking-wider mt-1.5">DAY</span>
+            </div>
+            <span className="text-white/20 text-lg leading-none font-light -mt-4">:</span>
+            <div className="flex flex-col items-center">
+              <span className="text-[20px] font-medium leading-none">{String(timeLeft.hours).padStart(2, "0")}</span>
+              <span className="text-[7px] text-white/40 font-semibold tracking-wider mt-1.5">HRS</span>
+            </div>
+            <span className="text-white/20 text-lg leading-none font-light -mt-4">:</span>
+            <div className="flex flex-col items-center">
+              <span className="text-[20px] font-medium leading-none">{String(timeLeft.minutes).padStart(2, "0")}</span>
+              <span className="text-[7px] text-white/40 font-semibold tracking-wider mt-1.5">MIN</span>
+            </div>
+            <span className="text-white/20 text-lg leading-none font-light -mt-4">:</span>
+            <div className="flex flex-col items-center">
+              <span className="text-[20px] font-medium leading-none">{String(timeLeft.seconds).padStart(2, "0")}</span>
+              <span className="text-[7px] text-white/40 font-semibold tracking-wider mt-1.5">SEC</span>
+            </div>
+          </div>
+
+        </div>
+
+        {/* Right Side: Platinum CTA Button */}
+        <button 
+          onClick={scrollToPricing}
+          className="bg-white hover:bg-gray-100 text-black px-6 py-3.5 rounded-xl font-semibold text-sm transition-all duration-300 shrink-0 shadow-[0_2px_15px_rgba(255,255,255,0.15)] active:scale-95"
+        >
+          Buy Now
+        </button>
+        
+      </div>
+    </div>
+  </motion.div>
+)}
+    </main>
+  );
+}
