@@ -23,7 +23,7 @@ export default async function handler(
       discountCode,
     } = req.body;
 
-    if (!email || !discountCode) {
+    if (!email) {
 
       return res.status(400).json({
         error:
@@ -31,25 +31,29 @@ export default async function handler(
       });
     }
 
-    const {
-      data: campaign,
-      error,
-    } = await supabase
-      .from("campaign_codes")
-      .select("*")
-      .eq(
-        "code",
-        discountCode.toUpperCase()
-      )
-      .eq("active", true)
-      .single();
+    if (discountCode !== "NONE") {
 
-    if (error || !campaign) {
+      const {
+        data: campaign,
+        error,
+      } = await supabase
+        .from("campaign_codes")
+        .select("*")
+        .eq(
+          "code",
+          discountCode.toUpperCase()
+        )
+        .eq("active", true)
+        .single();
 
-      return res.status(400).json({
-        error:
-          "Invalid discount code",
-      });
+      if (error || !campaign) {
+
+        return res.status(400).json({
+          error:
+            "Invalid discount code",
+        });
+      }
+
     }
 
     const otp = Math.floor(
@@ -78,7 +82,9 @@ export default async function handler(
           email,
           otp,
           discount_code:
-            discountCode.toUpperCase(),
+            discountCode === "NONE"
+              ? "NONE"
+              : discountCode.toUpperCase(),
           verified: false,
           expires_at:
             expiry.toISOString(),
