@@ -84,15 +84,22 @@ export default async function handler(
         verification.id
       );
 
+    /*
+     * CHECK IF STUDENT ALREADY EXISTS
+     */
     const {
       data: existingStudent,
+      error: existingStudentError,
     } = await supabase
       .from("students")
       .select("*")
       .eq("email", email)
       .single();
 
-    if (existingStudent) {
+    if (
+      existingStudent &&
+      !existingStudentError
+    ) {
 
       return res.status(200).json({
         success: true,
@@ -101,6 +108,9 @@ export default async function handler(
       });
     }
 
+    /*
+     * CREATE NEW STUDENT
+     */
     const now = new Date();
 
     const expiresAt =
@@ -122,13 +132,9 @@ export default async function handler(
           email,
 
           discount_code:
-            discountCode.toUpperCase(),
-
-          purchase_status:
-            false,
-
-          purchase_type:
-            null,
+            discountCode
+              ? discountCode.toUpperCase()
+              : "NONE",
 
           activated_at:
             now.toISOString(),

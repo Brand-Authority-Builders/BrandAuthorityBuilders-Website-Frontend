@@ -121,6 +121,12 @@ const pricing = [
 
 export default function HRLandingPage() {
 
+  const [purchasedDatasets, setPurchasedDatasets] = useState([]);
+
+  const [loadingDownloads, setLoadingDownloads] = useState(false);
+
+  const [hasPurchasedData, setHasPurchasedData] = useState(false);
+
   const [email, setEmail] = useState("");
 
   const [discountCode, setDiscountCode] = useState("");
@@ -135,12 +141,6 @@ export default function HRLandingPage() {
 
   const [expiresAt, setExpiresAt] = useState(null);
 
-  const [purchaseFlow, setPurchaseFlow] = useState(false);
-
-  const [selectedPlan, setSelectedPlan] = useState(null);
-
-  const [showEmailModal, setShowEmailModal] = useState(false);
-
   const [verified, setVerified] = useState(false);
 
   const [timeLeft, setTimeLeft] = useState({
@@ -149,6 +149,17 @@ export default function HRLandingPage() {
     minutes: 0,
     seconds: 0,
   });
+
+  const scrollToDownloads = () => {
+  document
+    .getElementById(
+      "downloads"
+    )
+    ?.scrollIntoView({
+      behavior: "smooth",
+    });
+
+};
 
 
   const scrollToPricing = () => {
@@ -160,13 +171,12 @@ export default function HRLandingPage() {
 
   const sendOtp = async () => {
 
-    if (
-      !email ||
-      (!purchaseFlow && !discountCode)
-    ) {
+    if (!email) {
+
       toast.error(
-        "Please complete all fields"
+        "Please enter your email"
       );
+
       return;
     }
 
@@ -174,51 +184,78 @@ export default function HRLandingPage() {
 
     try {
 
-      if (!purchaseFlow) {
+      /*
+       * VALIDATE DISCOUNT CODE
+       * ONLY IF USER ENTERED ONE
+       */
+      if (
+        discountCode &&
+        discountCode.trim() !== ""
+      ) {
 
-        const { data: campaign, error } =
-          await supabase
-            .from("campaign_codes")
-            .select("*")
-            .eq(
-              "code",
-              discountCode.toUpperCase()
-            )
-            .eq("active", true)
-            .single();
+        const {
+          data: campaign,
+          error,
+        } = await supabase
+          .from("campaign_codes")
+          .select("*")
+          .eq(
+            "code",
+            discountCode.toUpperCase()
+          )
+          .eq(
+            "active",
+            true
+          )
+          .single();
 
-        if (error || !campaign) {
-          toast.error("Invalid discount code");
+        if (
+          error ||
+          !campaign
+        ) {
+
+          toast.error(
+            "Invalid discount code"
+          );
+
           return;
         }
+
       }
 
-      const response = await fetch(
-        "/api/send-otp",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type":
-              "application/json",
-          },
-          body: JSON.stringify({
-            email,
-            discountCode:
-              purchaseFlow
-                ? "NONE"
-                : discountCode,
-          }),
-        }
-      );
+      const response =
+        await fetch(
+          "/api/send-otp",
+          {
+            method: "POST",
+
+            headers: {
+              "Content-Type":
+                "application/json",
+            },
+
+            body: JSON.stringify({
+              email,
+
+              discountCode:
+                discountCode &&
+                  discountCode.trim() !== ""
+                  ? discountCode.toUpperCase()
+                  : "NONE",
+            }),
+          }
+        );
 
       const result =
         await response.json();
 
       if (!response.ok) {
-        alert(
+
+        toast.error(
           result.error ||
           "Failed to send OTP"
         );
+
         return;
       }
 
@@ -230,15 +267,21 @@ export default function HRLandingPage() {
 
     } catch (err) {
 
-      console.error(err);
+      console.error(
+        "SEND OTP ERROR:",
+        err
+      );
 
-      alert("Something went wrong");
+      toast.error(
+        "Something went wrong"
+      );
 
     } finally {
 
       setLoading(false);
 
     }
+
   };
 
   const verifyOtp = async () => {
@@ -264,15 +307,16 @@ export default function HRLandingPage() {
             email,
             otp,
             discountCode:
-              purchaseFlow
-                ? "NONE"
-                : discountCode,
+              discountCode || "NONE",
           }),
         }
       );
 
       const result =
         await response.json();
+
+      const student =
+        result.student;
 
       if (!response.ok) {
 
@@ -284,9 +328,6 @@ export default function HRLandingPage() {
         return;
       }
 
-      const student =
-        result.student;
-
       setVerified(true);
 
       localStorage.setItem(
@@ -294,33 +335,23 @@ export default function HRLandingPage() {
         student.email
       );
 
-      /*
-       * PURCHASE FLOW
-       */
-      if (purchaseFlow) {
+const { data: purchases } =
+  await supabase
+    .from("purchases")
+    .select("*")
+    .eq(
+      "student_id",
+      student.id
+    );
 
-        toast.success(
-          "Email verified successfully"
-        );
+setPurchasedDatasets(
+  purchases || []
+);
 
-        if (selectedPlan) {
-          startPayment(
-            selectedPlan
-          );
-        }
-
-        setShowEmailModal(false);
-
-        setOtp("");
-
-        setOtpSent(false);
-
-        setPurchaseFlow(false);
-
-        setEmail("");
-
-        return;
-      }
+setHasPurchasedData(
+  purchases &&
+  purchases.length > 0
+);
 
       /*
        * DISCOUNT FLOW
@@ -366,8 +397,6 @@ export default function HRLandingPage() {
 
         if (!savedEmail) return;
 
-        setVerified(true);
-
         const {
           data: student,
         } = await supabase
@@ -381,24 +410,40 @@ export default function HRLandingPage() {
 
         if (!student) return;
 
-        const expiry =
-          new Date(
-            student.expires_at
-          );
-
-        if (
-          expiry.getTime() <
-          Date.now()
-        ) {
-          return;
-        }
+        setVerified(true);
 
         setEmail(
           student.email
         );
 
+        /*
+         * RESTORE PURCHASES
+         */
+        const {
+          data: purchases,
+        } = await supabase
+          .from("purchases")
+          .select("*")
+          .eq(
+            "student_id",
+            student.id
+          );
+
+        setPurchasedDatasets(
+          purchases || []
+        );
+
+        setHasPurchasedData(
+          purchases &&
+          purchases.length > 0
+        );
+
+        /*
+         * RESTORE DISCOUNT
+         */
         if (
-          student.discount_code !== "NONE" &&
+          student.discount_code !==
+          "NONE" &&
           student.expires_at
         ) {
 
@@ -412,7 +457,9 @@ export default function HRLandingPage() {
             Date.now()
           ) {
 
-            setDiscountActive(true);
+            setDiscountActive(
+              true
+            );
 
             setExpiresAt(
               student.expires_at
@@ -421,6 +468,7 @@ export default function HRLandingPage() {
           }
 
         }
+
       };
 
     restoreStudent();
@@ -714,122 +762,300 @@ const startPayment = async (
 
             {/* RIGHT COLUMN: Form Container */}
             <motion.div
+              id="hero"
               initial={{ opacity: 0, x: 30 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
               className="w-full max-w-md lg:max-w-lg shrink-0"
             >
+
               <div className="w-full">
-                {!otpSent && !discountActive && (
-                  <div className="space-y-4">
-                    <input
-                      type="email"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder="Enter your email"
-                      className="w-full px-6 py-5 rounded-2xl border-2 border-black outline-none text-lg font-bold"
-                    />
 
-                    <input
-                      type="text"
-                      value={discountCode}
-                      onChange={(e) => setDiscountCode(e.target.value.toUpperCase())}
-                      placeholder="Enter discount code"
-                      className="w-full px-6 py-5 rounded-2xl border-2 border-black outline-none text-lg font-bold"
-                    />
+                {!otpSent && !verified && (
 
-                    <button
-                      onClick={sendOtp}
-                      disabled={loading}
-                      className="w-full bg-[#FF5B4D] hover:bg-[#E54A3D] text-white py-5 rounded-2xl font-bold text-lg"
-                    >
-                      {loading ? "Sending..." : "Send Verification Code"}
-                    </button>
+                  <div className="bg-white rounded-[24px] border border-gray-200 p-6 shadow-lg">
 
-                    <p className="text-sm text-[#666666] font-medium text-center">
-                      📩 Your purchased dataset will be delivered to this email after successful payment.
-                    </p>
+                    <div className="mb-5">
+
+                      <h3 className="text-2xl font-black text-[#000000]">
+                        Verify Your Email
+                      </h3>
+
+                      <p className="text-sm text-[#6B7280] mt-2">
+                        Verify your email before purchasing any dataset.
+                      </p>
+
+                    </div>
+
+                    <div className="space-y-4">
+
+                      <input
+                        type="email"
+                        value={email}
+                        onChange={(e) =>
+                          setEmail(
+                            e.target.value
+                          )
+                        }
+                        placeholder="Enter your email"
+                        className="w-full px-6 py-5 rounded-2xl border-2 border-black outline-none text-lg font-bold"
+                      />
+
+                      <div className="bg-[#F8FAFC] border border-gray-200 rounded-2xl p-4">
+
+                        <p className="font-bold text-[#111827] text-sm">
+                          Have a Discount Code?
+                        </p>
+
+                        <p className="text-xs text-[#6B7280] mt-1 mb-3">
+                          Optional. Leave blank if you don&apos;t have one.
+                        </p>
+
+                        <input
+                          type="text"
+                          value={discountCode}
+                          onChange={(e) =>
+                            setDiscountCode(
+                              e.target.value.toUpperCase()
+                            )
+                          }
+                          placeholder="Enter discount code"
+                          className="w-full px-5 py-4 rounded-xl border border-gray-300 outline-none font-bold"
+                        />
+
+                      </div>
+
+                      <button
+                        onClick={sendOtp}
+                        disabled={loading}
+                        className="w-full bg-[#FF5B4D] hover:bg-[#E54A3D] text-white py-5 rounded-2xl font-bold text-lg flex items-center justify-center"
+                      >
+
+                        {loading ? (
+
+                          <div className="w-6 h-6 border-2 border-white border-t-transparent rounded-full animate-spin" />
+
+                        ) : (
+
+                          "Verify Email"
+
+                        )}
+
+                      </button>
+
+                      <p className="text-sm text-[#666666] font-medium text-center">
+                        📩 Purchased datasets will be linked to this email.
+                      </p>
+
+                    </div>
+
                   </div>
+
                 )}
 
-                {otpSent && !discountActive && (
-                  <div className="space-y-4">
-                    <input
-                      type="text"
-                      value={otp}
-                      onChange={(e) => setOtp(e.target.value)}
-                      placeholder="Enter OTP"
-                      className="w-full px-6 py-5 rounded-2xl border-2 border-black outline-none text-lg font-bold"
-                    />
+                {otpSent && !verified && (
 
-                    <button
-                      onClick={verifyOtp}
-                      disabled={loading}
-                      className="w-full bg-[#FF5B4D] hover:bg-[#E54A3D] text-white py-5 rounded-2xl font-bold text-lg"
-                    >
-                      {loading ? "Verifying..." : "Verify & Activate"}
-                    </button>
+                  <div className="bg-white rounded-[24px] border border-gray-200 p-6 shadow-lg">
+
+                    <div className="mb-5">
+
+                      <h3 className="text-2xl font-black text-[#000000]">
+                        Enter Verification Code
+                      </h3>
+
+                      <p className="text-sm text-[#6B7280] mt-2">
+                        We&apos;ve sent a 6-digit code to
+                        {" "}
+                        <span className="font-bold">
+                          {email}
+                        </span>
+                      </p>
+
+                    </div>
+
+                    <div className="space-y-4">
+
+                      <input
+                        type="text"
+                        value={otp}
+                        onChange={(e) =>
+                          setOtp(
+                            e.target.value
+                          )
+                        }
+                        placeholder="Enter OTP"
+                        className="w-full px-6 py-5 rounded-2xl border-2 border-black outline-none text-lg font-bold text-center tracking-[0.4em]"
+                      />
+
+                      <button
+                        onClick={verifyOtp}
+                        disabled={loading}
+                        className="w-full bg-[#FF5B4D] hover:bg-[#E54A3D] text-white py-5 rounded-2xl font-bold text-lg flex items-center justify-center"
+                      >
+
+                        {loading ? (
+
+                          <div className="w-6 h-6 border-2 border-white border-t-transparent rounded-full animate-spin" />
+
+                        ) : (
+
+                          "Verify Email"
+
+                        )}
+
+                      </button>
+
+                    </div>
+
                   </div>
+
                 )}
 
-                {discountActive && (
-                  <div className="w-full bg-white p-2.5 rounded-[24px] shadow-[0_8px_30px_rgba(0,0,0,0.08)] border border-gray-100 transform transition-all">
+                {verified && (
+
+                  <div className="w-full bg-white p-2.5 rounded-[24px] shadow-[0_8px_30px_rgba(0,0,0,0.08)] border border-gray-100">
 
                     <div className="border border-gray-200 rounded-[16px] overflow-hidden flex flex-col">
 
-                      {/* Top Row: Success Header */}
                       <div className="px-4 py-4 flex items-center justify-center gap-2.5 border-b border-gray-200 bg-white">
+
                         <div className="bg-[#2ECC71] rounded-full p-1 shadow-sm">
-                          <Check size={16} className="text-white stroke-[3]" />
+
+                          <Check
+                            size={16}
+                            className="text-white stroke-[3]"
+                          />
+
                         </div>
+
                         <span className="font-black text-[#000000] text-[15px] md:text-base tracking-wide uppercase">
-                          90% Off Activated Successfully 🎉
+
+                          {discountActive
+                            ? "90% Off Activated Successfully 🎉"
+                            : "Email Verified Successfully 🎉"}
+
                         </span>
+
                       </div>
 
-                      {/* Middle Row: Split Email Display */}
                       <div className="flex flex-col sm:flex-row border-b border-gray-200">
-                        <div className="px-5 py-4 sm:w-[35%] bg-white border-b sm:border-b-0 sm:border-r border-gray-200 flex items-center justify-start">
-                          <span className="text-[11px] font-black text-gray-400 uppercase tracking-[0.15em] leading-relaxed">
-                            Delivery<br />Details
+
+                        <div className="px-5 py-4 sm:w-[35%] bg-white border-b sm:border-b-0 sm:border-r border-gray-200">
+
+                          <span className="text-[11px] font-black text-gray-400 uppercase tracking-[0.15em]">
+
+                            Delivery
+                            <br />
+                            Details
+
                           </span>
+
                         </div>
-                        <div className="px-5 py-4 sm:w-[65%] bg-[#F8FAFC] flex items-center justify-start">
+
+                        <div className="px-5 py-4 sm:w-[65%] bg-[#F8FAFC]">
+
                           <span className="font-black text-[17px] text-[#0F172A] break-all">
+
                             {email}
+
                           </span>
+
                         </div>
+
                       </div>
 
-                      {/* Bottom Row: Status Indicators */}
                       <div className="flex flex-col sm:flex-row divide-y sm:divide-y-0 sm:divide-x divide-gray-200 bg-white">
+
                         <div className="px-5 py-4 sm:w-1/2 flex items-start gap-3">
-                          <ShieldCheck size={18} className="text-gray-400 shrink-0 mt-0.5" />
+
+                          <ShieldCheck
+                            size={18}
+                            className="text-gray-400 shrink-0 mt-0.5"
+                          />
+
                           <div>
-                            <p className="text-sm font-bold text-[#000000]">Student Verified</p>
-                            <p className="text-xs text-gray-500 font-medium mt-1">Status confirmed.</p>
+
+                            <p className="text-sm font-bold text-[#000000]">
+                              Email Verified
+                            </p>
+
+                            <p className="text-xs text-gray-500 font-medium mt-1">
+                              Identity confirmed.
+                            </p>
+
                           </div>
+
                         </div>
+
                         <div className="px-5 py-4 sm:w-1/2 flex items-start gap-3">
-                          <Zap size={18} className="text-gray-400 shrink-0 mt-0.5" />
-                          <p className="text-sm font-bold text-[#000000]">Discount Unlocked</p>
-                          <p className="text-xs text-gray-500 font-medium mt-1">Valid on all datasets.</p>
+
+                          <Zap
+                            size={18}
+                            className="text-gray-400 shrink-0 mt-0.5"
+                          />
+
+                          <div>
+
+                            <p className="text-sm font-bold text-[#000000]">
+
+                              {discountActive
+                                ? "Discount Unlocked"
+                                : "Ready To Purchase"}
+
+                            </p>
+
+                            <p className="text-xs text-gray-500 font-medium mt-1">
+
+                              {discountActive
+                                ? "Valid on all datasets."
+                                : "You can purchase any dataset."}
+
+                            </p>
+
+                          </div>
+
                         </div>
+
                       </div>
 
                     </div>
 
-                    {/* CTA Button */}
-                    <button
-                      onClick={scrollToPricing}
-                      className="mt-2.5 w-full bg-[#FF5B4D] hover:bg-[#E54A3D] text-white py-4.5 rounded-[16px] font-black text-lg transition-transform active:scale-95 flex items-center justify-center gap-2 shadow-lg shadow-[#FF5B4D]/20"
-                    >
-                      Select Your Dataset <ArrowRight size={20} strokeWidth={3} />
-                    </button>
+                    <div className="mt-2.5 space-y-3">
+
+                      <button
+                        onClick={scrollToPricing}
+                        className="w-full bg-[#FF5B4D] hover:bg-[#E54A3D] text-white py-4 rounded-[16px] font-black text-lg flex items-center justify-center gap-2"
+                      >
+                        Select Dataset
+                        <ArrowRight
+                          size={20}
+                          strokeWidth={3}
+                        />
+                      </button>
+
+                      {hasPurchasedData && (
+
+                        <button
+                          onClick={scrollToDownloads}
+                          className="w-full bg-white border-2 border-[#E5E7EB] hover:border-[#FF5B4D] text-[#111827] py-4 rounded-[16px] font-black text-lg flex items-center justify-center gap-2"
+                        >
+                          View Purchased Datasets
+                          <ArrowRight
+                            size={20}
+                            strokeWidth={3}
+                          />
+                        </button>
+
+                      )}
+
+                    </div>
 
                   </div>
+
                 )}
+
               </div>
+
             </motion.div>
 
           </div>
@@ -998,7 +1224,10 @@ const startPayment = async (
       </section>
 
       {/* PRICING */}
-      <section id="pricing" className="py-24 bg-[#FFFFFF]">
+      <section
+        id="pricing"
+        className="py-24 bg-[#FFFFFF]"
+      >
 
         <div className="max-w-7xl mx-auto px-6">
 
@@ -1011,6 +1240,7 @@ const startPayment = async (
             <p className="mt-4 text-xl text-[#FF5B4D] font-bold">
               Subsidized Student Pricing.
             </p>
+
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -1021,25 +1251,37 @@ const startPayment = async (
                 key={i}
                 whileHover={{ y: -8 }}
                 className={`relative rounded-[32px] p-8 transition-all duration-300 flex flex-col ${plan.popular
-                  ? "bg-[#000000] text-white shadow-2xl shadow-black/40 scale-105 border-4 border-[#FF5B4D] z-10"
-                  : "bg-white border-2 border-[#CCCCCC] text-[#000000] hover:border-[#FF5B4D]/50"
+                    ? "bg-[#000000] text-white shadow-2xl shadow-black/40 scale-105 border-4 border-[#FF5B4D] z-10"
+                    : "bg-white border-2 border-[#CCCCCC] text-[#000000] hover:border-[#FF5B4D]/50"
                   }`}
               >
 
                 {plan.popular && (
                   <div className="absolute -top-5 left-1/2 -translate-x-1/2 bg-[#FF5B4D] text-white px-6 py-2 rounded-full text-sm font-bold flex items-center gap-2 shadow-lg shadow-red-500/30 w-max">
-                    <Star size={14} className="fill-current" />
+
+                    <Star
+                      size={14}
+                      className="fill-current"
+                    />
+
                     THE &quot;GET HIRED&quot; PACK
+
                   </div>
                 )}
 
-                <h3 className={`text-2xl font-bold mb-4 ${plan.popular ? "text-white" : "text-[#2C3E50]"}`}>
+                <h3
+                  className={`text-2xl font-bold mb-4 ${plan.popular
+                      ? "text-white"
+                      : "text-[#2C3E50]"
+                    }`}
+                >
                   {plan.title}
                 </h3>
 
                 <div className="mb-6">
 
                   {discountActive ? (
+
                     <div className="flex flex-col gap-2">
 
                       <span className="text-2xl line-through text-gray-400 font-bold">
@@ -1051,70 +1293,206 @@ const startPayment = async (
                       </span>
 
                     </div>
+
                   ) : (
+
                     <span className="text-5xl font-extrabold">
                       ₹{plan.originalPrice}
                     </span>
+
                   )}
 
-                  <span className={`text-sm font-bold ${plan.popular ? "text-gray-400" : "text-[#666666]"}`}>
-                    {" "} / lifetime
+                  <span
+                    className={`text-sm font-bold ${plan.popular
+                        ? "text-gray-400"
+                        : "text-[#666666]"
+                      }`}
+                  >
+                    {" "}
+                    / lifetime
                   </span>
+
                 </div>
 
-                <div className={`py-4 px-4 rounded-xl mb-8 font-extrabold text-center text-lg ${plan.popular ? "bg-[#FF5B4D] text-white" : "bg-[#FFE8E6] text-[#FF5B4D]"}`}>
+                <div
+                  className={`py-4 px-4 rounded-xl mb-8 font-extrabold text-center text-lg ${plan.popular
+                      ? "bg-[#FF5B4D] text-white"
+                      : "bg-[#FFE8E6] text-[#FF5B4D]"
+                    }`}
+                >
                   {plan.data}
                 </div>
 
                 <div className="space-y-4 mb-10 flex-grow">
 
-                  {plan.features.map((feature, idx) => (
-                    <div key={idx} className="flex items-start gap-3">
+                  {plan.features.map(
+                    (feature, idx) => (
 
-                      <Check
-                        size={20}
-                        className={`mt-0.5 shrink-0 ${plan.popular
-                          ? "text-[#FF5B4D]"
-                          : "text-[#2ECC71]"
-                          }`}
-                      />
+                      <div
+                        key={idx}
+                        className="flex items-start gap-3"
+                      >
 
-                      <span className={`text-base font-bold ${plan.popular ? "text-gray-300" : "text-[#666666]"}`}>
-                        {feature}
-                      </span>
+                        <Check
+                          size={20}
+                          className={`mt-0.5 shrink-0 ${plan.popular
+                              ? "text-[#FF5B4D]"
+                              : "text-[#2ECC71]"
+                            }`}
+                        />
 
-                    </div>
-                  ))}
+                        <span
+                          className={`text-base font-bold ${plan.popular
+                              ? "text-gray-300"
+                              : "text-[#666666]"
+                            }`}
+                        >
+                          {feature}
+                        </span>
+
+                      </div>
+                    )
+                  )}
+
                 </div>
+
                 <button
                   onClick={() => {
 
-                    if (!discountActive) {
+                    if (!verified) {
 
-                      setSelectedPlan(plan);
+                      document
+                        .getElementById(
+                          "hero"
+                        )
+                        ?.scrollIntoView({
+                          behavior:
+                            "smooth",
+                          block:
+                            "center",
+                        });
 
-                      setPurchaseFlow(true);
-
-                      setShowEmailModal(true);
+                      toast.error(
+                        "Please verify your email first"
+                      );
 
                       return;
                     }
 
-                    startPayment(plan);
+                    startPayment(
+                      plan
+                    );
 
                   }}
                   className={`w-full py-5 rounded-xl font-bold text-lg transition-colors ${plan.popular
-                    ? "bg-[#FF5B4D] text-white hover:bg-[#E54A3D]"
-                    : "bg-[#FFE8E6] text-[#FF5B4D] hover:bg-[#FF5B4D] hover:text-white"
+                      ? "bg-[#FF5B4D] text-white hover:bg-[#E54A3D]"
+                      : "bg-[#FFE8E6] text-[#FF5B4D] hover:bg-[#FF5B4D] hover:text-white"
                     }`}
                 >
                   Buy {plan.title}
                 </button>
+
               </motion.div>
+
             ))}
+
           </div>
+
         </div>
+
       </section>
+       
+       {/* DATASET SECTION */}
+      {purchasedDatasets.length > 0 && (
+
+        <section
+          id="downloads"
+          className="py-24 bg-[#FAFAFA]"
+        >
+
+          <div className="max-w-6xl mx-auto px-6">
+
+            <div className="text-center mb-14">
+
+              <h2 className="text-4xl md:text-5xl font-extrabold text-[#000000]">
+                Your Purchased Datasets
+              </h2>
+
+              <p className="mt-4 text-lg text-[#666666] font-medium">
+                Download all datasets linked to
+                {" "}
+                <span className="font-bold text-black">
+                  {email}
+                </span>
+              </p>
+
+            </div>
+
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+              {purchasedDatasets.map(
+                (purchase, i) => (
+
+                  <motion.div
+                    key={i}
+                    whileHover={{
+                      y: -6,
+                    }}
+                    className="bg-white border border-[#E5E7EB] rounded-[28px] p-7 shadow-sm"
+                  >
+
+                    <div className="flex items-center justify-between">
+
+                      <div>
+
+                        <p className="text-xs font-black tracking-[0.15em] text-[#9CA3AF] uppercase">
+                          Dataset
+                        </p>
+
+                        <h3 className="mt-2 text-2xl font-black text-[#111827]">
+                          Pack {purchase.plan}
+                        </h3>
+
+                      </div>
+
+                      <div className="bg-[#ECFDF5] px-3 py-2 rounded-full">
+
+                        <span className="text-[#059669] font-bold text-sm">
+                          Purchased
+                        </span>
+
+                      </div>
+
+                    </div>
+
+                    <div className="mt-6">
+
+                      <p className="text-sm text-[#6B7280] font-medium">
+                        Purchased On
+                      </p>
+
+                      <p className="mt-1 font-bold text-[#111827]">
+                        {new Date(
+                          purchase.purchased_at
+                        ).toLocaleDateString()}
+                      </p>
+
+                    </div>
+
+                    <button
+                      className="mt-8 w-full bg-[#FF5B4D] hover:bg-[#E54A3D] text-white py-4 rounded-2xl font-black transition-all"
+                    >
+                      Download Dataset
+                    </button>
+
+                  </motion.div>
+                )
+              )}
+
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* FINAL CTA */}
       <section className="bg-[#FF5B4D] text-white py-24 relative overflow-hidden">
@@ -1222,126 +1600,6 @@ const startPayment = async (
             </div>
           </div>
         </motion.div>
-      )}
-      {showEmailModal && (
-
-        <div className="fixed inset-0 z-[100] bg-black/70 backdrop-blur-sm flex items-center justify-center px-6">
-
-          <div className="bg-white rounded-[32px] p-8 max-w-md w-full shadow-2xl">
-
-            <h3 className="text-3xl font-black text-center">
-              Verify Your Email
-            </h3>
-
-            <p className="mt-3 text-center text-gray-600">
-              Your HR database will be delivered to this email after purchase.
-            </p>
-
-            {!otpSent ? (
-
-              <div className="mt-6">
-
-                <input
-                  type="email"
-                  value={email}
-                  onChange={(e) =>
-                    setEmail(e.target.value)
-                  }
-                  placeholder="Enter your email"
-                  className="w-full border-2 border-black rounded-2xl px-5 py-4"
-                />
-
-                <button
-                  onClick={sendOtp}
-                  disabled={loading}
-                  className="w-full mt-4 bg-[#FF5B4D] text-white py-4 rounded-2xl font-bold disabled:opacity-60 disabled:cursor-not-allowed"
-                >
-                  {loading ? (
-
-                    <div className="flex items-center justify-center gap-3">
-
-                      <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
-
-                      <span>
-                        Sending...
-                      </span>
-
-                    </div>
-
-                  ) : (
-
-                    "Send Verification Code"
-
-                  )}
-                </button>
-
-              </div>
-
-            ) : (
-
-              <div className="mt-6">
-
-                <input
-                  type="text"
-                  value={otp}
-                  onChange={(e) =>
-                    setOtp(e.target.value)
-                  }
-                  placeholder="Enter OTP"
-                  className="w-full border-2 border-black rounded-2xl px-5 py-4"
-                />
-
-                  <button
-                    onClick={verifyOtp}
-                    disabled={loading}
-                    className="w-full mt-4 bg-[#FF5B4D] text-white py-4 rounded-2xl font-bold disabled:opacity-60 disabled:cursor-not-allowed"
-                  >
-                    {loading ? (
-
-                      <div className="flex items-center justify-center gap-3">
-
-                        <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
-
-                        <span>
-                          Verifying...
-                        </span>
-
-                      </div>
-
-                    ) : (
-
-                      "Verify & Continue"
-
-                    )}
-                  </button>
-
-              </div>
-
-            )}
-
-            <button
-              onClick={() => {
-
-                setShowEmailModal(false);
-
-                setEmail("");
-
-                setOtp("");
-
-                setOtpSent(false);
-
-                setPurchaseFlow(false);
-
-              }}
-              className="w-full mt-4 text-gray-500 font-semibold"
-            >
-              Cancel
-            </button>
-
-          </div>
-
-        </div>
-
       )}
     </main>
   );

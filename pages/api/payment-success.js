@@ -36,6 +36,9 @@ export default async function handler(
       });
     }
 
+    /*
+     * VERIFY RAZORPAY SIGNATURE
+     */
     const body =
       razorpay_order_id +
       "|" +
@@ -55,44 +58,111 @@ export default async function handler(
       expectedSignature !==
       razorpay_signature
     ) {
+
       return res.status(400).json({
         error:
           "Invalid payment signature",
       });
     }
 
+    /*
+     * FIND STUDENT
+     */
     const {
-      error: updateError,
+      data: student,
+      error: studentError,
     } = await supabase
       .from("students")
-      .update({
-        purchase_status: true,
+      .select("id,email")
+      .eq("email", email)
+      .single();
 
-        purchase_type: plan,
+    if (
+      studentError ||
+      !student
+    ) {
 
-        amount_paid: amount,
-
-        payment_id:
-          razorpay_payment_id,
-
-        order_id:
-          razorpay_order_id,
-
-        purchased_at:
-          new Date().toISOString(),
-      })
-      .eq("email", email);
-
-    if (updateError) {
-
-      return res.status(400).json({
+      return res.status(404).json({
         error:
-          updateError.message,
+          "Student not found",
       });
     }
 
+    /*
+     * PREVENT DUPLICATE PAYMENTS
+     */
+    const {
+      data: existingPurchase,
+    } = await supabase
+      .from("purchases")
+      .select("id")
+      .eq(
+        "payment_id",
+        razorpay_payment_id
+      )
+      .single();
+
+    if (existingPurchase) {
+
+      return res.status(200).json({
+        success: true,
+        message:
+          "Purchase already recorded",
+      });
+    }
+
+    /*
+     * CREATE PURCHASE
+     */
+    const {
+      data: purchase,
+      error: purchaseError,
+    } = await supabase
+      .from("purchases")
+      .insert([
+        {
+          student_id:
+            student.id,
+
+          plan,
+
+          amount_paid:
+            amount,
+
+          payment_id:
+            razorpay_payment_id,
+
+          order_id:
+            razorpay_order_id,
+
+          purchased_at:
+            new Date().toISOString(),
+        },
+      ])
+      .select()
+      .single();
+
+    if (purchaseError) {
+
+      console.error(
+        "PURCHASE INSERT ERROR:",
+        purchaseError
+      );
+
+      return res.status(400).json({
+        error:
+          purchaseError.message,
+      });
+    }
+
+    console.log(
+      "PURCHASE SAVED:",
+      purchase.id
+    );
+
     return res.status(200).json({
       success: true,
+      purchase,
     });
 
   } catch (err) {

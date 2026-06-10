@@ -26,12 +26,25 @@ export default async function handler(
     if (!email) {
 
       return res.status(400).json({
-        error:
-          "Email and discount code required",
+        error: "Email is required",
       });
     }
 
-    if (discountCode !== "NONE") {
+    /*
+     * OPTIONAL DISCOUNT CODE
+     */
+    const finalDiscountCode =
+      discountCode?.trim()
+        ? discountCode.toUpperCase()
+        : "NONE";
+
+    /*
+     * VALIDATE DISCOUNT CODE
+     * ONLY IF PROVIDED
+     */
+    if (
+      finalDiscountCode !== "NONE"
+    ) {
 
       const {
         data: campaign,
@@ -41,12 +54,18 @@ export default async function handler(
         .select("*")
         .eq(
           "code",
-          discountCode.toUpperCase()
+          finalDiscountCode
         )
-        .eq("active", true)
+        .eq(
+          "active",
+          true
+        )
         .single();
 
-      if (error || !campaign) {
+      if (
+        error ||
+        !campaign
+      ) {
 
         return res.status(400).json({
           error:
@@ -56,6 +75,9 @@ export default async function handler(
 
     }
 
+    /*
+     * GENERATE OTP
+     */
     const otp = Math.floor(
       100000 +
       Math.random() * 900000
@@ -66,43 +88,91 @@ export default async function handler(
       10 * 60 * 1000
     );
 
+    /*
+     * REMOVE OLD OTPS
+     */
     await supabase
       .from(
         "email_verifications"
       )
       .delete()
-      .eq("email", email);
+      .eq(
+        "email",
+        email
+      );
 
-    await supabase
+    /*
+     * SAVE NEW OTP
+     */
+    const {
+      error: otpError,
+    } = await supabase
       .from(
         "email_verifications"
       )
       .insert([
         {
           email,
+
           otp,
+
           discount_code:
-            discountCode === "NONE"
-              ? "NONE"
-              : discountCode.toUpperCase(),
-          verified: false,
+            finalDiscountCode,
+
+          verified:
+            false,
+
           expires_at:
             expiry.toISOString(),
         },
       ]);
 
+    if (otpError) {
+
+      console.error(
+        "OTP INSERT ERROR:",
+        otpError
+      );
+
+      return res.status(400).json({
+        error:
+          otpError.message,
+      });
+    }
+
+    /*
+     * SEND EMAIL
+     */
     const emailResponse =
       await resend.emails.send({
         from:
           "Brand Authority Builders <contact@brandauthoritybuilders.com>",
+
         to: email,
+
         subject:
           "Your Verification Code",
+
         html: `
-          <h2>Your Verification Code</h2>
-          <p>Use this code:</p>
-          <h1>${otp}</h1>
-          <p>Expires in 10 minutes.</p>
+          <div style="font-family:Arial,sans-serif;padding:20px">
+
+            <h2>
+              Your Verification Code
+            </h2>
+
+            <p>
+              Use this code to verify your email:
+            </p>
+
+            <h1 style="letter-spacing:4px">
+              ${otp}
+            </h1>
+
+            <p>
+              Expires in 10 minutes.
+            </p>
+
+          </div>
         `,
       });
 
