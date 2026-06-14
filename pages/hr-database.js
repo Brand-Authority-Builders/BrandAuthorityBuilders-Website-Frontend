@@ -654,11 +654,9 @@ if (paymentLoading) return;
             toast.success(
               "Payment Successful 🎉"
             );
-            
-            window.location.reload();
             window.location.hash = "downloads";
-
-
+            window.location.reload();
+            
           } catch (err) {
             setPaymentLoading(false);
             console.error(err);
