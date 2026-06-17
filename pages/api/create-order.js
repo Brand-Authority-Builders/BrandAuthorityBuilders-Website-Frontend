@@ -75,11 +75,41 @@ export default async function handler(
       },
     };
 
-    const amount =
-      student.discount_code ===
+    let isDiscountActive =
+
+      student.discount_code !==
+      "NONE" &&
+
+      student.expires_at &&
+
+      new Date(
+        student.expires_at
+      ).getTime() >
+      Date.now();
+
+    if (
+      !isDiscountActive &&
+      student.discount_code !==
       "NONE"
-        ? plans[plan].normal
-        : plans[plan].discounted;
+    ) {
+
+      await supabase
+        .from("students")
+        .update({
+          discount_code:
+            "NONE",
+        })
+        .eq(
+          "id",
+          student.id
+        );
+
+    }
+
+    const amount =
+      isDiscountActive
+        ? plans[plan].discounted
+        : plans[plan].normal;
 
     const order =
       await razorpay.orders.create({
