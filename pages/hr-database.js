@@ -444,8 +444,7 @@ setHasPurchasedData(
          * RESTORE DISCOUNT
          */
         if (
-          student.discount_code !==
-          "NONE" &&
+          student.discount_code !== "NONE" &&
           student.expires_at
         ) {
 
@@ -459,13 +458,28 @@ setHasPurchasedData(
             Date.now()
           ) {
 
-            setDiscountActive(
-              true
-            );
+            setDiscountActive(true);
 
             setExpiresAt(
               student.expires_at
             );
+
+          } else {
+
+            /*
+             * DISCOUNT EXPIRED
+             * CLEAN DATABASE
+             */
+            await supabase
+              .from("students")
+              .update({
+                discount_code:
+                  "NONE",
+              })
+              .eq(
+                "id",
+                student.id
+              );
 
           }
 

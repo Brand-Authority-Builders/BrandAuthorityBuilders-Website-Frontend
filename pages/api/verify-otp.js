@@ -96,16 +96,116 @@ export default async function handler(
       .eq("email", email)
       .single();
 
+    // if (
+    //   existingStudent &&
+    //   !existingStudentError
+    // ) {
+
+    //   return res.status(200).json({
+    //     success: true,
+    //     student:
+    //       existingStudent,
+    //   });
+    // }
+
     if (
       existingStudent &&
       !existingStudentError
     ) {
+
+      const hasActiveDiscount =
+
+        existingStudent.discount_code !==
+        "NONE" &&
+
+        existingStudent.expires_at &&
+
+        new Date(
+          existingStudent.expires_at
+        ).getTime() >
+        Date.now();
+
+      /*
+       * USER ALREADY HAS
+       * AN ACTIVE DISCOUNT
+       */
+      if (
+        hasActiveDiscount &&
+        discountCode !== "NONE"
+      ) {
+
+        return res.status(400).json({
+          error:
+            "You already have an active discount.",
+        });
+
+      }
+
+      /*
+       * APPLY NEW DISCOUNT
+       * IF PROVIDED
+       */
+      if (
+        discountCode &&
+        discountCode !== "NONE"
+      ) {
+
+        const now = new Date();
+
+        const expiresAt =
+          new Date(
+            now.getTime() +
+            72 *
+            60 *
+            60 *
+            1000
+          );
+
+        const {
+          data: updatedStudent,
+          error: updateError,
+        } = await supabase
+          .from("students")
+          .update({
+            discount_code:
+              discountCode.toUpperCase(),
+
+            activated_at:
+              now.toISOString(),
+
+            expires_at:
+              expiresAt.toISOString(),
+          })
+          .eq(
+            "id",
+            existingStudent.id
+          )
+          .select()
+          .single();
+
+        if (updateError) {
+
+          return res.status(400).json({
+            error:
+              updateError.message,
+          });
+
+        }
+
+        return res.status(200).json({
+          success: true,
+          student:
+            updatedStudent,
+        });
+
+      }
 
       return res.status(200).json({
         success: true,
         student:
           existingStudent,
       });
+
     }
 
     /*
@@ -113,14 +213,20 @@ export default async function handler(
      */
     const now = new Date();
 
+    const hasDiscount =
+      discountCode &&
+      discountCode !== "NONE";
+
     const expiresAt =
-      new Date(
-        now.getTime() +
-        72 *
+      hasDiscount
+        ? new Date(
+          now.getTime() +
+          72 *
           60 *
           60 *
           1000
-      );
+        )
+        : null;
 
     const {
       data: student,
@@ -137,10 +243,14 @@ export default async function handler(
               : "NONE",
 
           activated_at:
-            now.toISOString(),
+            hasDiscount
+              ? now.toISOString()
+              : null,
 
           expires_at:
-            expiresAt.toISOString(),
+            expiresAt
+              ? expiresAt.toISOString()
+              : null,
         },
       ])
       .select()
