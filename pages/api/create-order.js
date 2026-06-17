@@ -65,8 +65,8 @@ export default async function handler(
       },
 
       C: {
-        normal: 2999,
-        discounted: 299,
+        normal: 3999,
+        discounted: 399,
       },
 
       D: {
