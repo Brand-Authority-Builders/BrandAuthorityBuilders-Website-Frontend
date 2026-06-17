@@ -96,17 +96,20 @@ export default async function handler(
       .eq("email", email)
       .single();
 
-    // if (
-    //   existingStudent &&
-    //   !existingStudentError
-    // ) {
 
-    //   return res.status(200).json({
-    //     success: true,
-    //     student:
-    //       existingStudent,
-    //   });
-    // }
+    if (
+      discountCode !== "NONE" &&
+      existingStudent.used_discount_codes?.includes(
+        discountCode.toUpperCase()
+      )
+    ) {
+
+      return res.status(400).json({
+        error:
+          "This discount code has already been used.",
+      });
+
+    }
 
     if (
       existingStudent &&
@@ -165,17 +168,24 @@ export default async function handler(
           data: updatedStudent,
           error: updateError,
         } = await supabase
-          .from("students")
-          .update({
-            discount_code:
-              discountCode.toUpperCase(),
+            .from("students")
+            .update({
+              discount_code:
+                discountCode.toUpperCase(),
 
-            activated_at:
-              now.toISOString(),
+              activated_at:
+                now.toISOString(),
 
-            expires_at:
-              expiresAt.toISOString(),
-          })
+              expires_at:
+                expiresAt.toISOString(),
+
+              used_discount_codes: [
+                ...(existingStudent.used_discount_codes ||
+                  []),
+
+                discountCode.toUpperCase(),
+              ],
+            })
           .eq(
             "id",
             existingStudent.id
@@ -234,7 +244,7 @@ export default async function handler(
     } = await supabase
       .from("students")
       .insert([
-        {
+      {
           email,
 
           discount_code:
@@ -243,14 +253,21 @@ export default async function handler(
               : "NONE",
 
           activated_at:
-            hasDiscount
+            discountCode !== "NONE"
               ? now.toISOString()
               : null,
 
           expires_at:
-            expiresAt
+            discountCode !== "NONE"
               ? expiresAt.toISOString()
               : null,
+
+          used_discount_codes:
+            discountCode !== "NONE"
+              ? [
+                discountCode.toUpperCase(),
+              ]
+              : [],
         },
       ])
       .select()
