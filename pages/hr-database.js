@@ -145,6 +145,8 @@ export default function HRLandingPage() {
 
   const [paymentLoading, setPaymentLoading] = useState(false);
 
+  const [ showDiscountInput, setShowDiscountInput] = useState(false);
+
   const [timeLeft, setTimeLeft] = useState({
     days: 0,
     hours: 0,
@@ -162,6 +164,83 @@ export default function HRLandingPage() {
     });
 
 };
+
+const applyDiscount =
+  async () => {
+
+    if (!discountCode) {
+
+      toast.error(
+        "Enter discount code"
+      );
+
+      return;
+    }
+
+    setLoading(true);
+
+    try {
+
+      const response =
+        await fetch(
+          "/api/apply-discount",
+          {
+            method: "POST",
+
+            headers: {
+              "Content-Type":
+                "application/json",
+            },
+
+            body: JSON.stringify({
+              email,
+              discountCode,
+            }),
+          }
+        );
+
+      const result =
+        await response.json();
+
+      if (!response.ok) {
+
+        toast.error(
+          result.error
+        );
+
+        return;
+      }
+
+      setDiscountActive(true);
+
+      setExpiresAt(
+        result.student
+          .expires_at
+      );
+
+      toast.success(
+        "90% OFF Activated 🎉"
+      );
+
+      setShowDiscountInput(
+        false
+      );
+
+      setDiscountCode("");
+
+    } catch (err) {
+
+      toast.error(
+        "Something went wrong"
+      );
+
+    } finally {
+
+      setLoading(false);
+
+    }
+
+  };
 
 
   const scrollToPricing = () => {
@@ -1021,6 +1100,57 @@ if (paymentLoading) return;
                       </div>
 
                     </div>
+                    {!discountActive && (
+
+                      <div className="mt-4 flex flex-col items-center">
+
+                        {!showDiscountInput ? (
+
+                          <button
+                            onClick={() =>
+                              setShowDiscountInput(
+                                true
+                              )
+                            }
+                            className="text-[#FF5B4D] font-bold hover:underline text-center"
+                          >
+                            Have a discount code?
+                          </button>
+
+                        ) : (
+
+                          <div className="space-y-3">
+
+                            <input
+                              type="text"
+                              value={discountCode}
+                              onChange={(e) =>
+                                setDiscountCode(
+                                  e.target.value.toUpperCase()
+                                )
+                              }
+                              placeholder="Enter discount code"
+                              className="w-full px-4 py-3 rounded-xl border border-gray-300 font-bold"
+                            />
+
+                            <button
+                              onClick={applyDiscount}
+                              disabled={loading}
+                              className="w-full bg-[#FF5B4D] text-white py-3 rounded-xl font-bold"
+                            >
+                              {loading
+                                ? "Applying..."
+                                : "Apply Discount"}
+                            </button>
+
+                          </div>
+
+                        )}
+
+                      </div>
+
+                    )}
+
 
                     <div className="mt-2.5 space-y-3">
 
