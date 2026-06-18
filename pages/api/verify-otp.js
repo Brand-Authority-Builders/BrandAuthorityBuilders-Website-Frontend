@@ -19,6 +19,9 @@ export default async function handler(
       discountCode,
     } = req.body;
 
+    const cleanOtp =
+      otp?.trim();
+      
     if (
       !email ||
       !otp ||
@@ -38,7 +41,7 @@ export default async function handler(
       )
       .select("*")
       .eq("email", email)
-      .eq("otp", otp)
+      .eq("otp", cleanOtp)
       .eq(
         "discount_code",
         discountCode.toUpperCase()

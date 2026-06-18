@@ -1049,7 +1049,10 @@ if (paymentLoading) return;
                         value={otp}
                         onChange={(e) =>
                           setOtp(
-                            e.target.value
+                            e.target.value.replace(
+                              /\s/g,
+                              ""
+                            )
                           )
                         }
                         placeholder="Enter OTP"
