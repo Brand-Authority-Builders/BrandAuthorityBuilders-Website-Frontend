@@ -147,6 +147,8 @@ export default function HRLandingPage() {
 
   const [ showDiscountInput, setShowDiscountInput] = useState(false);
 
+  const [ downloadsMap, setDownloadsMap] = useState({});
+
   const [timeLeft, setTimeLeft] = useState({
     days: 0,
     hours: 0,
@@ -424,6 +426,38 @@ const { data: purchases } =
       "student_id",
       student.id
     );
+
+      const purchasedPlans =
+        purchases?.map(
+          (p) => p.plan
+        ) || [];
+
+      const { data: downloads } =
+        await supabase
+          .from(
+            "dataset_downloads"
+          )
+          .select("*")
+          .in(
+            "plan",
+            purchasedPlans
+          );
+
+      const downloadsMap = {};
+
+      downloads?.forEach(
+        (download) => {
+
+          downloadsMap[
+            download.plan
+          ] = download;
+
+        }
+      );
+
+      setDownloadsMap(
+        downloadsMap
+      );
 
 setPurchasedDatasets(
   purchases || []
@@ -1622,7 +1656,15 @@ if (paymentLoading) return;
                     </div>
 
                     <button
-                      className="mt-8 w-full bg-[#FF5B4D] hover:bg-[#E54A3D] text-white py-4 rounded-2xl font-black transition-all"
+                      onClick={() =>
+                        window.open(
+                          downloadsMap[
+                            purchase.plan
+                          ]?.download_url,
+                          "_blank"
+                        )
+                      }
+                      className="..."
                     >
                       Download Dataset
                     </button>
