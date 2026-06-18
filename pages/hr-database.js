@@ -553,6 +553,60 @@ setHasPurchasedData(
           purchases.length > 0
         );
 
+        const purchasedPlans =
+          purchases?.map(
+            (p) => p.plan
+          ) || [];
+
+        console.log(
+          "PURCHASED PLANS",
+          purchasedPlans
+        );
+
+        const {
+          data: downloads,
+          error: downloadsError,
+        } = await supabase
+          .from(
+            "dataset_downloads"
+          )
+          .select("*")
+          .in(
+            "plan",
+            purchasedPlans
+          );
+
+        console.log(
+          "DOWNLOADS",
+          downloads
+        );
+
+        console.log(
+          "DOWNLOAD ERROR",
+          downloadsError
+        );
+
+        const map = {};
+
+        downloads?.forEach(
+          (download) => {
+
+            map[
+              download.plan
+            ] = download;
+
+          }
+        );
+
+        console.log(
+          "DOWNLOADS MAP",
+          map
+        );
+
+        setDownloadsMap(
+          map
+        );
+
         /*
          * RESTORE DISCOUNT
          */
@@ -1626,7 +1680,12 @@ if (paymentLoading) return;
                         </p>
 
                         <h3 className="mt-2 text-2xl font-black text-[#111827]">
-                          Pack {purchase.plan}
+                          {
+                            downloadsMap[
+                              purchase.plan
+                            ]?.title ||
+                            `Pack ${purchase.plan}`
+                          }
                         </h3>
 
                       </div>
@@ -1656,15 +1715,29 @@ if (paymentLoading) return;
                     </div>
 
                     <button
-                      onClick={() =>
-                        window.open(
+                      onClick={() => {
+
+                        const url =
                           downloadsMap[
                             purchase.plan
-                          ]?.download_url,
+                          ]?.download_url;
+
+                        if (!url) {
+
+                          toast.error(
+                            "Download not available"
+                          );
+
+                          return;
+                        }
+
+                        window.open(
+                          url,
                           "_blank"
-                        )
-                      }
-                      className="..."
+                        );
+
+                      }}
+                      className="mt-8 w-full bg-[#FF5B4D] hover:bg-[#E54A3D] text-white py-4 rounded-2xl font-black transition-all"
                     >
                       Download Dataset
                     </button>
