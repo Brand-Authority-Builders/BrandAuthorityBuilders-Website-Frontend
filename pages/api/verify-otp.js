@@ -101,6 +101,7 @@ export default async function handler(
 
 
     if (
+      existingStudent &&
       discountCode !== "NONE" &&
       existingStudent.used_discount_codes?.includes(
         discountCode.toUpperCase()
@@ -292,8 +293,17 @@ export default async function handler(
   } catch (err) {
 
     console.error(
-      "VERIFY OTP ERROR:",
-      err
+      "VERIFY OTP ERROR:"
+    );
+
+    console.error(err);
+
+    console.error(
+      err?.message
+    );
+
+    console.error(
+      err?.stack
     );
 
     return res.status(500).json({
