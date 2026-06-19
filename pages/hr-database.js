@@ -5,60 +5,6 @@ import { useEffect, useState, useRef } from "react";
 import { supabase } from "@/lib/supabase";
 import toast from "react-hot-toast";
 
-
-<Head>
-
-  <title>
-    Verified HR Database | Brand Authority Builders
-  </title>
-
-  <meta
-    property="og:title"
-    content="Verified HR Database"
-  />
-
-  <meta
-    property="og:description"
-    content="Access verified HR contacts across India's top companies. Student pricing available."
-  />
-
-  <meta
-    property="og:image"
-    content="https://www.brandauthoritybuilders.com/hr-database-og.png"
-  />
-
-  <meta
-    property="og:url"
-    content="https://www.brandauthoritybuilders.com/hr-database"
-  />
-
-  <meta
-    property="og:type"
-    content="website"
-  />
-
-  <meta
-    name="twitter:card"
-    content="summary_large_image"
-  />
-
-  <meta
-    name="twitter:title"
-    content="Verified HR Database"
-  />
-
-  <meta
-    name="twitter:description"
-    content="Access verified HR contacts across India's top companies."
-  />
-
-  <meta
-    name="twitter:image"
-    content="https://www.brandauthoritybuilders.com/hr-database-og.png"
-  />
-
-</Head>
-
 import {
   Check,
   CheckCheck,
@@ -173,6 +119,46 @@ const pricing = [
     popular: true,
   },
 ];
+
+
+<Head>
+
+  <title>
+    Verified HR Database | Brand Authority Builders
+  </title>
+
+  <meta
+    property="og:title"
+    content="Verified HR Database"
+  />
+
+  <meta
+    property="og:description"
+    content="Access verified HR contacts across India's top companies."
+  />
+
+  <meta
+    property="og:image"
+    content="https://www.brandauthoritybuilders.com/hr-database-og.png"
+  />
+
+  <meta
+    property="og:url"
+    content="https://www.brandauthoritybuilders.com/hr-database"
+  />
+
+  <meta
+    property="og:type"
+    content="website"
+  />
+
+  <meta
+    name="twitter:card"
+    content="summary_large_image"
+  />
+
+</Head>
+
 
 export default function HRLandingPage() {
 
