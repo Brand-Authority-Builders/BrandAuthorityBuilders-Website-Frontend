@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { supabase } from "@/lib/supabase";
 import toast from "react-hot-toast";
 
@@ -16,6 +16,7 @@ import {
   Zap,
   Target,
   TrendingUp,
+  MessageCircle,
 } from "lucide-react";
 
 const testimonials = [
@@ -121,6 +122,8 @@ const pricing = [
 
 export default function HRLandingPage() {
 
+  const pricingRef = useRef(null);
+
   const [purchasedDatasets, setPurchasedDatasets] = useState([]);
 
   const [loadingDownloads, setLoadingDownloads] = useState(false);
@@ -149,6 +152,10 @@ export default function HRLandingPage() {
 
   const [ downloadsMap, setDownloadsMap] = useState({});
 
+  const [showSupportModal, setShowSupportModal] = useState(false);
+
+  const [supportTriggered, setSupportTriggered] = useState(false);
+
   const [timeLeft, setTimeLeft] = useState({
     days: 0,
     hours: 0,
@@ -166,6 +173,73 @@ export default function HRLandingPage() {
     });
 
 };
+
+useEffect(() => {
+
+  let timer;
+
+  const handleScroll = () => {
+
+    const pricingSection =
+      document.getElementById(
+        "pricing"
+      );
+
+    if (
+      !pricingSection ||
+      supportTriggered &&
+      hasPurchasedData
+    ) {
+      return;
+    }
+
+    const rect =
+      pricingSection.getBoundingClientRect();
+
+    const inView =
+      rect.top <
+      window.innerHeight * 0.7;
+
+    if (inView) {
+
+      setSupportTriggered(
+        true
+      );
+
+      timer = setTimeout(() => {
+
+        setShowSupportModal(
+          true
+        );
+
+      }, 10000);
+
+      window.removeEventListener(
+        "scroll",
+        handleScroll
+      );
+    }
+  };
+
+  window.addEventListener(
+    "scroll",
+    handleScroll
+  );
+
+  return () => {
+
+    window.removeEventListener(
+      "scroll",
+      handleScroll
+    );
+
+    if (timer)
+      clearTimeout(timer);
+
+  };
+
+}, [supportTriggered]);
+
 
 const applyDiscount =
   async () => {
@@ -1311,6 +1385,7 @@ if (paymentLoading) return;
        {/* PRICING */}
       <section
         id="pricing"
+        ref={pricingRef}
         className="pt-0 py-24 bg-[#FFFFFF]"
       >
         <div
@@ -1754,32 +1829,188 @@ if (paymentLoading) return;
         </section>
       )}
 
-      {/* FINAL CTA */}
-      <section className="bg-[#FF5B4D] text-white py-24 relative overflow-hidden">
+      {/* Support Section */}
+      <section
+        id="support"
+        className="bg-[#FF5B4D] text-white pt-16 pb-40 md:pb-16">
 
-        <div
-          className="absolute inset-0 opacity-20"
-        />
+        <div className="max-w-4xl mx-auto px-6 text-center">
 
-        <div className="relative max-w-4xl mx-auto text-center px-6">
-
-          <h2 className="text-4xl md:text-6xl font-extrabold leading-tight mb-8 drop-shadow-lg">
-            Every Day You Wait, Another Student Emails your Future HR.
+          <h2 className="text-2xl md:text-3xl font-black">
+            Need Help?
           </h2>
 
-          <button
-            onClick={scrollToPricing}
-            className="bg-[#000000] hover:bg-[#222222] text-white px-12 py-6 rounded-2xl font-black text-xl md:text-2xl shadow-2xl transition-transform hover:scale-105 border-4 border-black hover:border-white/20"
-          >
-            CLAIM YOUR DATASET NOW
-          </button>
+          <p className="mt-2 text-white/80">
+            Questions about payments, downloads, or dataset access.
+          </p>
 
-          <p className="mt-6 text-white/80 font-bold flex items-center justify-center gap-2">
-            <Lock size={16} />
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+
+            <a
+              href="https://wa.me/919359544160"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 bg-white text-[#25D366] px-5 py-3 rounded-xl font-bold hover:scale-105 transition-all"
+            >
+              <MessageCircle size={18} />
+              WhatsApp
+            </a>
+
+            <a
+              href="https://www.brandauthoritybuilders.com/contact"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 bg-black text-white px-5 py-3 rounded-xl font-bold hover:scale-105 transition-all"
+            >
+              <Mail size={18} />
+              Contact Us
+            </a>
+
+          </div>
+
+          <p className="mt-6 text-white/70 text-sm font-medium flex items-center justify-center gap-2">
+            <Lock size={14} />
             Encrypted & Secure Checkout
           </p>
+
         </div>
+
       </section>
+
+
+      {/* Support Modal */}
+      {/* {showSupportModal && (
+
+        <div className="fixed inset-0 z-[999] bg-black/60 backdrop-blur-sm flex items-center justify-center px-5">
+
+          <div className="w-full max-w-md bg-white rounded-[32px] p-7 shadow-2xl relative">
+
+            <button
+              onClick={() =>
+                setShowSupportModal(false)
+              }
+              className="absolute right-5 top-5 text-gray-400 text-xl"
+            >
+              ×
+            </button>
+
+            <div className="w-14 h-14 rounded-full bg-[#FFE8E6] flex items-center justify-center mx-auto">
+              <MessageCircle
+                size={28}
+                className="text-[#FF5B4D]"
+              />
+            </div>
+
+            <h3 className="mt-5 text-center text-2xl font-black text-[#111827]">
+              Need Help Choosing?
+            </h3>
+
+            <p className="mt-3 text-center text-[#6B7280] leading-relaxed">
+              Questions about datasets,
+              discounts, downloads,
+              or payments?
+            </p>
+
+            <div className="mt-7 grid grid-cols-2 gap-3">
+
+              <a
+                href="https://wa.me/91XXXXXXXXXX"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-[#25D366] text-white py-4 rounded-2xl font-bold text-center"
+              >
+                WhatsApp
+              </a>
+
+              <a
+                href="https://www.brandauthoritybuilders.com/contact"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-black text-white py-4 rounded-2xl font-bold text-center"
+              >
+                Contact Us
+              </a>
+
+            </div>
+
+            <p className="mt-5 text-center text-xs text-gray-400">
+              Average response time: under 15 minutes
+            </p>
+
+          </div>
+
+        </div>
+
+      )} */}
+
+      {showSupportModal && (
+
+  <div className="fixed inset-0 z-[999] bg-black/60 backdrop-blur-sm flex items-center justify-center px-5">
+
+    <div className="w-full max-w-md bg-white rounded-[32px] p-8 shadow-2xl border border-[#E5E7EB] relative">
+
+      <button
+        onClick={() =>
+          setShowSupportModal(false)
+        }
+        className="absolute right-5 top-5 text-gray-400 hover:text-black text-xl font-bold"
+      >
+        ×
+      </button>
+
+      <div className="mx-auto w-14 h-14 rounded-full bg-[#FFE8E6] flex items-center justify-center">
+        <MessageCircle
+          size={28}
+          className="text-[#FF5B4D]"
+        />
+      </div>
+
+      <h3 className="mt-5 text-center text-2xl font-black text-[#111827]">
+        Questions Before Purchasing?
+      </h3>
+
+      <p className="mt-3 text-center text-[#6B7280] leading-relaxed">
+        Need a sample dataset?
+        Unsure which pack is right for you?
+        Facing payment issues?
+      </p>
+
+      <p className="mt-2 text-center text-[#6B7280] leading-relaxed">
+        Our team can help before you make a purchase.
+      </p>
+
+      <div className="mt-8 grid grid-cols-2 gap-3">
+
+        <a
+          href="https://wa.me/919359544160"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="bg-[#FF5B4D] hover:bg-[#E54A3D] text-white py-4 rounded-2xl font-black text-center transition-all"
+        >
+          WhatsApp
+        </a>
+
+        <a
+          href="https://www.brandauthoritybuilders.com/contact"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="border-2 border-[#FF5B4D] text-[#FF5B4D] hover:bg-[#FFF3F2] py-4 rounded-2xl font-black text-center transition-all"
+        >
+          Contact Us
+        </a>
+
+      </div>
+
+      <p className="mt-5 text-center text-xs font-medium text-gray-400">
+        Average response time under 15 minutes
+      </p>
+
+    </div>
+
+  </div>
+
+)}
+
 
       {/* TIMER */}
       {discountActive && (
