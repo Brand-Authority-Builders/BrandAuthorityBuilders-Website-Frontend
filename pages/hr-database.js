@@ -1358,7 +1358,7 @@ if (paymentLoading) return;
           </div>
 
           {/* --- BOTTOM SECTION: VIDEO --- */}
-          {/* <motion.div
+          <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
@@ -1369,13 +1369,13 @@ if (paymentLoading) return;
             <div className="relative w-full aspect-video rounded-[24px] overflow-hidden shadow-2xl bg-[#000000] border-[8px] border-[#FFFFFF]">
               <iframe
                 className="absolute inset-0 w-full h-full"
-                src="https://www.youtube.com/embed/_dTLq5WRfHs?si=yI6UZo-VMeVkb_lq"
+                src="https://www.youtube.com/embed/Rxh_uSYAgBk?si=Q5ZqcQmDn-mS3gJt"
                 title="YouTube video player"
                 frameBorder="0"
                 allowFullScreen
               />
             </div>
-          </motion.div> */}
+          </motion.div>
 
         </div>
       </section>
