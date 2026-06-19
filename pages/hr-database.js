@@ -121,45 +121,6 @@ const pricing = [
 ];
 
 
-<Head>
-
-  <title>
-    Verified HR Database | Brand Authority Builders
-  </title>
-
-  <meta
-    property="og:title"
-    content="Verified HR Database"
-  />
-
-  <meta
-    property="og:description"
-    content="Access verified HR contacts across India's top companies."
-  />
-
-  <meta
-    property="og:image"
-    content="https://www.brandauthoritybuilders.com/hr-database-og.png"
-  />
-
-  <meta
-    property="og:url"
-    content="https://www.brandauthoritybuilders.com/hr-database"
-  />
-
-  <meta
-    property="og:type"
-    content="website"
-  />
-
-  <meta
-    name="twitter:card"
-    content="summary_large_image"
-  />
-
-</Head>
-
-
 export default function HRLandingPage() {
 
   const pricingRef = useRef(null);
@@ -966,6 +927,45 @@ if (paymentLoading) return;
 };
 
   return (
+<>
+      <Head>
+
+        <title>
+          Verified HR Database | Brand Authority Builders
+        </title>
+
+        <meta
+          property="og:title"
+          content="Verified HR Database"
+        />
+
+        <meta
+          property="og:description"
+          content="Access verified HR contacts across India's top companies."
+        />
+
+        <meta
+          property="og:image"
+          content="https://www.brandauthoritybuilders.com/hr-database-og.png"
+        />
+
+        <meta
+          property="og:url"
+          content="https://www.brandauthoritybuilders.com/hr-database"
+        />
+
+        <meta
+          property="og:type"
+          content="website"
+        />
+
+        <meta
+          name="twitter:card"
+          content="summary_large_image"
+        />
+
+      </Head>
+
     <main className="bg-[#FFFFFF] text-[#000000] overflow-hidden font-sans selection:bg-[#FF5B4D] selection:text-white">
 
       {/* URGENCY TICKER */}
@@ -2129,5 +2129,6 @@ if (paymentLoading) return;
         </motion.div>
       )}
     </main>
+    </>
   );
 }
