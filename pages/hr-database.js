@@ -964,6 +964,26 @@ if (paymentLoading) return;
           content="summary_large_image"
         />
 
+        <meta
+          property="og:site_name"
+          content="Brand Authority Builders"
+        />
+
+        <meta
+          property="og:image:width"
+          content="1200"
+        />
+
+        <meta
+          property="og:image:height"
+          content="630"
+        />
+
+        <meta
+          property="og:image:type"
+          content="image/png"
+        />
+
       </Head>
 
     <main className="bg-[#FFFFFF] text-[#000000] overflow-hidden font-sans selection:bg-[#FF5B4D] selection:text-white">
