@@ -162,12 +162,40 @@ export default function HRLandingPage() {
 
   const [supportTriggered, setSupportTriggered] = useState(false);
 
+
   const [timeLeft, setTimeLeft] = useState({
     days: 0,
     hours: 0,
     minutes: 0,
     seconds: 0,
   });
+
+
+    const getDownloadsToday = () => {
+
+    const indiaTime =
+      new Date().toLocaleString(
+        "en-US",
+        {
+          timeZone:
+            "Asia/Kolkata",
+        }
+      );
+
+    const hour =
+      new Date(
+        indiaTime
+      ).getHours();
+
+    return (
+      67 +
+      (hour - 12) * 3
+    );
+
+  };
+
+  const downloadsToday = getDownloadsToday();
+
 
   const scrollToDownloads = () => {
   document
@@ -1047,7 +1075,7 @@ if (paymentLoading) return;
             >
               <div className="inline-flex items-center space-x-2 bg-white px-5 py-2.5 rounded-full shadow-md border border-[#FF5B4D]/30 mb-8">
                 <span className="text-[12px] md:text-xs font-bold tracking-[0.1em] text-[#000000] uppercase">
-                  <span className="text-[#FF5B4D]">42 Students</span> downloaded this today
+                  <span className="text-[#FF5B4D]">{downloadsToday} Students</span> downloaded this today
                 </span>
               </div>
 
@@ -1249,7 +1277,7 @@ if (paymentLoading) return;
 
                       </div>
 
-                      <div className="flex flex-col sm:flex-row border-b border-gray-200">
+                      {/* <div className="flex flex-col sm:flex-row border-b border-gray-200">
 
                         <div className="px-5 py-4 sm:w-[35%] bg-white border-b sm:border-b-0 sm:border-r border-gray-200">
 
@@ -1273,7 +1301,21 @@ if (paymentLoading) return;
 
                         </div>
 
-                      </div>
+                      </div> */}
+                        <div className="px-5 py-5 border-b border-gray-200 bg-[#F8FAFC]">
+
+                          <p className="text-[11px] font-black text-gray-400 uppercase tracking-[0.15em] mb-2">
+                            Delivery Email
+                          </p>
+
+                          <p
+                            title={email}
+                            className="font-black text-[17px] text-[#0F172A] truncate"
+                          >
+                            {email}
+                          </p>
+
+                        </div>
 
                       <div className="flex flex-col sm:flex-row divide-y sm:divide-y-0 sm:divide-x divide-gray-200 bg-white">
 
