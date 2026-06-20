@@ -73,8 +73,9 @@ const pricing = [
     data: "1000+ HR Emails",
     features: [
       "Top IT Companies",
-      "Direct Recruiter Access",
-      "Instant Delivery",
+      "Verified HR Emails",
+      "LinkedIn Profiles Included",
+      "Company & Industry Details"
     ],
     popular: false,
   },
@@ -83,8 +84,9 @@ const pricing = [
     title: "Growth Pack",
     originalPrice: 1999,
     discountedPrice: 199,
-    data: "2500+ HR Emails",
+    data: "2250+ HR Emails",
     features: [
+      "Everything in Starter Pack",
       "Startup + MNC Mix",
       "Better Response Chances",
       "Instant Delivery",
@@ -96,11 +98,13 @@ const pricing = [
     title: "Advanced Pack",
     originalPrice: 3999,
     discountedPrice: 399,
-    data: "4800+ HR Emails",
+    data: "4500+ HR Emails",
     features: [
+      "Everything in Growth Pack",
       "Massive Database",
       "PAN India Opportunities",
       "HR + TA Contacts",
+      "Recommended for Developers"
     ],
     popular: false,
   },
@@ -111,6 +115,7 @@ const pricing = [
     discountedPrice: 499,
     data: "6000+ HR Contacts",
     features: [
+      "Everything in Advanced Pack",
       "Complete Master Database",
       "Highest Reply Rate",
       "Lifetime Access",
@@ -1443,7 +1448,7 @@ if (paymentLoading) return;
       <div className="h-16 bg-gradient-to-b from-[#FFE8E6] to-[#FFFFFF]" />
 
        {/* PRICING */}
-      <section
+      {/* <section
         id="pricing"
         ref={pricingRef}
         className="pt-0 py-24 bg-[#FFFFFF]"
@@ -1624,6 +1629,192 @@ if (paymentLoading) return;
 
           </div>
 
+        </div>
+
+        </div>
+
+      </section> */}
+        {/* PRICING */}
+      <section
+        id="pricing"
+        ref={pricingRef}
+        className="pt-0 py-24 bg-[#FFFFFF]"
+      >
+        <div
+          className={`${paymentLoading
+              ? "pointer-events-none opacity-70"
+              : ""
+            }`}
+        >
+
+        <div className="max-w-7xl mx-auto px-6">
+
+          <div className="text-center mb-16">
+
+            <h2 className="text-4xl md:text-5xl font-extrabold text-[#000000]">
+              Steal Our HR Database
+            </h2>
+
+            <p className="mt-4 text-xl text-[#FF5B4D] font-bold">
+              Subsidized Student Pricing.
+            </p>
+
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+            {pricing.map((plan, i) => (
+
+              <motion.div
+                key={i}
+                whileHover={{ y: -8 }}
+                className={`relative rounded-[32px] p-8 transition-all duration-300 flex flex-col ${plan.popular
+                    ? "bg-[#000000] text-white shadow-2xl shadow-black/40 scale-105 border-4 border-[#FF5B4D] z-10"
+                    : "bg-white border-2 border-[#CCCCCC] text-[#000000] hover:border-[#FF5B4D]/50"
+                  }`}
+              >
+
+                {plan.popular && (
+                  <div className="absolute -top-5 left-1/2 -translate-x-1/2 bg-[#FF5B4D] text-white px-6 py-2 rounded-full text-sm font-bold flex items-center gap-2 shadow-lg shadow-red-500/30 w-max">
+
+                    <Star
+                      size={14}
+                      className="fill-current"
+                    />
+
+                    THE &quot;GET HIRED&quot; PACK
+
+                  </div>
+                )}
+
+                <h3
+                  className={`text-2xl font-bold mb-4 ${plan.popular
+                      ? "text-white"
+                      : "text-[#2C3E50]"
+                    }`}
+                >
+                  {plan.title}
+                </h3>
+
+                <div className="mb-6">
+
+                  {discountActive ? (
+
+                    <div className="flex flex-col gap-2">
+
+                      <span className="text-2xl line-through text-gray-400 font-bold">
+                        ₹{plan.originalPrice}
+                      </span>
+
+                      <span className="text-5xl font-extrabold text-[#FF5B4D]">
+                        ₹{plan.discountedPrice}
+                      </span>
+
+                    </div>
+
+                  ) : (
+
+                    <span className="text-5xl font-extrabold">
+                      ₹{plan.originalPrice}
+                    </span>
+
+                  )}
+
+                  <span
+                    className={`text-sm font-bold ${plan.popular
+                        ? "text-gray-400"
+                        : "text-[#666666]"
+                      }`}
+                  >
+                    {" "}
+                    / lifetime
+                  </span>
+
+                </div>
+
+                <div
+                  className={`py-4 px-4 rounded-xl mb-8 font-extrabold text-center text-lg ${plan.popular
+                      ? "bg-[#FF5B4D] text-white"
+                      : "bg-[#FFE8E6] text-[#FF5B4D]"
+                    }`}
+                >
+                  {plan.data}
+                </div>
+
+                <div className="space-y-4 mb-10 flex-grow">
+
+                  {plan.features.map(
+                    (feature, idx) => (
+
+                      <div
+                        key={idx}
+                        className="flex items-start gap-3"
+                      >
+
+                        <Check
+                          size={20}
+                          className={`mt-0.5 shrink-0 ${plan.popular
+                              ? "text-[#FF5B4D]"
+                              : "text-[#2ECC71]"
+                            }`}
+                        />
+
+                        <span
+                          className={`text-base font-bold ${plan.popular
+                              ? "text-gray-300"
+                              : "text-[#666666]"
+                            }`}
+                        >
+                          {feature}
+                        </span>
+
+                      </div>
+                    )
+                  )}
+
+                </div>
+
+                <button
+                  disabled={paymentLoading}
+                  onClick={() => {
+                    if (!verified) {
+
+                      document
+                        .getElementById(
+                          "hero"
+                        )
+                        ?.scrollIntoView({
+                          behavior:
+                            "smooth",
+                          block:
+                            "center",
+                        });
+
+                      toast.error(
+                        "Please verify your email first"
+                      );
+
+                      return;
+                    }
+
+                    startPayment(
+                      plan
+                    );
+
+                  }}
+                  className={`w-full py-5 rounded-xl font-bold text-lg transition-colors ${plan.popular
+                      ? "bg-[#FF5B4D] text-white hover:bg-[#E54A3D]"
+                      : "bg-[#FFE8E6] text-[#FF5B4D] hover:bg-[#FF5B4D] hover:text-white"
+                    }`}
+                >
+                  Buy {plan.title}
+                </button>
+
+              </motion.div>
+
+            ))}
+
+          </div>
         </div>
 
         </div>
