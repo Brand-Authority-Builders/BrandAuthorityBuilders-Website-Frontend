@@ -84,7 +84,7 @@ export function OverviewSection({ enrichments, credits }) {
                 <div className="flex items-center gap-3 shrink-0 ml-4">
                   <StatusBadge status={e.status} />
                   <span className="text-xs text-gray-400 hidden sm:block">
-                    {formatDate(e.created_at || e.completed_at)}
+                    {formatDate(e.createdAt || e.created_at || e.completedAt || e.completed_at)}
                   </span>
                 </div>
               </div>
